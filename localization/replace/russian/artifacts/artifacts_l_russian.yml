@@ -1,4 +1,9 @@
 ﻿l_russian:
+ has_any_unequipped_artifact: "Есть неиспользуемые [Concept('artifacts', 'артефакты')|E]"
+ is_equipped_third: "Артефакт «[Artifact.GetName]» используется"
+ not_is_equipped_third: "Артефакт «[Artifact.GetName]» не используется"
+ is_equipped_global: "Используется"
+ not_is_equipped_global: "Не используется"
  artifact_type_helmet: "венец"
  artifact_type_primary_armament: "оружие"
  artifact_type_armor: "доспех"
@@ -31,6 +36,7 @@
  artifact_type_tapestry: "гобелен"
  artifact_type_wall_shield: "щит"
  artifact_type_wall_icon: "икона"
+ artifact_type_badge: "значок"
 
  # These are used for when we generate the title at the same time as we create the artifact
  artifact_name_prefix: "[SCOPE.Custom('ArtifactPrefixGeneric')]"
@@ -63,14 +69,14 @@
  metal_folded_iron: "сфальцованного железа"
  metal_steel: "стали"
  #AGOT Modified
- #metal_wootz_steel: "wootz steel"
+ #metal_wootz_steel: "тигельной стали"
  metal_wootz_steel: "и-тийской стали"
  metal_bintie_steel: "стали бинти"
  #AGOT Modified
- #metal_bulat_steel: "bulat steel"
+ #metal_bulat_steel: "булатной стали"
  metal_bulat_steel: "квохорской стали"
  #AGOT Modified
- #metal_damascus_steel: "Damascus steel"
+ #metal_damascus_steel: "дамасской стали"
  metal_damascus_steel: "валирийской стали"
 
  # Metal Feature Derivatives 
@@ -111,11 +117,11 @@
  metal_silver_gilt: "позолоченного серебра"
  # Extremely rare bronze alloy from antiquity. Manufacturing process unknomwn, statues made from it were more valuable than gold.
  #AGOT Modified
- #metal_corinthian_bronze: "Corinthian bronze"
+ #metal_corinthian_bronze: "коринфской меди"
  metal_corinthian_bronze: "рунической бронзы"
  # Alloy of gold, silver, copper, zinc, and iron. Sacred in Hinduism, used for making jewelery and decorating statues.
  #AGOT Modified
- #metal_panchaloha: "panchaloha"
+ #metal_panchaloha: "панчалохи"
  metal_panchaloha: "кваатийского металла"
  # High-purity iron collected from meteorites. Auspicious in Tibetan culture, where it was known as 'thokcha'.
  metal_meteoric_iron: "метеоритного железа"
@@ -180,7 +186,7 @@
  wood_fleroya: "флерои"
  wood_sycomore: "сикомора"
  #AGOT Modified
- #wood_padauk: "padauk"
+ #wood_padauk: "падука"
  wood_padauk: "златосерда"
 
  # Widespread Regional - India
@@ -400,6 +406,8 @@
  gem_ruby_plural: "рубинами"
  gem_emerald: "изумрудом"
  gem_emerald_plural: "изумрудами"
+ gem_diamond: "алмаз"
+ gem_diamond_plural: "алмазы"
 
  feature_decoration_material_gem_rock_crystal: "$gem_rock_crystal$"
  feature_decoration_material_gem_jet: "$gem_jet$"
@@ -518,7 +526,7 @@
  feature_decoration_pattern_dynasty_shield: "$feature_decoration_pattern_shield$"
  feature_decoration_pattern_dynasty_motifs: "элементы девиза и герба дома [Artifact.GetOwner.GetHouse.GetBaseName]"
  #AGOT Modified
- #feature_decoration_pattern_beasts: "mythological beasts"
+ #feature_decoration_pattern_beasts: "существа из мифов"
  feature_decoration_pattern_beasts: "древние существа"
  feature_decoration_pattern_religion: "религиозные символы"
  feature_decoration_pattern_quotes: "вдохновляющие цитаты"
@@ -576,7 +584,7 @@
  # Weapon Descriptions 		#
  ############################
  create_artifact_weapon_tooltip: "[inspiration_owner.GetShortUIName] [Select_CString(inspiration_owner.IsFemale, 'выковала', 'выковал' )] [SCOPE.Custom('ArtifactWeaponType')] [SCOPE.Custom('ArtifactQuality')] качества"
- # Sword and Dagger components (Blades, Hilts, and Pommels) 
+ #Sword and Dagger components (Blades, Hilts, and Pommels)
  feature_hilt_decoration_carved_pattern: "на рукояти есть незамысловатая гравировка — [Artifact.GetFeatureText( 'decoration_pattern' )]"
  feature_hilt_decoration_inlay_pattern: "на рукояти сделана инкрустация из [Artifact.GetFeatureText( 'decoration_material_inlay' )], выглядящая точь-в-точь как [Artifact.GetFeatureText( 'decoration_pattern' )]"
  feature_hilt_decoration_filigree: "рукоять украшена филигранью из [Artifact.GetFeatureText( 'decoration_material_wire' )]"
@@ -718,13 +726,13 @@
  feature_armor_helmet_great_helmet_bascinet: "В набор входят грандхельм и надеваемый под него бацинет"
  feature_armor_helmet_great_helmet_cervelliere: "В набор входят грандхельм и надеваемый под него цервельер"
  #AGOT Modified
- #feature_armor_helmet_turban_helmet: "The set includes a turban helmet and an aventail"
+ #feature_armor_helmet_turban_helmet: "В набор входят тюрбанный шлем и бармица"
  feature_armor_helmet_turban_helmet: "В набор входят кваатийский шлем и бармица"
- feature_armor_helmet_lamellar: "В набор входят шлем с декоративным плюмажем и бармица"
+ feature_armor_helmet_lamellar: "В набор входят ламеллярный шлем с декоративным плюмажем и бармица"
  feature_armor_helmet_kettle: "В набор входит шапель с широкой кромкой"
  feature_armor_helmet_cervelliere: "В набор входят полукруглый плотный цервельер и кольчужный койф с подкладом из [Artifact.GetFeatureText( 'generic_material_cloth' )]"
  #AGOT Modified
- #feature_armor_helmet_kulah_khud: "The set includes a Khula Khud helmet and an aventail"
+ #feature_armor_helmet_kulah_khud: "В набор входят шлем кулах-худ и бармица"
  feature_armor_helmet_kulah_khud: "В набор входят ройнарский шлем и бармица"
 
  feature_armor_decoration_etched_pattern: "На доспехе выгравирован повторяющийся узор — [Artifact.GetFeatureText( 'decoration_pattern' )]"
@@ -824,26 +832,26 @@
 
  ## fund_inspiration.6001-6006 trinkets from your adventurer
  #AGOT Modified
- #morin_khuur_ornament_name: "Morin Khuur Horse Ornament"
+ #morin_khuur_ornament_name: "Морин хуур в форме лошади"
  morin_khuur_ornament_name: "Орнамент лошади кхаласара"
  #AGOT Modified
- #morin_khuur_ornament_description: "A horse head carved from horse bone, usually a decoration at the top of a Morin Khuur fiddle. Sent to [owner.GetTitledFirstNameNoTooltip] by [inspiration_owner.GetTitledFirstNameNoTooltip] during [inspiration_owner.GetHerHis] adventures."
+ #morin_khuur_ornament_description: "Голова лошади, вырезанная из кости лошади, обычно устанавливается на гриф морин хуура. [owner.GetTitledFirstNameNoTooltip] [Select_CString(owner.IsFemale, 'получила', 'получил' )] его из далеких земель, которые [Select_CString(inspiration_owner.IsFemale, 'посещала', 'посещал' )] [inspiration_owner.GetTitledFirstNameNoTooltip]."
  morin_khuur_ornament_description: "Голова лошади, вырезанная из кости лошади, обычно устанавливается на седло. [owner.GetTitledFirstNameNoTooltip] [Select_CString(owner.IsFemale, 'получила', 'получил' )] его из далеких земель, которые [Select_CString(inspiration_owner.IsFemale, 'посещала', 'посещал' )] [inspiration_owner.GetTitledFirstNameNoTooltip]."
  animal_ring_name: "Безвкусное кольцо с тигром"
  animal_ring_description: "Украшенное самоцветами и настолько цветастое, что вы скорее ослепите им своих придворных, а не поразите их чувством стиля. [owner.GetTitledFirstNameNoTooltip] [Select_CString(owner.IsFemale, 'получила', 'получил' )] его из далеких земель, которые [Select_CString(inspiration_owner.IsFemale, 'посетила', 'посетил' )] [inspiration_owner.GetTitledFirstNameNoTooltip] в ходе своих приключений."
  ostrich_shell_necklace_name: "Ожерелье из скорлупы страусиных яиц"
  ostrich_shell_necklace_description: "Хрупкое украшение безупречно-белого цвета. [owner.GetTitledFirstNameNoTooltip] [Select_CString(owner.IsFemale, 'получила', 'получил' )] его из далеких земель, которые [Select_CString(inspiration_owner.IsFemale, 'посещала', 'посещал' )] [inspiration_owner.GetTitledFirstNameNoTooltip]."
  #AGOT Modified
- #pilgrimage_figurine_name: "Cuttle-bone Saint Vardan Figure"
+ #pilgrimage_figurine_name: "Костяная фигура Святого Вардана"
  pilgrimage_figurine_name: "Костяная фигура"
  #AGOT Modified
- #pilgrimage_figurine_description: "A figurine of Vardan Mamikonian, an Armenian general who secured the Armenian right to practice Christianity in the Battle of Avarayr in 451. His helmet is filled with bronze detail. Sent to [owner.GetTitledFirstNameNoTooltip] by [inspiration_owner.GetTitledFirstNameNoTooltip] during [inspiration_owner.GetHerHis] adventures."
+ #pilgrimage_figurine_description: "Фигура Вардана Мамиконяна, армянского военачальника, который отстоял право Армении исповедовать христианство в Аварайрской битве в 451 году. Его шлем украшен вставками из бронзы. [owner.GetTitledFirstNameNoTooltip] [Select_CString(owner.IsFemale, 'получила', 'получил' )] эту фигуру из далеких земель, которые [Select_CString(inspiration_owner.IsFemale, 'посещала', 'посещал' )] [inspiration_owner.GetTitledFirstNameNoTooltip]."
  pilgrimage_figurine_description: "Фигура древнего гискарского воина. Его шлем украшен вставками из бронзы. [owner.GetTitledFirstNameNoTooltip] [Select_CString(owner.IsFemale, 'получила', 'получил' )] эту фигуру из далеких земель, которые [Select_CString(inspiration_owner.IsFemale, 'посещала', 'посещал' )] [inspiration_owner.GetTitledFirstNameNoTooltip]."
  #AGOT Modified
- #saint_margaret_fingernails_name: "Fingernails of Saint Margaret"
+ #saint_margaret_fingernails_name: "Ногти Святой Маргариты"
  saint_margaret_fingernails_name: "Ногти Творца узоров"
  #AGOT Modified
- #saint_margaret_fingernails_description: "Saint Margaret of Antioch was famed for slaying a dragon using the heels of her shoes alone. Supposedly, these old disgusting fingernails' cuts belonged to her. Sent to [owner.GetTitledFirstNameNoTooltip] by [inspiration_owner.GetTitledFirstNameNoTooltip] during [inspiration_owner.GetHerHis] adventures."
+ #saint_margaret_fingernails_description: "Святая Маргарита Антиохийская прославилась тем, что победила дракона, используя лишь каблуки своей обуви. Предположительно, эти старые безобразные ногти принадлежали ей. [owner.GetTitledFirstNameNoTooltip] [Select_CString(owner.IsFemale, 'получила', 'получил' )] эту реликвию из далеких земель, которые [Select_CString(inspiration_owner.IsFemale, 'посетила', 'посетил' )] [inspiration_owner.GetTitledFirstNameNoTooltip] в ходе своих приключений."
  saint_margaret_fingernails_description: "Лабиринт Творца узоров — это лабиринт в Браавосе, который нужно пройти, чтобы обрести мудрость. Предположительно, эти старые отвратительные обрезки ногтей принадлежали блестящему уму, стоящему за этим лабиринтом. [owner.GetTitledFirstNameNoTooltip] [Select_CString(owner.IsFemale, 'получила', 'получил' )] эту реликвию из далеких земель, которые [Select_CString(inspiration_owner.IsFemale, 'посетила', 'посетил' )] [inspiration_owner.GetTitledFirstNameNoTooltip] в ходе своих приключений."
  seahorse_brooch_name: "Золотая брошь с морским коньком"
  seahorse_brooch_description: "Брошь с изящным витым орнаментом под изображением коня с крыльями и рыбьим хвостом. [owner.GetTitledFirstNameNoTooltip] [Select_CString(owner.IsFemale, 'получила', 'получил' )] ее из далеких земель, которые [Select_CString(inspiration_owner.IsFemale, 'посещала', 'посещал' )] [inspiration_owner.GetTitledFirstNameNoTooltip]."
@@ -853,16 +861,16 @@
  leopard_hat_name: "Леопардовый шлем"
  leopard_hat_description: "Головной убор из головы леопарда, которого [Select_CString(inspiration_owner.IsFemale, 'сразила', 'сразил' )] [inspiration_owner.GetTitledFirstName]."
  #AGOT Modified
- #kurgan_ornament_name: "Scythian Panther Figurine"
+ #kurgan_ornament_name: "Скифская фигура пантеры"
  kurgan_ornament_name: "Фигура лошади"
  #AGOT Modified
- #kurgan_ornament_description: "A stone figurine looted by [inspiration_owner.GetTitledFirstName] from an old Scythian Kurgan burial mound."
+ #kurgan_ornament_description: "Каменная фигура, которую [inspiration_owner.GetTitledFirstName] [Select_CString(inspiration_owner.IsFemale, 'добыла', 'добыл' )] в скифском кургане."
  kurgan_ornament_description: "Каменная фигура, которую [inspiration_owner.GetTitledFirstName] [Select_CString(inspiration_owner.IsFemale, 'добыла', 'добыл' )] в кургане."
  #AGOT Modified
- #kurgan_saddle_name: "Saddle from a Kurgan"
+ #kurgan_saddle_name: "Седло из кургана"
  kurgan_saddle_name: "Седло из кургана"
  #AGOT Modified
- #kurgan_saddle_description: "A saddle swiped by [inspiration_owner.GetTitledFirstName] from a Scythian burial mound. Over a thousand years old, it has been preserved in the trapped air of the tomb, amidst the bodies of dozens of embalmed horses. Perhaps we can learn something from the ways of the ancient saddle-warriors."
+ #kurgan_saddle_description: "Седло, которое [inspiration_owner.GetTitledFirstName] [Select_CString(inspiration_owner.IsFemale, 'добыла', 'добыл' )] в скифском кургане. Ему более тысячи лет, но оно хорошо сохранилось в гробнице без доступа воздуха, в окружении дюжин мумифицированных лошадей. Возможно, так мы сможем понять искусство древних всадников."
  kurgan_saddle_description: "Седло, которое [inspiration_owner.GetTitledFirstName] [Select_CString(inspiration_owner.IsFemale, 'добыла', 'добыл' )] в древнем кургане. Ему более тысячи лет, но оно хорошо сохранилось в гробнице без доступа воздуха, в окружении дюжин мумифицированных лошадей. Возможно, так мы сможем понять искусство древних всадников."
  naked_tapestry_name: "Гобелен с наготой"
  naked_tapestry_description: "Здесь [Select_CString(inspiration_owner.IsFemale, 'изображена', 'изображен' )] [inspiration_owner.GetTitledFirstName] без одежды посреди пустынного оазиса, [Select_CString(inspiration_owner.IsFemale, 'обмахивающаяся', 'обмахивающийся' )] пальмовым листом в окружении сверкающих капель воды."
@@ -981,13 +989,13 @@
  feature_blade_folded_iron: "сфальцованного железа"
  feature_blade_steel: "стали"
  #AGOT Modified
- #feature_blade_wootz_steel: "wootz steel"
+ #feature_blade_wootz_steel: "тигельной стали"
  feature_blade_wootz_steel: "итийской стали"
  #AGOT Modified
- #feature_blade_bulat_steel: "bulat steel"
+ #feature_blade_bulat_steel: "булатной стали"
  feature_blade_bulat_steel: "квохорской стали"
  #AGOT Modified
- #feature_blade_damascus_steel: "Damascus steel"
+ #feature_blade_damascus_steel: "дамасской стали"
  feature_blade_damascus_steel: "валирийской стали"
 
  ## Character Modifiers made to artifacts ##
@@ -1017,8 +1025,8 @@
 
 ## christian_saint_bone pilgrim reward
  christian_saint_bone_name: "[saint_bone_owner.Custom('RandomSaintBone')|U] [saint_bone_owner.Custom('RandomSaintNamePossessive')]"
- christian_saint_bone_description: "Знаменитые останки [saint_bone_owner.GetFaith.GetReligion.GetNameNoTooltip|l]ого святого, которые [saint_bone_owner.GetNameNoTooltip] [Select_CString(saint_bone_owner.IsFemale, 'добыла', 'добыл' )] во время паломничества. [christian_saint_bone_scope.MakeScope.Var('holy_site').GetProvince.GetCounty.GetTitle.GetNameNoTierNoTooltip] — святое место, и этот дар [saint_bone_owner.GetFaith.GetAdherentNamePluralNoTooltip|l] считают символом удачи и благочестия."
-# bones
+ christian_saint_bone_description: "Знаменитые останки [saint_bone_owner.GetFaith.GetReligion.GetNameNoTooltip|l]ого святого, которые [saint_bone_owner.GetNameNoTooltip] [Select_CString(saint_bone_owner.IsFemale, 'добыла', 'добыл' )] во время паломничества. [christian_saint_bone_scope.MakeScope.Var('holy_site').GetProvince.GetCounty.GetTitle.GetNameNoTierNoTooltip] — святое место, и этот дар [saint_bone_owner.GetFaith.GetAdherentNamePluralNoTooltip|l] считают символом удачи и благочестия."
+ #bones
  bone_type_knuckle: "фаланга пальца"
  bone_type_shin: "Шин"
  bone_type_kneecap: "коленная чашечка"
@@ -1039,37 +1047,37 @@
  # yearly.4081
  translated_arabic_book_de_materia_medica_name: "#italic О лекарственных веществах#!"
  #AGOT Modified
- #translated_arabic_book_de_materia_medica_desc: "An illustrated copy of Dioscorides' five-volume pharmacopoeia on the medicinal uses of various plants, written in ancient Alexandria $translated_arabic_book_shared_desc$"
+ #translated_arabic_book_de_materia_medica_desc: "Иллюстрированный список пятитомника Диоскорида о применении различных растений в медицине, написанный в древней Александрии $translated_arabic_book_shared_desc$"
  translated_arabic_book_de_materia_medica_desc: "Иллюстрированный список пятитомника Мейгора Ногариса о применении различных растений в медицине, написанный в древней Валирии $translated_arabic_book_shared_desc$"
  translated_arabic_book_on_ascensions_name: "#italic О восхождениях#!"
  #AGOT Modified
- #translated_arabic_book_on_ascensions_desc: "A copy of Hypsicles' celestial treatise on the movements of the signs of the zodiac through the sky, written in ancient Alexandria and $translated_arabic_book_shared_desc$"
+ #translated_arabic_book_on_ascensions_desc: "Список трактата Гипсикла о движении знаков зодиака по небу, написанный в древней Александрии $translated_arabic_book_shared_desc$"
  translated_arabic_book_on_ascensions_desc: "Список трактата Геймона Белериса о движении звёзд по небу, написанный в древней Валирии $translated_arabic_book_shared_desc$"
  translated_arabic_book_elements_name: "#italic Начала#!"
  #AGOT Modified
- #translated_arabic_book_elements_desc: "A copy of Euclid's thirteen-volume mathematical treatise on geometry, logic, and their proofs, written in ancient Alexandria and $translated_arabic_book_shared_desc$"
+ #translated_arabic_book_elements_desc: "Список трактата Евклида в тринадцати томах о геометрии, логике и их доказательствах, написанный в древней Александрии $translated_arabic_book_shared_desc$"
  translated_arabic_book_elements_desc: "Список трактата Нейриса Тогариена в тринадцати томах о геометрии, логике и их доказательствах, написанный в древней Валирии $translated_arabic_book_shared_desc$"
  translated_arabic_book_on_the_soul_name: "#italic О душе#!"
  #AGOT Modified
- #translated_arabic_book_on_the_soul_desc: "A copy of Aristotle's ancient three-book psychological treatise on the nature of the soul and its inclinations, $translated_arabic_book_shared_desc$"
+ #translated_arabic_book_on_the_soul_desc: "Список древнего психологического трактата Аристотеля в трех томах о природе души и ее наклонностей $translated_arabic_book_shared_desc$"
  translated_arabic_book_on_the_soul_desc: "Список древнего психологического трактата Теймиона Арейлиса в трёх томах о природе души и ее наклонностей $translated_arabic_book_shared_desc$"
  #AGOT Modified
- #translated_arabic_book_thucydides_name: "#italic Thucydides' Historiae#!"
+ #translated_arabic_book_thucydides_name: "#italic «История» Фукидида#!"
  translated_arabic_book_thucydides_name: "#italic Огонь на траве#!"
  #AGOT Modified
- #translated_arabic_book_thucydides_desc: "A copy of Thucydides' ancient account of the Peloponnesian War between Athens and Sparta, $translated_arabic_book_shared_desc$"
+ #translated_arabic_book_thucydides_desc: "Список древнего сочинения Фукидида о Пелопонесской войне Афин и Спарты $translated_arabic_book_shared_desc$"
  translated_arabic_book_thucydides_desc: "Список древнего сочинения Террио Эрастеса о жизни кхала Дхако, Дракона Севера $translated_arabic_book_shared_desc$"
  #AGOT Modified
- #translated_arabic_book_plutarch_name: "#italic Plutarch's Lives#!"
+ #translated_arabic_book_plutarch_name: "#italic «Сравнительные жизнеописания» Плутарха#!"
  translated_arabic_book_plutarch_name: "#italic Жизнь триарха Беличо#!"
  #AGOT Modified
- #translated_arabic_book_plutarch_desc: "A copy of Plutarch's comparative biographies of prominent ancient leaders and their moral character, $translated_arabic_book_shared_desc$"
+ #translated_arabic_book_plutarch_desc: "Список сравнительных биографий выдающихся лидеров древних времен с описаниями их моральных качеств $translated_arabic_book_shared_desc$"
  translated_arabic_book_plutarch_desc: "Копия одного из томов о жизни триарха Беличо, из Волантиса $translated_arabic_book_shared_desc$"
  #AGOT Modified
- #translated_arabic_book_shared_desc: "translated into Arabic from the original Greek for [ROOT.Char.GetTitledFirstNameNoTooltipRegnal]."
+ #translated_arabic_book_shared_desc: "— перевод с греческого на арабский [Select_CString(ROOT.Char.IsFemale, 'заказала', 'заказал' )] [ROOT.Char.GetTitledFirstNameNoTooltipRegnal]."
  translated_arabic_book_shared_desc: "- перевод на общий язык с оригинального валирийского для [Select_CString(ROOT.Char.IsFemale, 'леди', 'лорда' )] [ROOT.Char.GetHouse.GetNameNoTooltip]."
- 
- # hold_court.4300
+
+ #hold_court.4300
  dress_me_artifact_desc: "Изысканное одеяние от лучших портных, которое [ROOT.Char.GetTitledFirstNameNoTooltipRegnal] [Select_CString(ROOT.Char.IsFemale, 'заказала', 'заказал' )], чтобы впечатлить двор своим великолепием."
 
  # martial_authority.4000-5
@@ -1251,11 +1259,11 @@
  artifact_szczerbiec_name: "Щербец"
  artifact_szczerbiec_description: "Говорят, что этот меч королю Болеславу Храброму вручил ангел. Этим же мечом был нанесен удар по Золотым воротам Киева. Этот меч обладает большим символическим значением."
  #AGOT Modified
- #artifact_chinese_caligraphy_name: "Chinese Calligraphy"
+ #artifact_chinese_caligraphy_name: "Китайская каллиграфия"
  artifact_chinese_caligraphy_name: "И-тийская каллиграфия"
  artifact_chinese_caligraphy_description: "Тонкий лист бумаги, покрытый прекрасными и четкими иероглифами. Их изящная каллиграфия буквально излучает лаконичную элегантность. Кто бы ни написал этот свиток, он был большим мастером своего дела."
  #AGOT Modified
- # artifact_ruyi_name: "Ruyi"
+ #artifact_ruyi_name: "Жуи"
  artifact_ruyi_name: "Нефритовый скипетр"
  artifact_ruyi_description: "Небольшой нефритовый скипетр, покрытый символами и украшениями. Великолепная работа."
  turquoise_throne_name: "Бирюзовый трон"
@@ -1290,7 +1298,7 @@
  xylospongium.desc: "Происхождение и назначение неизвестны, но она источает слабый неприятный запах."
  #Common
  #AGOT Modified
- #st_davids_morsel: "Morsel of St David"
+ #st_davids_morsel: "Кусочек Св. Давида"
  st_davids_morsel: "Мощи Хугора с Холма"
  st_davids_morsel.desc: "Похоже на кусок вяленого мяса. Возраст и происхождение неизвестны."
  platypus_figurine: "Фигурка животного"
@@ -1303,25 +1311,25 @@
  small_bell_beaker: "Малый колоколовидный кубок"
  small_bell_beaker.desc: "Колоколовидный кубок с замысловатым узором."
  #AGOT Modified
- #serpentine_budai: "Serpentine Budai"
+ #serpentine_budai: "Хотэй из змеевика"
  serpentine_budai: "Нефритовый лев"
  #AGOT Modified
- #serpentine_budai.desc: "The tiny gestalt of a plump, laughing, bald man."
+ #serpentine_budai.desc: "Небольшой образ тучного, смеющегося лысого человека."
  serpentine_budai.desc: "Небольшой образ свирепого, рычащего восточного льва."
  #Uncommon
- mythical_creature_horn: "Рог, что носит [ROOT.Char.Custom('HornedMythicalCreature')|U]"
+ mythical_creature_horn: "Рог [ROOT.Char.Custom('HornedMythicalCreature_RU_Gen')]"
  mythical_creature_horn.desc: "Кусок рога странной формы. Предположительно, такими рогами владеет [ROOT.Char.Custom('HornedMythicalCreature')]."
- mythical_creature_figurine: "Фигурка [ROOT.Char.Custom('TrinketLookAdjective')|l] — [ROOT.Char.Custom('RegionalMythicalCreature')]"
+ mythical_creature_figurine: "Фигурка [ROOT.Char.Custom('RegionalMythicalCreature_RU_Gen')|l] [ROOT.Char.Custom('TrinketLookAdjective')|l]"
  mythical_creature_figurine.desc: "Эта фигурка передает образ мифологического существа. [ROOT.Char.Custom('RegionalMythicalCreature')] выглядит [ROOT.Char.Custom('TrinketLookAdverbFollowup')], с небольшими драгоценными камнями, которыми славится [ROOT.Char.GetCurrentLocation.GetNameNoTooltip]."
  #AGOT Modified
- #st_davids_taper: "Taper of St David"
+ #st_davids_taper: "Свеча Св. Давида"
  st_davids_taper: "Свеча Старицы"
- st_davids_taper.desc: "Похоже, кто-то пытался поджечь её с обеих сторон."
+ st_davids_taper.desc: "Похоже, кто-то пытался жечь её с обеих сторон."
  #AGOT Modified
- #jira_stick: "Marble Scepter of J'Ira"
+ #jira_stick: "Мраморный скипетр Джиры"
  jira_stick: "Мраморный скипетр Либера"
  #AGOT Modified
- #jira_stick.desc: "While having seen much use, the pointy end is still powerful."
+ #jira_stick.desc: "Несмотря на частое использование, заостренный кончик всё равно внушает уважение."
  jira_stick.desc: "Древний скипетр с изображением паука и змея, бьющихся друг с другом."
  lucky_coin: "Счастливая [ROOT.Char.GetCurrentLocation.GetCulture.GetCollectiveNounNoTooltip|l]ая монета"
  lucky_coin.desc: "[ROOT.Char.GetCurrentLocation.GetCulture.GetCollectiveNounNoTooltip]ая монета — такие чеканит [ROOT.Char.GetCurrentLocation.GetNameNoTooltip].\n\nСменив бессчетное количество рук и карманов, она вытерлась до гладкости."
@@ -1339,16 +1347,16 @@
  easteregg_artifact_nicks_redolence: "Последний аромат"
  easteregg_artifact_nicks_redolence_description: "Небольшой флакон с ароматической жидкостью, от запаха которой любой лишится чувств. Небольшая надпись на пробке гласит: #EMP «Конец уже близок...»#!."
  #AGOT Modified
- #easteregg_artifact_chad_book: "The Annotated Aeneid"
+ #easteregg_artifact_chad_book: "«Энеида» с пометками"
  easteregg_artifact_chad_book: "«На краю света» с пометками"
  #AGOT Modified
- #easteregg_artifact_chad_book_description: "A well-loved and illuminated copy of Virgil's Aeneid clouded by many scribblings — some inane, some insightful."
+ #easteregg_artifact_chad_book_description: "Ценимая и украшенная копия «Энеиды» Вергилия со множеством пометок, как глупых, так и стоящих внимания."
  easteregg_artifact_chad_book_description: "Ценимая и украшенная копия «На краю света» мейстера Балдера со множеством пометок, как глупых, так и стоящих внимания."
  easteregg_artifact_chad_dagger: "Кинжал"
  easteregg_artifact_chad_dagger_description: "Блеск клинка померк от потеков засохшей крови, но ему все мало."
  easteregg_artifact_veronica_book: "Кольца властелина"
  #AGOT Modified
- #easteregg_artifact_veronica_book_description: "A thinly-veiled reference, in book form. Written in finest Portuguese."
+ #easteregg_artifact_veronica_book_description: "Слабо завуалированная отсылка в виде книги. Написана на безупречном португальском."
  easteregg_artifact_veronica_book_description: "Слабо завуалированная отсылка в виде книги. Написана на языке, давно потерянном за морем."
  easteregg_artifact_map_lohmander: "Старый журнал"
  easteregg_artifact_map_lohmander_description: "Небольшая книжка к кожаном переплете, в которой записаны истории скандинавского писаря и его путешествие с запада в Индию. Здесь подробно описаны опасности, маршруты и необходимое снаряжение, начиная от перечня мест, куда необходимо брать с собой воду, заканчивая описанием подходящего вида обучи и так далее. Здесь также приведены сведения о кухне и танцах местных жителей.\n\nКроме того, внутри есть несколько свернутых карт Индии и других мест с заметками о далеких местах и их старых названиях."
@@ -1359,7 +1367,7 @@
  child_toy_template_tt: "Только [Concept( 'child', 'ребенок' )|E] может использовать этот [Concept( 'inventory_artifact', 'личный артефакт' )|E]"
 
  # Blessed Junk
- fp2_blessed_junk: "Фигурка [ROOT.Char.Custom('TrinketLookAdjective')|l] — $blessed_artifact_modifier$"
+ fp2_blessed_junk: "$blessed_artifact_modifier$ [ROOT.Char.Custom('TrinketLookAdjective')|l]"
  fp2_blessed_junk_desc: "[ROOT.Char.Custom('TrinketLookAdverbFollowup')|U] [ROOT.Char.Custom('TrinketLookAdjective')|l], но в остальном бесполезный артефакт. $blessed_artifact_modifier_desc$."
  
  local_artisan_modifier: "Местный ремесленник"
@@ -1499,3 +1507,13 @@
  artifact_tale_of_genji_description: "Предположительно, вдохновленная биографией Минамото $TO_ru$ «Повесть о Гэндзи» — это роман, написанный госпожой Мурасаки. В ней описываются жизнь и любовные похождения вымышленного принца Гэндзи, сына императора."
  artifact_pillow_book: "«Записки у изголовья»"
  artifact_pillow_book_description: "«Записки у изголовья» — это личный дневник поэтессы и придворной дамы Сэй-Сёнагон. Они позволяют нам заглянуть в повседневные сплетни, романы и драмы японской аристократии."
+
+ creature_1_requirements: "Можно открыть с помощью постройки: [GetDomicileBuilding('merchant_company_menagerie_01').GetName]"
+ creature_2_requirements: "Можно открыть с помощью постройки: [GetDomicileBuilding('merchant_company_menagerie_03').GetName]"
+ creature_3_requirements: "Можно открыть с помощью постройки: [GetDomicileBuilding('merchant_company_menagerie_05_prestige').GetName] или [GetDomicileBuilding('merchant_company_menagerie_05_stress').GetName]"
+ library_1_requirements: "Можно открыть с помощью постройки: [GetDomicileBuilding('merchant_company_library_01').GetName]"
+ library_2_requirements: "Можно открыть с помощью постройки: [GetDomicileBuilding('merchant_company_library_03').GetName]"
+ library_3_requirements: "Можно открыть с помощью постройки: [GetDomicileBuilding('merchant_company_library_05_prestige').GetName] или [GetDomicileBuilding('merchant_company_library_05_archive').GetName]"
+ curio_1_requirements: "Можно открыть с помощью постройки: [GetDomicileBuilding('merchant_company_cabinet_01').GetName]"
+ curio_2_requirements: "Можно открыть с помощью постройки: [GetDomicileBuilding('merchant_company_cabinet_03').GetName]"
+ curio_3_requirements: "Можно открыть с помощью постройки: [GetDomicileBuilding('merchant_company_cabinet_05_prestige').GetName] или [GetDomicileBuilding('merchant_company_cabinet_05_opinion').GetName]"

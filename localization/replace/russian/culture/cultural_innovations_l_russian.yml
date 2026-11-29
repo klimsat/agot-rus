@@ -8,39 +8,45 @@
  fabricate_claim_speed: "Скорость [Concept('councillor_task', 'задания' )|E] #V «$task_fabricate_claim$»#!: #P +50%#!"
  promote_culture_speed: "Скорость [Concept('councillor_task', 'задания' )|E] #V «$task_promote_culture$»#!: #P +15%#!"
  same_culture_group_reduced_factionalism: "[vassals|E], [Concept( 'culture', 'культура' )|E] которых имеет общее [Concept( 'heritage', 'наследие' )|E] с вашей, с меньшей вероятностью вступят во [Concept( 'independence_factions', 'фракцию сепаратистов' )|E]"
- reduce_develop_county_penalty_01: "Теперь графство получает штраф за максимальное [Concept('existing_development', 'текущее развитие')|E], когда [Concept('development', 'развитие')|E] достигает #V 20#!"
- reduce_develop_county_penalty_02: "Теперь графство получает штраф за максимальное [Concept('existing_development', 'текущее развитие')|E], когда [Concept('development', 'развитие')|E] достигает #V 35#!"
- reduce_develop_county_penalty_03: "Теперь графство получает штраф за максимальное [Concept('existing_development', 'текущее развитие')|E], когда [Concept('development', 'развитие')|E] достигает #V 55#!"
- reduce_develop_county_penalty_04: "Теперь графство получает штраф за максимальное [Concept('existing_development', 'текущее развитие')|E], когда [Concept('development', 'развитие')|E] достигает #V 90#!"
+ reduce_develop_county_penalty_01: "Теперь графство получает штраф за максимальное [Concept('existing_prosperity', 'текущее процветание')|E], когда [Concept('prosperity', 'процветание')|E] достигает #V 20#!"
+ reduce_develop_county_penalty_02: "Теперь графство получает штраф за максимальное [Concept('existing_prosperity', 'текущее процветание')|E], когда [Concept('prosperity', 'процветание')|E] достигает #V 35#!"
+ reduce_develop_county_penalty_03: "Теперь графство получает штраф за максимальное [Concept('existing_prosperity', 'текущее процветание')|E], когда [Concept('prosperity', 'процветание')|E] достигает #V 55#!"
+ reduce_develop_county_penalty_04: "Теперь графство получает штраф за максимальное [Concept('existing_prosperity', 'текущее процветание')|E], когда [Concept('prosperity', 'процветание')|E] достигает #V 90#!"
  culture_parameter_cheaper_book_inspiration: "Стоимость [Concept('inspiration', 'вдохновения')|E] от книги-[Concept('artifact', 'артефакта')|E]: #P −50%#!"
  culture_parameter_reduces_court_fashion_costs_parameter: "[SelectLocalization( HasDlcFeature( 'royal_court' ), 'reduces_court_fashion_costs_roco', 'blank_line' )]"
  reduces_court_fashion_costs_roco: "Стоимость моды [Concept('court_amenities', 'при дворе')|E]: #P −50%#!"
  
- unlock_tribal_economic_buildings: "Открывает все [economic_buildings|El] племенной эпохи"
- unlock_tribal_military_buildings: "Открывает все [military_buildings|El] племенной эпохи"
- unlock_tribal_fortification_buildings: "Открывает все [fortification_buildings|El] племенной эпохи"
- unlock_early_medieval_economic_buildings: "Открывает все [economic_buildings|El] эпохи раннего Средневековья"
- unlock_early_medieval_military_buildings: "Открывает все [military_buildings|El] эпохи раннего Средневековья"
- unlock_early_medieval_fortification_buildings: "Открывает все [fortification_buildings|El] эпохи раннего Средневековья"
- unlock_high_medieval_economic_buildings: "Открывает все [economic_buildings|El] эпохи Высокого Средневековья"
- unlock_high_medieval_military_buildings: "Открывает все [military_buildings|El] эпохи Высокого Средневековья"
- unlock_high_medieval_fortification_buildings: "Открывает все [fortification_buildings|El] эпохи Высокого Средневековья"
- unlock_late_medieval_economic_buildings: "Открывает все [economic_buildings|El] эпохи позднего Средневековья"
- unlock_late_medieval_military_buildings: "Открывает все [military_buildings|El] эпохи позднего Средневековья"
- unlock_late_medieval_fortification_buildings: "Открывает все [fortification_buildings|El] эпохи позднего Средневековья"
+ unlock_tribal_economic_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$Уровень I для всех [Concept('resource_districts', 'ресурсных районов')|E], где выращивают [GetTradeGoodCategory('trade_category_farmed_goods').GetName|l]\n$BULLET_WITH_TAB$Линии [Concept('building', 'зданий')|E], где в малом количестве выращиваются [GetTradeGoodCategory('trade_category_farmed_goods').GetName|l]"
+ unlock_tribal_fortification_buildings: "Доступны [Concept('districts', 'районы')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('border_forts_district').GetName]\n$BULLET_WITH_TAB$[GetDistrictType('walls_district').GetName]"
+ unlock_early_medieval_military_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('border_forts_district').GetName] уровня II\n$BULLET_WITH_TAB$[GetDistrictType('military_duchy_capital_district').GetName]"
+ unlock_early_medieval_fortification_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('walls_district').GetName] уровня II"
+ unlock_high_medieval_economic_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('guild_district').GetName] уровня III"
+ unlock_high_medieval_military_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('military_duchy_capital_district').GetName] уровня II"
+ unlock_high_medieval_fortification_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('border_forts_district').GetName] уровня III\n$BULLET_WITH_TAB$[GetDistrictType('walls_district').GetName] уровня III"
+ unlock_high_medieval_urban_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('entertainment_district').GetName] уровня III\n$BULLET_WITH_TAB$[GetDistrictType('patrician_district').GetName] уровня III\n$BULLET_WITH_TAB$[GetDistrictType('urban_housing_district').GetName] уровня III"
+ unlock_manorial_buildings: "Доступны [Concept('districts', 'районы')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('manor_houses_district').GetName]\n$EFFECT_LIST_BULLET$Доступны уровни [Concept('duchy_district', 'герцогского района')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('ducal_residence_district').GetName]"
+ unlock_high_medieval_religious_community_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('religious_community_district').GetName] уровня III\n$BULLET_WITH_TAB$[GetDistrictType('manor_houses_district').GetName] уровня III"
+ unlock_early_medieval_maa_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('military_district').GetName] уровня II\n$EFFECT_LIST_BULLET$Доступны линии [Concept('building', 'зданий')|E] в районе «[GetDistrictType('military_district').GetName]»:\n$BULLET_WITH_TAB$[GetBuildingType('armorer_1').GetName]\n$BULLET_WITH_TAB$[GetBuildingType('heavy_cavalry_compound_1').GetName]"
+ unlock_mint_buildings: "Доступны линии [Concept('building', 'зданий')|E]:\n$BULLET_WITH_TAB$[GetBuildingType('mint_1').GetName] в районе «[GetDistrictType('mine_district').GetName]»\n$BULLET_WITH_TAB$[GetBuildingType('bureaucratic_mint_1').GetName] в районе «[GetDistrictType('bureaucratic_district').GetName]»\n$EFFECT_LIST_BULLET$Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('market_district').GetName] уровня II\n$BULLET_WITH_TAB$[GetDistrictType('entrepot_location_district').GetName] уровня II\n$BULLET_WITH_TAB$[GetDistrictType('staple_district').GetName]"
+ unlock_court_officials_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('bureaucratic_district').GetName] уровня IV\n$BULLET_WITH_TAB$[GetDistrictType('governance_district').GetName] уровня IV\n$EFFECT_LIST_BULLET$Доступны линии [Concept('building', 'зданий')|E]:\n$BULLET_WITH_TAB$[GetBuildingType('printing_press_1').GetName] в районе «[GetDistrictType('bureaucratic_district').GetName]»"
+ unlock_early_medieval_holding_tiers: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('castle_holding_district').GetName], [GetDistrictType('city_holding_district').GetName], [GetDistrictType('temple_holding_district').GetName] и [GetDistrictType('temple_citadel_holding_district').GetName] уровня II"
+ unlock_high_medieval_holding_tiers: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('castle_holding_district').GetName], [GetDistrictType('city_holding_district').GetName], [GetDistrictType('temple_holding_district').GetName] и [GetDistrictType('temple_citadel_holding_district').GetName] уровня III"
+ unlock_late_medieval_holding_tiers: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('castle_holding_district').GetName], [GetDistrictType('city_holding_district').GetName], [GetDistrictType('temple_holding_district').GetName] и [GetDistrictType('temple_citadel_holding_district').GetName] уровня IV"
+ unlock_late_medieval_military_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('military_duchy_capital_district').GetName] уровня IV"
+ unlock_late_medieval_fortification_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('border_forts_district').GetName] уровня IV\n$BULLET_WITH_TAB$[GetDistrictType('walls_district').GetName] уровня IV"
  culture_parameter_unlock_late_medieval_gunpowder_units: "Доступны [Concept('men_at_arms', 'профессионалы')|E] — [GetMaA('handgunners').GetName|l]"
  culture_parameter_unlock_fire_lancers_units: "Доступны [Concept('men_at_arms', 'профессионалы')|E] — [GetMaA('fire_lancers').GetName|l]"
- culture_parameter_unlock_powder_magazines: "Открывает линейку [Concept('buildings', 'зданий')|E] [GetBuilding('powder_magazine_01').GetTypeName|V]"
+ culture_parameter_unlock_powder_magazines: "Доступна линия [Concept('building', 'зданий')|E] «[GetBuildingType('gunsmiths_1').GetName]» в районе «[GetDistrictType('military_district').GetName]», когда построено здание «[GetBuildingType('pb_military_04').GetName]»"
  unlocks_naval_raiding: "Открывает возможность устраивать [Concept('raid', 'налеты' )|E] по морю, если вам уже доступны [Concept('raid', 'налеты' )|E]"
  unlocks_sailable_major_rivers: "Открывает возможность ходить по крупным рекам"
  unlocks_adventure_intent: "Открывает [Concept('raid_intent', 'цель налета')|E] #V Приключение#!"
- unlock_wind_furnaces: "Открывает линейку [Concept( 'buildings', 'зданий' )|E] «$building_type_wind_furnace_01$» в прибрежных [Concept( 'holdings', 'владениях' )|E] региона [GetGeographicalRegion('world_india').GetName]"
- culture_parameter_unlock_dragon_kiln_buildings: "Открывает линейку [Concept('duchy_buildings', 'герцогских построек')|E] [GetBuilding('dragon_kiln_01').GetTypeName|V], которые можно возвести в регионах с [Concept('terrain', 'типом местности')|E] #V «Горы»#!, #V «Пустынные горы»#! или #V «Холмы»#!."
+ unlock_wind_furnaces: "Доступна линия [Concept('buildings', 'зданий')|E] «[GetBuildingType('wind_furnace_1').GetName]» в [Concept('counties', 'графствах')|E], где производится [GetTradeGoodType('trade_good_iron').GetName|l]"
+ culture_parameter_unlock_dragon_kiln_buildings: "Доступны линии [Concept('duchy_district', 'герцогского округа')|E] «[GetBuildingType('dragon_kiln_01').GetName]» и [Concept('building', 'здания')|E] «[GetBuildingType('ceramics_dragon_kiln_1').GetName]», которые можно построить на [Concept('terrain', 'типах местности')|E] #V $terrain_mountains|l$#!, #V $terrain_desert_mountains|l$#! и #V $terrain_hills|l$#!"
  
  culture_parameter_nomad_motte_innovation_bonus: "При [Concept('nomadic', 'кочевом')|E] государстве ваши шансы получить #V другие эффекты#! от [Concept('raid_intents', 'целей налета')|E] будут выше"
  nomad_motte_innovation_bonus_desc: "Выше шансы получить #V другие эффекты#! от [Concept('raid_intents', 'целей налета')|E]"
- nomad_innovation_development_01_bonus: "[SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_nomadic' ), 'nomad_innovation_development_01_bonus_desc', 'blank_line' )]"
- nomad_innovation_development_01_bonus_desc: "Затраты [Concept('gold', 'золота')|E] на возведение [Concept('nomad', 'кочевых')|E] [Concept('domicile_building', 'построек в имении')|E]: #P -20%#!"
+ nomad_innovation_prosperity_01_bonus: "[SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_nomadic' ), 'nomad_innovation_prosperity_01_bonus_desc', 'blank_line' )]"
+ nomad_innovation_prosperity_01_bonus_desc: "Затраты [Concept('gold', 'золота')|E] на возведение [Concept('nomad', 'кочевых')|E] [Concept('domicile_building', 'построек в имении')|E]: #P -20%#!"
  nomad_innovation_gavelkind_bonus: "[SelectLocalization( GetPlayer.GetGovernment.HasGovernmentFlag( 'government_is_nomadic' ), 'nomad_innovation_gavelkind_bonus_desc', 'blank_line' )]"
  nomad_innovation_gavelkind_bonus_desc: "[Concept('obedience', 'Покорность')|E] [Concept('courtiers', 'придворных')|E], [Concept('vassals', 'вассалов')|E] и [Concept('tributaries', 'данников')|E]: #P +10#!"
 
@@ -78,10 +84,10 @@
  innovation_mustering_grounds_desc: "Просто набрать людей, готовых за нас сражаться, недостаточно. Выделив клочок земли для тренировок и сбора перед сражением, мы получим более опытных бойцов, которые смогут добыть нам победу."
 
  #AGOT Modified
- #innovation_bannus: "Bannus"
+ #innovation_bannus: "Бан"
  innovation_bannus: "Лорды Марок"
  #AGOT Modified
- #innovation_bannus_desc: "Based on the authority to command men in battle, the bann gives our rulers the power to compel free men to fight for them, forming a legal basis for the mustering of large armies."
+ #innovation_bannus_desc: "Бан — изначально право командовать воинами в сражении. За пределами поля боя бан даст нашим правителям законный повод для сбора больших армий, позволив принуждать вольных людей к участию в войне."
  innovation_bannus_desc: "Именно на марках королевства рождаются самые выносливые бойцы. Пограничные земли первыми сталкиваются с набегами, битвами и нашествиями, поэтому люди там хорошо знакомы с невзгодами."
  eligible_accolade_vanguard_attribute_ACCOLADES_DLC: "[Concept('knights', 'Рыцари' )|E] этой [Concept('culture', 'культуры' )|E] могут получить [accolades|El] «[GetAccoladeType('vanguard_attribute').GetName]»"
  eligible_accolade_vanguard_attribute: "[AddLocalizationIf( HasDlcFeature( 'accolades' ), 'eligible_accolade_vanguard_attribute_ACCOLADES_DLC')]"
@@ -91,6 +97,8 @@
  innovation_quilted_armor: "Стеганый доспех"
  innovation_quilted_armor_desc: "Сшитые из десятка и более слоев льна, эти куртки могут останавливать даже тяжелые стрелы. Это недорогой способ обеспечить броней целый полк."
 
+ innovation_pattern_welding: "Клинки узорной сварки"
+ innovation_pattern_welding_desc: "Переплетая и проковывая вместе железные и стальные прутья, наши кузнецы создают клинки, которые куда прочнее и гибче обычного железа — и в умелых руках они становятся поистине смертоносным оружием. Такие клинки требуют большого мастерства и постоянного ухода, поэтому воины, что носят их при себе, рассчитывают на соответствующее жалованье."
  #Civic
  innovation_gavelkind: "Равный раздел"
  innovation_gavelkind_desc: "Стабильность и процветание идут рука об руку. Мы можем запретить вассалам бороться за власть после смерти старого правителя и создать вместо этого предсказуемую систему наследования. Так мы отчасти избавимся от распрей, неизбежных при передаче наследства."
@@ -100,15 +108,17 @@
 
  innovation_city_planning: "Городское планирование"
  innovation_city_planning_desc: "Проектируя города до начала строительства, мы сможем закрепляться в стратегически значимых местах. Новые города будут более удобны и красивы, по сравнению со старыми, которые строились как попало."
+ unlock_city_planning_holdings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('tribal_economy_prestige_district').GetName] уровня II"
 
  innovation_casus_belli: "Казус белли"
  innovation_casus_belli_desc: "Право сильного было законом в этих землях на протяжении многих веков. Однако, начиная войны с формального повода, мы сможем избегнуть соседского гнева и его неприятных последствий."
 
  innovation_plenary_assemblies: "Народный сбор"
  innovation_plenary_assemblies_desc: "Мы будем обсуждать и разрешать вопросы, связанные с законами, собрав всех свободных мужчин державы. Присутствие обязательно: на всех неявившихся будет налагаться штраф, а в дальнейшем они не смогут влиять на принимаемые решения."
+ unlock_plenary_assemblies_building: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('tribal_holding_district').GetName] уровня II\n$BULLET_WITH_TAB$[GetDistrictType('household_district').GetName]\n$BULLET_WITH_TAB$[GetDistrictType('tribal_wanua_district').GetName] уровня II"
 
- innovation_development_01: "Общественные сооружения"
- innovation_development_01_desc: "Если общественные сооружения, такие как дороги, школы и акведуки, получают достойное финансирование, наши поселения разрастаются, а с ними растет и процветает наш народ."
+ innovation_prosperity_01: "Общественные сооружения"
+ innovation_prosperity_01_desc: "Если общественные сооружения, такие как дороги, школы и акведуки, получают достойное финансирование, наши поселения разрастаются, а с ними растет и процветает наш народ."
 
  innovation_currency_01: "Валюта"
  innovation_currency_01_desc: "Обмен — дело долгое и непрактичное. Официально признанная валюта — например, раковины каури или металлические слитки — ускорит развитие торговли и распространение идей в нашей державе."
@@ -123,6 +133,20 @@
  innovation_longboats: "Драккары"
  innovation_longboats_desc: "Наши драккары — прочные корабли, которые могут добраться куда угодно. Их не страшат даже шторма, что открывает нам все моря."
 
+ innovation_carpet_weaving: "Ткачество ковров"
+ innovation_carpet_weaving_desc: "Ковры одновременно являются важной частью повседневной жизни и престижным товаром, пользующимся спросом при дворах. В Анатолии и Персии распространена традиция изготовления ковров, отличающихся прочностью и красотой."
+ unlock_carpet_weaving_buildings: "Доступны линии [Concept('building', 'зданий')|E]:\n$BULLET_WITH_TAB$[GetBuildingType('rug_weaving_1').GetName] в районе «[GetDistrictType('wool_district').GetName]»\n$BULLET_WITH_TAB$[GetBuildingType('luxury_carpet_workshop_1').GetName] в районе «[GetDistrictType('guild_district').GetName]»"
+ innovation_mead_brewing: "Медоварение"
+ innovation_mead_brewing_desc: "Использование мёда для приготовления алкогольных напитков особенно распространено на севере Европы."
+ culture_parameter_unlocks_mead_brewery: "Доступны линии [Concept('building', 'зданий')|E]:\n$BULLET_WITH_TAB$[GetBuildingType('mead_brewery_1').GetName] в районе «[GetDistrictType('honey_district').GetName]»"
+ unlocks_mead_brewery_name: "#V $innovation_mead_brewing$#!"
+ innovation_stockfisk: "Вяленая рыба"
+ innovation_stockfisk_desc: "После сушки на деревянных стойках под открытым небом рыба может храниться годами, благодаря чему мы можем запасать её на зиму и для долгих экспедиций, а также продавать жителям дальних земель."
+ innovation_damascus_steel: "Дамасская сталь"
+ innovation_damascus_steel_desc: "Ближневосточные кузнецы довели до совершенства метод ковки более прочных и острых клинков. Эти клинки, подчас богато украшенные, прочно ассоциируются с рынками Дамаска."
+ culture_parameter_damascus_steel_smithing: "Увеличивает эффект от потребности в #TOOLTIP:TRADE_GOOD_CATEGORY_TYPE,trade_category_base_metals #L простых металлах#!#! в [Concept('buildings', 'зданиях')|E] «[GetBuildingType('blacksmiths_guild_1').GetName]» и «[GetBuildingType('bladesmiths_of_toledo_1').GetName]»"
+ innovation_calicoes_and_muslin: "Ситец и муслин"
+ innovation_calicoes_and_muslin_desc: "С незапамятных времён Индия была центром массового производства качественных тканей и главным их экспортёром. Римляне называли эту ткань «вышитым ветром», который торговцы привозили их далёких земель, а со временем порт Каликута стал известен как центр торговли ситцем."
  innovation_war_camels: "Боевые верблюды"
  innovation_war_camels_desc: "Верблюды от природы приспособлены для жизни в засушливой местности, но к битвам их необходимо готовить специальным образом. Наши заводчики и дрессировщики помогут нам создать небывалую конницу, и мы станем повелителями песков."
  eligible_accolade_camelry_attribute_ACCOLADES_DLC: "[Concept('knights', 'Рыцари' )|E] этой [Concept('culture', 'культуры' )|E] могут получить [accolades|El] «[GetAccoladeType('camelry_attribute').GetName]»"
@@ -193,6 +217,9 @@
  eligible_accolade_lancer_attribute: "[AddLocalizationIf( HasDlcFeature( 'accolades' ), 'eligible_accolade_lancer_attribute_ACCOLADES_DLC')]"
  unlock_maa_armored_horsemen: "Доступны [Concept('men_at_arms', 'профессионалы')|E] — [GetMaA('armored_horsemen').GetName|l]"
 
+ innovation_riveted_mail: "Хаубергион"
+ innovation_riveted_mail_desc: "Кольчуга — золотой стандарт доспехов, и до недавнего времени нередки были случаи, когда только самые знатные среди нас могли себе её позволить. Но благодаря упрощённым методам производства мы можем сделать кольчуги стандартным доспехом для всех наших профессиональных полков."
+
  #Civic
  innovation_hereditary_rule: "Наследное правление"
  innovation_hereditary_rule_desc: "Разделяя державу между всеми возможными наследниками, мы нарушаем единство нашего народа. Вместо того чтобы дробить земли при каждом наследовании, мы можем обеспечить стабильность и процветание своих владений, установив систему наследного правления."
@@ -206,8 +233,8 @@
  innovation_chronicle_writing: "Составление хроники"
  innovation_chronicle_writing_desc: "Больше истории о завоеваниях нашего семейства не будут передаваться из уст в уста. Мы начнем вести записи о всех наших достижениях. Это вдохновит грядущие поколения на подвиги и позволит нашим потомкам обосновать притязания на земли, которые должны принадлежать нам по праву."
 
- innovation_armilary_sphere: "Армиллярная сфера"
- innovation_armilary_sphere_desc: "Эти устройства, состоящие из сферической рамы и движущихся колец, позволяют описывать и предсказывать движение небесных сфер. Это не просто поразительный астрономический прибор: полученные знания помогают нашим капитанам ориентироваться в открытом море."
+ innovation_armilary_sphere: "Астролябия"
+ innovation_armilary_sphere_desc: "Астролябии помогают нам вычислять углы солнца и известных звёзд, что помогает вычислить широту. Подобные навигационные инструменты, или их более усложнённый вариант, армиллярная сфера, позволяют нам ориентироваться в море вдали от берегов."
 
  innovation_baliffs: "Магистраты"
  innovation_baliffs_desc: "Правитель не может успевать всюду. Назначив магистратов и других представителей, которые будут проводниками воли повелителя в землях державы, мы сможем более эффективно править нашими обширными землями."
@@ -218,8 +245,8 @@
  innovation_baliffs_latin: "Потестас"
  innovation_baliffs_latin_desc: "Термином #italic потестас#! древние римляне обозначали право власть имущих творить, внедрять и применять законы. Эта концепция наделяла магистратов полномочиями вершить закон по всей державе. Если мы наделим местную администрацию #italic потестас#!, область нашего контроля заметно возрастет без потери эффективности."
 
- innovation_development_02: "Общинное правительство"
- innovation_development_02_desc: "В крупных городах иногда возникают сложности, которые могут привести к настоящим бедам. Если дать местным советам определенную толику самостоятельности, они смогут решать проблемы на месте, не привлекая короля."
+ innovation_prosperity_02: "Общинное правительство"
+ innovation_prosperity_02_desc: "В крупных городах иногда возникают сложности, которые могут привести к настоящим бедам. Если дать местным советам определенную толику самостоятельности, они смогут решать проблемы на месте, не привлекая короля."
 
  innovation_currency_02: "Монетная система"
  innovation_currency_02_desc: "Нерегулируемые валюты хаотичны и нестабильны, а для торговли это — смерть. Наше спасение — чеканная монета точно отмеренного веса с монаршьей печатью."
@@ -261,16 +288,21 @@
  innovation_advanced_bowmaking: "Улучшенное изготовление луков"
  innovation_advanced_bowmaking_desc: "Хотя традиционно лучники сами изготавливали свои луки и заботились о них, ремесленники начали делать луки нового типа, более мощные и сложные. Приняв их на вооружение, мы превратим мастеров-лукоделов в бесценный военный ресурс."
  unlock_maa_crossbowmen: "Доступны [Concept('men_at_arms', 'профессионалы')|E] — [GetMaA('crossbowmen').GetName|l]"
+ unlock_advanced_bowmaking_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetBuildingType('archery_ranges_3').GetName] в районе «[GetDistrictType('military_district').GetName]»"
  eligible_accolade_crossbower_attribute_ACCOLADES_DLC: "[Concept('knights', 'Рыцари' )|E] этой [Concept('culture', 'культуры' )|E] могут получить [accolades|El] «[GetAccoladeType('crossbowmen_attribute').GetName]»"
  eligible_accolade_crossbower_attribute: "[AddLocalizationIf( HasDlcFeature( 'accolades' ), 'eligible_accolade_crossbower_attribute_ACCOLADES_DLC')]"
+
+ innovation_coat_of_plates: "Пластинчатые доспехи"
+ innovation_coat_of_plates_desc: "Если изнутри укрепить прочную ткань рядами налегающих друг на друга железных пластин, наши воины получат защиту, почти не уступающую цельному доспеху, но при гораздо меньшем весе. Оснастить такими доспехами целый полк — дело хлопотное и недешёвое, зато их обладатели выдержат удары, которые беззащитного воина свалили бы моментально."
 
  #Civic
 
  innovation_heraldry: "Геральдика"
  innovation_heraldry_desc: "Благодаря системе наследуемых символов представители благородных семейств начнут воспринимать себя как часть некоей большей системы. Они начнут больше заботиться о репутации всей династии, вместо того чтобы гнаться за личным статусом."
 
- innovation_windmills: "Ветряные мельницы"
- innovation_windmills_desc: "Изобретение вертикальной ветряной мельницы позволило нам использовать силу ветра эффективнее, чем когда бы то ни было. Это значительно снизило усилия, необходимые для перемалывания зерна и обработки сырья."
+ innovation_windmills: "Улучшенные мельницы"
+ innovation_windmills_desc: "Вертикальные ветряные мельницы вращаются везде, где есть ветер, благодаря чему наши мельники больше не зависят от падающей воды. Зубчатые валы теперь обрабатывают не только зерно: молоты валяют сукно, мехи раздувают кузни, а пилы вгрызаются в дерево, которое в прошлом приходилось рубить руками."
+ unlock_windmills_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$Уровень V для всех [Concept('resource_districts', 'ресурсных районов')|E]; исключение: [GetDistrictType('fish_district').GetName|l]\n$BULLET_WITH_TAB$[GetDistrictType('villages_district').GetName] уровня III"
 
  #CK3AGOT Modified
  #innovation_divine_right: "Право помазанника божьего"
@@ -287,13 +319,16 @@
  innovation_guilds: "Гильдии"
  innovation_guilds_desc: "По мере расширения наших земель становится все труднее напрямую контролировать торговые пути, проходящие через наш домен. Даровав хартии объединениям торговцев и ремесленников, мы обеспечим им большую независимость в делах и при этом будем по-прежнему извлекать прибыль из их предприятий."
 
- innovation_development_03: "Урбанизация"
+ innovation_prosperity_03: "Урбанизация"
  #AGOT Modified
- #innovation_development_03_desc: "Величие Рима, Византии и Дели уходит корнями в историю, и тягаться с ним, казалось бы, невозможно. Но наша инфраструктура и население растут. Наконец-то мы можем построить новые поселения, которые смогут поспорить с древними городскими центрами."
- innovation_development_03_desc: "Великие города Эссоса издавна выделялись как реликвии великого, непревзойденного наследия. Но наша инфраструктура и население растут. Наконец-то мы можем построить новые поселения, которые смогут поспорить с древними городскими центрами."
+ #innovation_prosperity_03_desc: "Величие Рима, Византии и Дели уходит корнями в историю, и тягаться с ним, казалось бы, невозможно. Но наша инфраструктура и население растут. Наконец-то мы можем построить новые поселения, которые смогут поспорить с древними городскими центрами."
+ innovation_prosperity_03_desc: "Великие города Эссоса издавна выделялись как реликвии великого, непревзойденного наследия. Но наша инфраструктура и население растут. Наконец-то мы можем построить новые поселения, которые смогут поспорить с древними городскими центрами."
 
  innovation_currency_03: "Банковская система"
  innovation_currency_03_desc: "Чем лучше развита торговля, тем больше тяжелых монет переходит из рук в руки. Но если деньги будут храниться в охраняемых сокровищницах, а передаваться будет лишь право на владение ими, покупать и продавать товары станет гораздо проще и быстрее."
+
+ innovation_blast_furnaces: "Доменные печи"
+ innovation_blast_furnaces_desc: "Нагнетая воздух в высокую печь на древесном угле, мы можем выплавлять железо в таких объёмах и такого качества, о которых наши предки не смели и мечтать. Если раньше кузнецу приходилось плавить руду по кусочкам, то теперь её плавят тонными."
 
  #Regional
 
@@ -332,6 +367,9 @@
  innovation_plate_armor: "Пластинчатый доспех"
  innovation_plate_armor_desc: "Умело выполненный пластинчатый доспех с подвижными суставами — это практически идеальный вариант брони. Он обеспечивает куда большую подвижность по сравнению с ранними доспехами и при этом почти неуязвим для вражеского оружия."
 
+ innovation_tempered_steel: "Закалённая сталь"
+ innovation_tempered_steel_desc: "Мы обнаружили способ сделать сталь твёрже, но при этом менее хрупкой. Для начала нужно раскалить её, затем быстро охладить, а затем нагреть ещё раз. Так мы можем получить оружие, которое твёрже и прочнее старых изделий из стали."
+
  #Civic
 
  innovation_primogeniture: "Примогенитура"
@@ -358,10 +396,10 @@
  innovation_court_officials_desc: "Наша держава расширилась настолько, что даже мелкие землевладельцы не могут эффективно управляться со своими владениями. Назначение придворных чиновников и бюрократов, которые будут разбираться с повседневными делами, гарантирует, что шестерни государственной машины и впредь будут крутиться без затруднений. "
 
  #CK3AGOT Modified
- #innovation_development_04: "Идеи Возрождения"
- #innovation_development_04_desc: "С расцветом науки, философии и логики наши города превратились в удивительные светочи образования и прогресса. Технологии и культура стремительно развиваются, и перед нами раскрываются возможности, о которых мы прежде не могли и мечтать."
- innovation_development_04: "Разрастание городов"
- innovation_development_04_desc: "Эта культура признаёт важность сильных экономических центров для процветания державы и народа."
+ #innovation_prosperity_04: "Идеи Возрождения"
+ #innovation_prosperity_04_desc: "С расцветом науки, философии и логики наши города превратились в удивительные светочи образования и прогресса. Технологии и культура стремительно развиваются, и перед нами раскрываются возможности, о которых мы прежде не могли и мечтать."
+ innovation_prosperity_04: "Разрастание городов"
+ innovation_prosperity_04_desc: "Эта культура признаёт важность сильных экономических центров для процветания державы и народа."
 
  innovation_currency_04: "Простые векселя"
  innovation_currency_04_desc: "Новые банковские системы развиваются, и долговые обязательства, зафиксированные на бумаге, позволяют горожанам продавать товары и услуги легко и быстро даже в далеких землях, не связываясь с тяжелым золотом, которое к тому же так легко отнять."
@@ -372,6 +410,8 @@
  innovation_wierdijks_desc: "Строительство прочных и надежных дамб жизненно важно, если мы хотим успешно развиваться на низменных землях. Укрепляя земляные дамбы морскими водорослями, мы увеличим прочность и долговечность конструкций."
 
  innovation_condottieri: "Кондотьеры"
+ unlock_maa_condottieri_GDP_DLC: "Доступны [Concept('men_at_arms', 'профессионалы')|E] — [GetMaA('condottieri').GetName|l]"
+ unlock_maa_condottieri: "[AddLocalizationIf( HasDlcFeature( 'silk_and_silver' ), 'unlock_maa_condottieri_GDP_DLC')]"
  innovation_condottieri_desc: "Италия богата и находится едва ли не в центре мира. Именно поэтому наемники, не занятые в войнах, стекаются сюда. А раз они уже здесь, пускай предоставят нам скидку за свои услуги."
 
  innovation_deccan_unity: "Единство Деккана"
@@ -392,30 +432,36 @@
  #################
 
  #AGOT Disabled
- # culture_parameter_silk_road_innovation_parameter: "May only be acquired as a potential [cultural_fascination|E] via [GetCulturePillar('heritage_chinese').GetName] [heritage|E], the [GetCultureTradition('tradition_sinophilic').GetName] [tradition|E], or the [silk_road|E]"
+ # culture_parameter_silk_road_innovation_parameter: "[SelectLocalization( HasDlcFeature( 'all_under_heaven' ), 'culture_parameter_silk_road_innovation_parameter_tgp', 'culture_parameter_silk_road_innovation_parameter_no_tgp' )]"
+ culture_parameter_silk_road_innovation_parameter_tgp: "Можно получить как потенциальный [Concept('cultural_fascination', 'культурный интерес')|E] через #L [GetCulturePillar('heritage_chinese').GetName|l]ое#! [Concept('heritage', 'наследие')|E], [Concept('tradition', 'традицию')|E] «[GetCultureTradition('tradition_sinophilic').GetName]» или через [Concept('situation', 'ситуацию')|E] «[GetSituation('silk_road_situation').GetName]»"
+ culture_parameter_silk_road_innovation_parameter_no_tgp: "Можно получить как потенциальный [Concept('cultural_fascination', 'культурный интерес')|E] через #L [GetCulturePillar('heritage_chinese').GetName|l]ое#!, #L [GetCulturePillar('heritage_korean').GetName|l]ое#!, #L [GetCulturePillar('heritage_buyeo').GetName|l]ое#! или #L [GetCulturePillar('heritage_viet').GetName|l]ое#! [Concept('heritage', 'наследие')|E] или через [Concept('situation', 'ситуацию')|E] «[GetSituation('silk_road_situation').GetName]»"
 
  innovation_fire_medicine: "Огонь медицины" #'Huoyao,' 火藥
  innovation_fire_medicine_desc: "Постигая тайны жизни, порой можно обнаружить вещи, которые несут лишь смерть... Сочетание серы и селитры с другими горючими материалами представляет собой легковоспламеняющуюся смесь, которая буквально взрывается при горении."
 
  #AGOT Modified
- # innovation_champa_rice: "Champa Rice"
+ # innovation_champa_rice: "Рис Чампа"
  innovation_champa_rice: "Золотистый рис"
  #AGOT Modified AUH TODO
- # innovation_champa_rice_desc: "Rice requires an abundance of time and water — except for the rice from Champa. This variety grows faster, survives droughts better, and gives a more bountiful yield than practically any other sort of rice known. In some cases, it can even be harvested twice in one year. Properly managed, this rice can boost farms and fuel a population boom."
+ # innovation_champa_rice_desc: "Обычно на созревание риса уходит много времени и воды, однако в Чампе выращивают необычный сорт риса, который растет гораздо быстрее и лучше других переносит засухи. Если соблюдать все необходимые условия, то собирать урожай этого риса можно дважды в год. Использование такого сорта может заметно повысить эффективность ферм и обеспечить прирост населения."
  innovation_champa_rice_desc: "Обычно рис требует много времени и воды — за исключением золотистого риса. Этот сорт растёт быстрее, лучше переносит засухи и даёт более обильный урожай, чем почти любой другой известный вид. В некоторых случаях его можно собирать дважды в год. При должном управлении такой рис способен повысить эффективность ферм и стимулировать рост населения."
 
- culture_parameter_champa_rice_wet_land_paddies: "Линии [Concept('buildings', 'зданий')|E] «[GetBuilding('paddy_fields_01').GetTypeName|V]» и «[GetBuilding('farm_estates_01').GetTypeName|V]» можно строить в регионах с типом местности «[GetTerrain( 'wetlands' ).GetName]»"
- culture_parameter_champa_rice_building_bonuses: "Линия [Concept('buildings', 'зданий')|E] «[GetBuilding('paddy_fields_01').GetTypeName|V]» приносит дополнительные бонусы"
- building_paddy_fields_requirement_terrain_tt: "Одно из перечисленного:\n$EFFECT_LIST_BULLET$тип местности [Concept('province', 'провинции')|E] — [GetTerrain( 'terraced_hills' ).GetName|l];\n$EFFECT_LIST_BULLET$тип местности [Concept('province', 'провинции')|E] — [GetTerrain( 'floodplains' ).GetName|l], и она расположена в [Concept('region', 'регионе')|E] «[GetGeographicalRegion('paddy_fields_region').GetName]»;\n$EFFECT_LIST_BULLET$тип местности [Concept('province', 'провинции')|E] — [GetTerrain( 'wetlands' ).GetName|l], а ее [Concept('culture', 'культура')|E] обладает [Concept('innovation', 'инновацией')|E] #V «$innovation_champa_rice$»#!;\n$EFFECT_LIST_BULLET$тип местности [Concept('province', 'провинции')|E] — [GetTerrain( 'hills' ).GetName|l] или [GetTerrain( 'jungle' ).GetName|l], а ее [Concept('culture', 'культура')|E] обладает [Concept('tradition', 'традицией')|E] «[GetCultureTradition('tradition_tgp_rice_cultivators').GetName|V]»."
+ culture_parameter_champa_rice_wet_land_paddies: "На #TOOLTIP:TERRAIN,wetlands #L болотах#!#! можно построить район «[GetDistrictType('rice_district').GetName]»"
+ culture_parameter_champa_rice_building_bonuses: "Линия [Concept('building', 'зданий')|E] «[GetBuildingType('rice_resource_building_1').GetName]» даёт дополнительные бонусы на #TOOLTIP:TERRAIN,wetlands #L болотах#!#!"
+ building_paddy_fields_requirement_terrain_tt: "Одно из перечисленного:\n$EFFECT_LIST_BULLET$тип местности [Concept('barony', 'баронства')|E] — [GetTerrain( 'terraced_hills' ).GetName|l];\n$EFFECT_LIST_BULLET$тип местности [Concept('barony', 'баронства')|E] — [GetTerrain( 'floodplains' ).GetName|l], и оно расположено в [Concept('region', 'регионе')|E] «[GetGeographicalRegion('paddy_fields_region').GetName]»;\n$EFFECT_LIST_BULLET$тип местности [Concept('barony', 'баронства')|E] — [GetTerrain( 'wetlands' ).GetName|l], а его [Concept('culture', 'культура')|E] обладает [Concept('innovation', 'инновацией')|E] #V «$innovation_champa_rice$»#!;\n$EFFECT_LIST_BULLET$тип местности [Concept('barony', 'баронства')|E] — [GetTerrain( 'hills' ).GetName|l] или [GetTerrain( 'jungle' ).GetName|l], а его [Concept('culture', 'культура')|E] обладает [Concept('tradition', 'традицией')|E] «[GetCultureTradition('tradition_tgp_rice_cultivators').GetName|V]»."
 
  innovation_sericulture: "Шелководство"
  innovation_sericulture_desc: "Производство шелка — сложное, но весьма прибыльное дело. Те, кто владеет этим ремеслом, извлекают из этого большую выгоду, и потому ревностно хранят свои знания в тайне."
  culture_parameter_unlocks_silk_buildings_parameter: "Открывает линию [Concept('domicile_buildings', 'построек в имении')|E] «[GetDomicileBuilding('silk_01').GetNameNoTooltip|V]»"
 
  #AGOT Modified
- # innovation_dragon_kiln: "Dragon Kilns"
+ # innovation_dragon_kiln: "Драконьи печи"
  innovation_dragon_kiln: "Форфоровая печь"
  innovation_dragon_kiln_desc: "Качественный фарфор можно изготовить только в специальных печах, расположенных вблизи месторождений глины. Их строят на пологих склонах, чтобы горячий воздух мог подниматься по камерам и нагревать их до высоких температур, необходимых для создания наиболее твердых видов керамики. Несмотря на сложную конструкцию, эти печи позволяют производить первоклассные изделия, которые можно встретить при любом уважающем себя дворе."
+
+ innovation_lacquerware: "Лаковые изделия"
+ innovation_lacquerware_desc: "Искусство лакировки, превращающее растительный сок и дерево в дорогие и престижные предметы, невероятно старо и столько же сложно в освоении. Оно ведёт своё начало из Японии и Китая и постепенно распространилось по Восточной Азии вместе с самими лаковыми изделиями."
+ culture_parameter_unlock_lacquerware_buildings: "Доступна линия [Concept('buildings', 'зданий')|E] «[GetBuildingType('lacquerware_workshop_1').GetName]» в районах «[GetDistrictType('forestry_district').GetName]»"
 
  innovation_rocket_cart: "Огненные повозки"
  innovation_rocket_cart_chinese: "Хуо Че" #火車 (Huǒchē)
@@ -424,23 +470,24 @@
  innovation_rocket_cart_chinese_desc: "$innovation_rocket_cart_desc$"
  innovation_rocket_cart_koreanic_desc: "$innovation_rocket_cart_desc$"
 
+ innovation_tea_culture: "Чайная культура"
+ innovation_tea_culture_desc: "Чаепитие — это не просто способ заварить листья в горячей воде. В некоторых странах оно превратилось в настоящее искусство. Чай пьют и в одиночестве, и в кругу близких, а сама традиция стала неотъемлемой частью общественной жизни."
+ culture_parameter_unlocks_tea_house_buildings: "Доступна линия [Concept('building', 'зданий')|E] «[GetBuildingType('tea_house_1').GetName]» в районе «[GetDistrictType('entertainment_district').GetName]»"
+
  innovation_compass: "Компас"
  innovation_compass_desc: "С помощью простого магнита можно легко определить, в каком направлении мы движемся. Возможно, в будущем технологии позволят нам ориентироваться на любой местности с высочайшей точностью, даже не спрашивая у других дорогу."
  culture_parameter_cheaper_adventure_inspiration: "Стоимость [Concept('inspiration', 'вдохновения')|E] от приключения: #P −50%#!"
 
  innovation_block_printing: "Ксилография"
  innovation_block_printing_desc: "Из нескольких резных деревянных дощечек можно собрать штампы, которые можно многократно использовать для печати текста или изображений на любом подходящем материале. Это значительно упрощает процесс создания книг, а также делает их более дешевыми и доступными для населения."
- culture_parameter_block_printing_scriptorium_bonuses: "[SelectLocalization( HasDlcFeature( 'legends' ), 'culture_parameter_block_printing_scriptorium', 'blank_line' )]"
- culture_parameter_block_printing_scriptorium: "Линия [Concept('buildings', 'зданий')|E] «[GetBuilding('scriptorium_01').GetTypeName|V]» приносит дополнительные бонусы"
- culture_parameter_block_printing_university_bonuses: "[SelectLocalization( HasDlcFeature( 'wards_and_wardens' ), 'culture_parameter_block_printing_university_bonuses_text', 'blank_line' )]"
- culture_parameter_block_printing_university_bonuses_text: "Затраты на учебные материалы для занятия «[GetActivityType('activity_adult_education').GetName]»: #P −50%#!"
+ culture_parameter_block_printing_scriptorium_bonuses: "$culture_parameter_block_printing_scriptorium$"
+ culture_parameter_block_printing_scriptorium: "Линия [Concept('building', 'зданий')|E] «[GetBuildingType('scriptorium_1').GetName]» даёт дополнительные бонусы"
 
  innovation_grenades: "Гранаты"
  innovation_grenades_desc: "Сколько бы ни развивались вооружения, один древнейший инструмент никогда не утратит своей ценности: человеческая рука. Любой, кто умеет относительно метко бросать предметы, может метать небольшие сосуды с горючей или взрывающейся смесью. Если раздать солдатам такие гранаты перед боем, у них будет дополнительная возможность для атаки и ошеломления врага."
 
  innovation_cupellation: "Купеляция"
  innovation_cupellation_desc: "В особых высокотемпературных печах можно отделять драгоценные металлы от сырья при выплавке руды. Так мы получим чистые образцы, которые можно передать пробирерам. Купелирование руды из свинцового рудника — лучший способ определить, сколько там серебра, а купеляция золота поможет определить, достаточно ли оно чистое для монетного двора."
- culture_parameter_cupellation_mine_building_bonuses: "[Concept('baronies', 'Баронства')|E], [Concept('holding', 'владения')|E] которых платят [Concept('taxes', 'налоги')|E] за [Concept('special_building', 'особую постройку')|E] #V Шахта#!: #P @gold_icon![EmptyScope.ScriptValue('innovation_cupellation_mine_tax_bonus_value')|%0+=]#! "
 
  innovation_lacquered_armor: "Лакированный доспех"
  innovation_lacquered_armor_desc: "Тщательная обработка доспехов определенными смолами позволяет усилить их крепость и защитить тяжелые железные пластины от капризов погоды. Мы применяли эту технологию и раньше, но в основном к ящикам, бутылкам и прочим промышленным товарам. А лакированная броня — это новый уровень защиты и самих солдат, и их снаряжения."
@@ -452,7 +499,7 @@
 
  innovation_waterworks: "Водопровод"
  innovation_waterworks_desc: "Вода — олицетворение жизни, но она нужна не только для утоления жажды и полива. Если к ресурсу, который буквально падает с неба, отнестись с должным вниманием, он станет пищей для машин куда мощнее любых животных, наполнит рукотворные каналы, по которым поплывут корабли с путешественниками и торговцами. А улицы городов станут куда чище и опрятнее."
- culture_parameter_unlocks_waterworks_buildings: "Открывает линейку [Concept('buildings', 'зданий')|E] «[GetBuilding('waterworks_01').GetTypeName|V]»"
+ culture_parameter_waterworks_agricultural_bonuses: "Линии [Concept('buildings', 'зданий')|E] #V $qanat_system$#!, #V $monsoon_water_management$#!, #V $irrigation_network$#! и #V $water_management$#! приносят дополнительные [Concept('agricultural_tax', 'налоги с сельского хозяйства')|E]"
 
  innovation_tiefutu: "$tiefutu$"
  innovation_tiefutu_desc: "$tiefutu_flavor$"
@@ -462,16 +509,20 @@
 
  innovation_coking: "Коксование"
  innovation_coking_desc: "Без угля в кузнечном деле никуда, но чтобы превратить древесину в этот ценнейший ресурс, нужны леса. Если же нагревать уголь в углеобжигательной печи, можно получить кокс — не менее ценный ресурс для любой индустрии, требующей огня, зато для его производства не обязательно вырубать целый лес."
- culture_parameter_coking_smith_bonuses: "Линии [Concept('buildings', 'зданий')|E] «[GetBuilding('smiths_01').GetTypeName|V]» и «[GetBuilding('blacksmiths_01').GetTypeName|V]» приносят дополнительные бонусы"
+ culture_parameter_coking_smith_bonuses: "Линия [Concept('duchy_district', 'герцогского округа')|E] «[GetBuildingType('blacksmiths_01').GetName]» даёт дополнительные бонусы"
 
  innovation_composite_crossbow: "Композитные арбалеты"
  innovation_composite_crossbow_desc: "Как и у простых луков, упругость плеч определяет силу натяжения. Если укрепить плечи рогом или даже сталью, эта сила, а значит, и дальность стрельбы, и мощность арбалета вырастут в разы по сравнению с любым его деревянным родичем. Кроме того, такое оружие будет надежнее и долговечнее."
 
  #AGOT Modified
- # innovation_pharmacopoeia: "Pharmacopoeia"
+ # innovation_pharmacopoeia: "Фармакопея"
  innovation_pharmacopoeia: "Обученные целители"
  innovation_pharmacopoeia_desc: "Всем хорошим врачам полагается знать, как приготовить правильное лекарство в правильное время из правильных ингредиентов, приготовленных в правильном количестве с соблюдением необходимых правил. Чаще всего эти технологии передаются непосредственно от мастера к подмастерью, но если #italic записать#! рецепты определенных лекарств, это поможет существенно упростить стандартизацию и распространение лекарственных препаратов."
  culture_parameter_physician_pharmacopoeia_bonus: "Эффективность лечения персонажем с [Concept('court_position', 'положением при дворе')|E] «[GetCourtPositionType('court_physician_court_position').GetName()]»: #P +20%#!"
+
+ innovation_glassmaking: "Стеклоделие"
+ innovation_glassmaking_desc: "Благодаря методичным экспериментам с песком, золой и огнём наши ремесленники научились создавать чистое стекло, подлежащее обработке. Это ремесло позволяет создавать окна, сосуды и декоративные элементы, озаряющие светом и красотой здания и дворы."
+ unlocks_glassmakers_guild: "Доступна линия [Concept('building', 'зданий')|E]:\n$BULLET_WITH_TAB$[GetBuildingType('guild_glassmakers_1').GetName] в районе «[GetDistrictType('guild_district').GetName]»"
 
   ##################
   # TGP Siege Units Unlock
@@ -489,3 +540,73 @@
  unlock_maa_bombard: "Доступны [Concept('men_at_arms', 'профессионалы')|E] — [GetMaA('bombard').GetName|l]"
  unlock_maa_trebuchet: "Доступны [Concept('men_at_arms', 'профессионалы')|E] — [GetMaA('trebuchet').GetName|l]"
  unlock_maa_mangonel: "Доступны [Concept('men_at_arms', 'профессионалы')|E] — [GetMaA('mangonel').GetName|l]"
+
+ innovation_heavy_plow: "Тяжелый плуг"
+ innovation_heavy_plow_desc: "Быки или лошади могут утянуть ещё более тяжёлые железные плуги, если установить их на колёса и запрячь несколько животных. Эта инновация позволяет нам обрабатывать земли, культивация которых ранее была невозможна или крайне затруднена."
+ innovation_heavy_plow_eri: "Система эри"
+ innovation_heavy_plow_eri_desc: "Сеть обнесённых валами цистерн захватывает воду во время муссонов и удерживает её на протяжении засушливых месяцев, что позволяет нам сеять, выращивать и пожинать плоды в течение всего года."
+ innovation_heavy_plow_transplanting: "Пересадка и прививание"
+ innovation_heavy_plow_transplanting_desc: "С помощью знаний о том, как ухаживать за растениями и способствовать их распространения, мы можем значительно увеличить нашу урожайность."
+ culture_parameter_stone_forts: "Зданиям «[GetBuildingType('wall_wardens_offices_1').GetName]» требуются [GetTradeGoodType('trade_good_stone').GetNameWithIcon|l], а не [GetTradeGoodCategory('trade_category_carpentry_supplies').GetName|l]"
+ culture_parameter_heavy_plow: "Району «[GetDistrictType('grain_district').GetName]» теперь будут требоваться [GetTradeGoodType('trade_good_iron').GetNameWithIcon|l] и [GetTradeGoodCategory('trade_category_beasts_of_burden').GetName|l], а не только [GetTradeGoodType('trade_good_cattle').GetNameWithIcon|l]"
+ innovation_prospecting: "Разведка месторождений"
+ innovation_prospecting_desc: "Активный и методичный поиск новых рудных жил позволит нам значительно расширить горный промысел в нашей державе."
+ innovation_coppicing: "Лесопосадки"
+ innovation_coppicing_desc: "Тщательный уход вместе с методичной и организованной вырубкой деревьев позволят нам значительно повысить продуктивность лесозаготовок и сопутствующего производства, например, углежогов и сборщиков хвороста."
+ innovation_monasticism: "Монашество"
+ innovation_monasticism_desc: "Хотя монастыри придумали не вчера, их стало больше, и они сами стали больше. Там, где раньше были уединённые скиты, теперь возникают целые религиозные общины со своей экономикой и светскими поселениями."
+ innovation_craft_ordinances: "Ремесленные постановления"
+ innovation_craft_ordinances_desc: "Хотя ремесленники не в восторге от предписаний, они ценят возможность создавать правила для своих отраслей. Все только выиграют от контроля за качеством и ценами."
+ innovation_merchant_law: "Торговый закон"
+ innovation_merchant_law_desc: "Записав обычаи, лежащие в основе нашей торговли, и навязав следование их букве, мы обеспечим более свободный и более упорядоченный обмен товарами на наших землях."
+ innovation_vaulting: "Сводчатые перекрытия"
+ innovation_vaulting_desc: "Высокие и изящные своды не только вдохновляют своим видом, но и делают строительство потолков в больших зданиях более безопасным. Теперь наши каменщики тратят меньше камня на возведение сводов, а построенные ими здания простоят дольше."
+ innovation_putting_out_system: "Кустарное производство"
+ innovation_putting_out_system_desc: "Наличие масштабной организации производства, распространяющейся на каждый дом и каждое домовладение в нашей державе, позволяет нам добиваться куда большей эффективности. Торговцы возьмут на себя закупку сырья и продажу конечного продукта."
+ innovation_deep_mining: "Подземная добыча"
+ innovation_deep_mining_desc: "Чтобы добывать полезные ископаемые на ранее недоступных глубинах, мы придумали ряд технических решений, включая укреплённые деревом штольни, улучшенное осушение и лебёдки. Эти нововведения позволили нам следовать за рудными жилами глубже, чем кто-либо до нас."
+ innovation_pilot_books: "Лоции"
+ innovation_pilot_books_desc: "Навигация — дело опасное, и без местных лоцманов большинство кораблей гибли бы у относительно безопасных, но неизвестных берегов. Составление схем всех мысов, отмелей и якорных стоянок, с координатами и расстояниями, поможет нам навсегда сохранить знания, которые могли бы исчезнуть со смертью всего одного человека."
+ innovation_pilot_books_portolan: "Портуланы"
+ innovation_pilot_books_portolan_desc: "Навигация — дело опасное, и без местных лоцманов большинство кораблей гибли бы у относительно безопасных, но неизвестных берегов. Расчертив карты линиями с координатами по картушке и указав по ним каждый мыс, отмель и якорную стоянку, мы сможем навсегда сохранить знания, которые могли бы исчезнуть со смертью всего одного человека."
+ innovation_agronomy: "Агрономия"
+ innovation_agronomy_desc: "Обработка земли может быть непростым ремеслом, знания о котором передаются только от одного крестьянина другому. Если собрать эти знания и составить трактаты по сельскохозяйственным культурам и животноводству, мы сможем распространить уже проверенные знания и превратить традиции в методику."
+ innovation_bricks: "Кирпичи"
+ innovation_bricks_desc: "Хотя кирпичи были известны нашим предкам, знание это уже не столь распространено, как в прошлом. Технология надёжного производства и применения этого простого изготавливаемого строительного материала позволяет возводить дома быстрее и эффективнее."
+ ##################
+ #Building Unlock Tooltips
+ ##################
+ unlock_barracks_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('military_district').GetName]\n$BULLET_WITH_TAB$[GetDistrictType('tribal_military_district').GetName] уровня II"
+ unlock_catapult_buildings: "Доступны линии [Concept('building', 'зданий')|E]:\n$BULLET_WITH_TAB$[GetBuildingType('workers_camps_1').GetName] в районе «[GetDistrictType('military_district').GetName]»"
+ unlock_prosperity_01_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('urban_housing_district').GetName] уровня II"
+ unlock_ledger_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('bureaucratic_district').GetName]\n$BULLET_WITH_TAB$[GetDistrictType('governance_district').GetName]"
+ unlock_heavy_plow_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$Уровень III для всех [Concept('resource_districts', 'ресурсных районов')|E], где выращивают [GetTradeGoodCategory('trade_category_farmed_goods').GetName|l]\n$BULLET_WITH_TAB$Доступны линии [Concept('building', 'зданий')|E]:\n$EFFECT_LIST_BULLET$[GetBuildingType('qanat_system_1').GetName]\n$BULLET_WITH_TAB$[GetBuildingType('irrigation_network_1').GetName]\n$BULLET_WITH_TAB$[GetBuildingType('monsoon_water_management_1').GetName]\n$BULLET_WITH_TAB$Линии [Concept('building', 'зданий')|E], где в малом количестве выращиваются [GetTradeGoodCategory('trade_category_farmed_goods').GetName|l]"
+ unlock_prospecting_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$Уровень III для всех [Concept('resource_districts', 'ресурсных районов')|E], где добываются [GetTradeGoodCategory('trade_category_minerals').GetName|l]\n$BULLET_WITH_TAB$[GetDistrictType('assay_district').GetName]\n$BULLET_WITH_TAB$Линии [Concept('building', 'здание')|E], где в малом количестве добываются [GetTradeGoodCategory('trade_category_minerals').GetName|l]"
+ unlock_coppicing_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$Уровень III для всех [Concept('resource_districts', 'ресурсных районов')|E], где добываются [GetTradeGoodCategory('trade_category_forest_goods').GetName|l]\n$BULLET_WITH_TAB$Линии [Concept('building', 'здание')|E], где в малом количестве добываются [GetTradeGoodCategory('trade_category_forest_goods').GetName|l]"
+ unlock_monasticism_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('religious_community_district').GetName] уровня II\n$BULLET_WITH_TAB$[GetDistrictType('temple_district').GetName] уровня II\n$BULLET_WITH_TAB$[GetDistrictType('endowment_district').GetName]"
+ unlock_craft_ordinances_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$Уровень III для всех [Concept('resource_districts', 'ресурсных районов')|E] #TOOLTIP:TRADE_GOOD_CATEGORY_TYPE,trade_category_cultivated_luxuries #L экзотических#!#! и #TOOLTIP:TRADE_GOOD_CATEGORY_TYPE,trade_category_artisanal_goods #L ремесленных товаров#!#!\n$BULLET_WITH_TAB$[GetDistrictType('guild_district').GetName] уровня II\n$BULLET_WITH_TAB$Линии [Concept('building', 'зданий')|E], где в малом количестве производятся [GetTradeGoodCategory('trade_category_cultivated_luxuries').GetName|l] и [GetTradeGoodCategory('trade_category_artisanal_goods').GetName|l]"
+ unlock_prosperity_02_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('patrician_district').GetName]\n$BULLET_WITH_TAB$[GetDistrictType('villages_district').GetName] уровня II\n$BULLET_WITH_TAB$[GetDistrictType('entertainment_district').GetName] уровня II\n$BULLET_WITH_TAB$[GetDistrictType('tribal_economy_prestige_district').GetName] уровня IV"
+ unlock_armilary_sphere_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$Уровень III для всех [Concept('resource_districts', 'ресурсных районов')|E] «[GetDistrictType('fish_district').GetName]»\n$BULLET_WITH_TAB$[GetDistrictType('port_district').GetName] уровня II\n$BULLET_WITH_TAB$[GetBuildingType('fishing_villages_2').GetName]"
+ unlock_baliffs_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('bailiwick_district').GetName]\n$BULLET_WITH_TAB$[GetDistrictType('governance_district').GetName] уровня II\n$BULLET_WITH_TAB$[GetDistrictType('bureaucratic_district').GetName] уровня II"
+ unlock_royal_prerogative_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('household_district').GetName] уровня II\n$BULLET_WITH_TAB$[GetDistrictType('mandala_district').GetName] уровня II"
+ unlock_hereditary_rule_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('tribal_wanua_district').GetName] уровня IV"
+ unlock_mangonel_buildings: "Доступны линии [Concept('building', 'зданий')|E]:\n$BULLET_WITH_TAB$[GetBuildingType('siegecraft_academies_1').GetName] в районе «[GetDistrictType('military_district').GetName]»"
+ unlock_merchant_law_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$Уровень V для всех [Concept('resource_districts', 'ресурсных районов')|E] [GetDistrictType('fish_district').GetName]\n$BULLET_WITH_TAB$[GetDistrictType('market_district').GetName] уровня III\n$BULLET_WITH_TAB$[GetDistrictType('entrepot_location_district').GetName] уровня III\n$BULLET_WITH_TAB$[GetDistrictType('port_district').GetName] уровня III\n$BULLET_WITH_TAB$[GetDistrictType('bureaucratic_district').GetName] уровня III"
+ unlock_vaulting_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('temple_district').GetName] уровня III\n$BULLET_WITH_TAB$[GetDistrictType('endowment_district').GetName], [GetDistrictType('assay_district').GetName] и [GetDistrictType('ducal_residence_district').GetName] уровня III"
+ unlock_blast_furnace_building: "Доступна линия [Concept('building', 'зданий')|E]:\n$BULLET_WITH_TAB$[GetBuildingType('blast_furnace_1').GetName] в районе «[GetDistrictType('mine_district').GetName]»"
+ unlock_knighthood_buildings: "Доступны [Concept('buildings', 'здания')|E]:\n$BULLET_WITH_TAB$[GetBuildingType('royal_knights_hall_1').GetName]"
+ unlock_men_at_arms_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('military_district').GetName] уровня III"
+ unlock_currency_03_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetBuildingType('mint_2').GetName]\n$BULLET_WITH_TAB$[GetDistrictType('staple_district').GetName] уровня III"
+ unlock_heraldry_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('household_district').GetName] уровня III"
+ unlock_trebuchet_buildings: "Доступны линии [Concept('building', 'зданий')|E]:\n$BULLET_WITH_TAB$[GetBuildingType('surveyors_hall_1').GetName] в районе «[GetDistrictType('military_district').GetName]»"
+ unlock_putting_out_system_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$Уровень VII для всех [Concept('resource_districts', 'ресурсных районов')|E], где производятся #TOOLTIP:TRADE_GOOD_CATEGORY_TYPE,trade_category_farmed_goods #L сельскохозяйственные#!#!, #TOOLTIP:TRADE_GOOD_CATEGORY_TYPE,trade_category_cultivated_luxuries #L экзотические#!#!, #TOOLTIP:TRADE_GOOD_CATEGORY_TYPE,trade_category_forest_goods #L лесные#!#! и #TOOLTIP:TRADE_GOOD_CATEGORY_TYPE,trade_category_artisanal_goods #L ремесленные товары#!#!"
+ unlock_deep_mining_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$Уровень VII для всех [Concept('resource_districts', 'ресурсных районов')|E], где добываются [GetTradeGoodCategory('trade_category_minerals').GetName|l]\n$BULLET_WITH_TAB$[GetDistrictType('assay_district').GetName] уровня IV"
+ unlock_pilot_books_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$Уровень VII для всех [Concept('resource_districts', 'ресурсных районов')|E] «[GetDistrictType('fish_district').GetName]»\n$BULLET_WITH_TAB$[GetDistrictType('port_district').GetName] уровня IV"
+ unlock_agronomy_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('villages_district').GetName] уровня IV\n$BULLET_WITH_TAB$[GetDistrictType('manor_houses_district').GetName] уровня IV\n$BULLET_WITH_TAB$[GetDistrictType('religious_community_district').GetName] уровня IV\n$BULLET_WITH_TAB$[GetDistrictType('bailiwick_district').GetName] уровня IV"
+ unlock_bricks_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('urban_housing_district').GetName] уровня IV\n$BULLET_WITH_TAB$[GetDistrictType('guild_district').GetName] Tier IV\n$BULLET_WITH_TAB$[GetDistrictType('entertainment_district').GetName] уровня IV\n$BULLET_WITH_TAB$[GetDistrictType('temple_district').GetName] уровня IV\n$BULLET_WITH_TAB$[GetDistrictType('staple_district').GetName] и [GetDistrictType('endowment_district').GetName] уровня IV"
+ unlock_standing_armies_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('military_district').GetName] уровня IV\n$BULLET_WITH_TAB$[GetBuildingType('royal_knights_hall_3').GetName]"
+ unlock_currency_04_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('market_district').GetName] уровня IV\n$BULLET_WITH_TAB$[GetDistrictType('entrepot_location_district').GetName] уровня IV\n$BULLET_WITH_TAB$[GetBuildingType('mint_4').GetName]"
+ unlock_ermine_cloaks_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('ducal_residence_district').GetName] уровня IV\n$BULLET_WITH_TAB$[GetDistrictType('mandala_district').GetName] уровня IV"
+ unlock_prosperity_04_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('patrician_district').GetName] уровня IV"
+ unlock_noblesse_oblige_buildings: "Доступны [Concept('district_tiers', 'уровни районов')|E]:\n$BULLET_WITH_TAB$[GetDistrictType('household_district').GetName] уровня IV"
+ unlock_gunpowder_buildings: "Доступны линии [Concept('building', 'зданий')|E]:\n$BULLET_WITH_TAB$[GetBuildingType('gunsmiths_1').GetName] в районе «[GetDistrictType('military_district').GetName]»\n$BULLET_WITH_TAB$[GetBuildingType('powder_mills_1').GetName] в районе «[GetDistrictType('military_district').GetName]»\n$BULLET_WITH_TAB$[GetBuildingType('bulwarks_and_gun_loops_1').GetName] в районе «[GetDistrictType('walls_district').GetName]»\n$BULLET_WITH_TAB$[GetBuildingType('artillery_works_1').GetName]"

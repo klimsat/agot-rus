@@ -6,24 +6,26 @@
  activity_coronation_desc: "Пригласить великих и могущественных людей вашей державы стать свидетелями вашей коронации. Это заложит основу долгого и успешного правления."
  activity_coronation_conclusion_desc: "[GetActivityType( 'activity_coronation' ).GetName] окончена."
  activity_coronation_selection_tooltip: "Пригласить великих и могущественных людей вашей державы стать свидетелями вашей коронации. Это заложит основу долгого и успешного правления.\n\nОжидаемые награды:\n$activity_coronation_host_desc$"
- activity_coronation_destination_selection: "\nОбычно [Concept('coronation', 'коронации')|E] проводятся в [Concept('realm', 'державе')|E] [Concept('host', 'устроителя')|E]. Исключение составляют [Concept('anointments', 'помазания')|E], которые могут проводиться в землях [Concept('head_of_faith', 'главы конфессии')|E], если там есть подходящие [Concept('holy_sites', 'святые места')|E]."
+ activity_coronation_destination_selection: "\nОбычно [Concept('coronation', 'коронации')|E] проводятся в [Concept('realm', 'державе')|E] [Concept('host', 'устроителя')|E]. Исключение составляют [Concept('anointments', 'помазания')|E], которые могут проводиться в землях [Concept('head_of_faith', 'главы конфессии')|E] или [Concept('head_of_rite', 'лидера течения')|E], если им является представитель [Concept('clergy', 'духовенства')|E] и у [Concept('head_of_faith', 'конфессии нет главы')|E]."
  activity_coronation_guest_help_text: "Коронация — это отличная возможность обзавестись связями и впечатлить как [Concept('vassals', 'вассалов')|E], так и других [Concept('rulers', 'правителей')|E].\n\nУ всех гостей на коронации будут возможности улучшить [Concept('opinion', 'мнение')|E] других гостей, а также им может выпасть особая возможность пообщаться с [Concept('host', 'гостеприимцем')|E] [Concept('activity', 'занятия')|E]."
  invite_to_activity_flavor_coronation: "От всего сердца приглашаю вас присоединиться ко мне и остальным представителям державы для моей коронации, местом проведения которой станет [ROOT.Char.GetCurrentLocation.Custom('GetCoronationSite')]."
  activity_coronation_underage_tt: "Вам #bold не#! исполнилось хотя бы #V 12#! лет\n#flavor Корона спадает с вашей маленькой головы#!"
- activity_coronation_not_approved_anointment: "[GetPlayer.GetFaith.GetReligiousHead.GetTitledFirstName] не [Select_CString(GetPlayer.GetFaith.GetReligiousHead.IsFemale, 'одобрила', 'одобрил' )] это [Concept('anointments', 'помазание')|E]. Попробуйте заручиться [Select_CString(GetPlayer.GetFaith.GetReligiousHead.IsFemale, 'ее', 'его' )] поддержкой с помощью [Concept('interaction', 'взаимодействия')|E] «[request_anointment|E]»"
+ activity_coronation_not_approved_anointment: "[GetPlayer.Custom('pam_anointment_authority_name_loc')] не одобряет это [Concept('anointments', 'помазание')|E]. Попробуйте заручиться поддержкой с помощью [Concept('interaction', 'взаимодействия')|E] «[Concept('request_anointment', 'Попросить о помазании')|E]»"
 
  # Province Desc
  activity_coronation_province_desc: "Коронация будет проходить в провинции [ROOT.Province.GetName]"
  activity_coronation_capital_province: "\n#p + столица#!"
  activity_coronation_holy_site_province: "\n#p + священное место#!"
+ activity_coronation_royal_chapel_province: "\n#p + $building_type_royal_chapel_1$#!"
  activity_coronation_tradition_province: "\n#p + традиционное место коронации#!"
  activity_coronation_long_tradition_province: "\n#p ++ традиционное место коронации#!"
  activity_coronation_ancient_tradition_province: "\n#p +++ традиционное место коронации#!"
 
  # Location Triggers
  coronation_location_owned: "Не является частью [Concept('realm', 'державы')|E]"
- coronation_location_hof_owned: "[THIS.Province.GetName] #bol не#! является [Concept('holy_site', 'святым местом')|E] в [Concept('realm', 'державе')|E] [Concept('head_of_faith', 'главы вашей конфессии')|E]"
- coronation_location_holy_site_host: "[THIS.Province.GetName] #bol не#! является [Concept('holy_site', 'святым местом')|E] в вашей [Concept('realm', 'державе')|E] (у [Concept('head_of_faith', 'главы вашей конфессии')|E] нет [Concept('holy_site', 'святых мест')|E])"
+ coronation_location_hof_owned: "[THIS.Province.GetName] #bol не#! является [Concept('holy_site', 'святым местом')|E] в [Concept('realm', 'державе')|E], которой правит [GetPlayer.Custom('pam_anointment_authority_name_loc')|l]"
+ coronation_location_holy_site_host: "[THIS.Province.GetName] #bol не#! является [Concept('holy_site', 'святым местом')|E] в вашей [Concept('realm', 'державе')|E] ([GetPlayer.Custom('pam_anointment_authority_name_loc')] не владеет [Concept('holy_site', 'святыми местами')|E])"
+ coronation_location_authority_capital: "[GetPlayer.Custom('pam_anointment_authority_name_loc')] располагается #bol не#! в провинции [THIS.Province.GetName]"
  coronation_location_neither_capital_nor_holy_site: "[THIS.Province.GetName] #bol не#! является [Concept('county_capital', 'столицей графства')|E] или [Concept('holy_site', 'священным местом')|E]"
 
  # Phases
@@ -40,7 +42,7 @@
  coronation_type_normal_flavor: "Торжественная церемония засвидетельствует законность вашей власти, а величие вашей державы облечет вас наподобие царской мантии."
  coronation_type_tributaries: "и [Concept('tributaries', 'данников')|E]"
  coronation_type_anointment: "Помазание"
- coronation_type_anointment_desc: "$BULLET_WITH_TAB$Докажите, что вашу [legitimacy_i][Concept('legitimacy', 'легитимность')|E] невозможно подорвать\n$BULLET_WITH_TAB$Получите [piety_i][Concept('piety', 'благочестие')|E], @fervor_icon![Concept('fervor', 'рвение')|E] и обязательства [GetVassalStance( 'zealot' ).GetTextIcon]фанатичных [Concept('vassals', 'вассалов')|E]\n$BULLET_WITH_TAB$Принесите [Concept('oath', 'обет')|E] и определите будущее своего царствования\n$BULLET_WITH_TAB$Улучшите [opinion_i][Concept('opinion','мнение')|E] [Concept('vassals', 'вассалов')|E]\n$BULLET_WITH_TAB$Улучшите [opinion_i][Concept('opinion','мнение')|E] других [Concept('rulers', 'правителей')|E]\n$BULLET_WITH_TAB$[Concept('vassals', 'Вассалы')|E] могут выйти из @faction_icon![Concept('factions', 'фракций')|E]\n$BULLET_WITH_TAB$@alert_icon! #alert_trial Можно устроить только в [Concept('holy_site', 'священном месте')|E] вашей [Concept('faith', 'конфессии')|E]#!\n\n#weak $coronation_type_anointment_flavor$#!"
+ coronation_type_anointment_desc: "$BULLET_WITH_TAB$Докажите, что вашу [legitimacy_i][Concept('legitimacy', 'легитимность')|E] невозможно подорвать\n$BULLET_WITH_TAB$Получите [piety_i][Concept('piety', 'благочестие')|E], @fervor_icon![Concept('fervor', 'рвение')|E] и обязательства [GetVassalStance( 'zealot' ).GetTextIcon] фанатичных [Concept('vassals', 'вассалов')|E]\n$BULLET_WITH_TAB$Принесите [Concept('oath', 'обет')|E] и определите будущее своего царствования\n$BULLET_WITH_TAB$Улучшите [opinion_i][Concept('opinion','мнение')|E] [Concept('vassals', 'вассалов')|E]\n$BULLET_WITH_TAB$Улучшите [opinion_i][Concept('opinion','мнение')|E] других [Concept('rulers', 'правителей')|E]\n$BULLET_WITH_TAB$[Concept('vassals', 'Вассалы')|E] могут выйти из @faction_icon![Concept('factions', 'фракций')|E]\n$BULLET_WITH_TAB$@alert_icon! #alert_trial Можно устроить только в [Concept('holy_site', 'священном месте')|E] вашей [Concept('faith', 'конфессии')|E] или в столице [Concept('head_of_rite', 'лидера течения')|E]#!\n\n#weak $coronation_type_anointment_flavor$#!"
  coronation_type_anointment_flavor: "Настоящий правитель должен быть утвержден благословением свыше и следовать святому призванию. Одной лишь земной силы для этого мало."
 
  # Options
@@ -70,23 +72,32 @@
  mandala_coronation_low_feast_modifier_desc: "$ach_coronation_low_feast_modifier_desc$"
 
  # Special Guests
- coronation_hof_guest: "Глава конфессии"
+ coronation_hof_guest: "Религиозная власть"
  coronation_hof_guest_desc: "$coronation_hof_guest_desc_for_host$"
- coronation_hof_guest_for_host: "Глава конфессии"
- coronation_hof_guest_desc_for_host: "Чтобы [Concept('anointment', 'помазание')|E] считалось [Concept('legitimate', 'легитимным')|E], среди [Concept('activity_guest', 'гостей')|E] должен присутствовать [Concept('head_of_faith', 'глава конфессии')|E].\n\nЗаручиться поддержкой главы конфессии можно с помощью [Concept('interaction', 'взаимодействия')|E] «[anointment_request|E]»."
+ coronation_hof_guest_for_host: "[GetPlayer.Custom('pam_anointment_authority_title_loc')]"
+ coronation_hof_guest_desc_for_host: "Чтобы [Concept('anointment', 'помазание')|E] считалось [Concept('legitimate', 'легитимным')|E], среди [Concept('activity_guest', 'гостей')|E] должен присутствовать [Concept('head_of_faith', 'глава конфессии')|E] или, при его отсутствии, церковный [Concept('head_of_rite', 'лидер течения')|E].\n\nЗаручиться поддержкой можно с помощью [Concept('interaction', 'взаимодействия')|E] «[Concept('anointment_request', 'Попросить о помазании')|E]»."
+ pam_anointment_authority_name_challenger: "[ROOT.Char.GetReligiousHeadOrChallenger.GetTitledFirstName]"
+ pam_anointment_authority_name_hof: "[ROOT.Char.GetFaith.GetReligiousHead.GetTitledFirstName]"
+ pam_anointment_authority_name_hor: "[ROOT.Char.GetRite.GetHeadOfRite.GetTitledFirstName]"
+ pam_anointment_authority_title_challenger: "[Concept('challenger_hof', 'Соперничающий глава конфессии')|E]"
+ pam_anointment_authority_title_hof: "[ROOT.Char.GetFaith.ReligiousHeadTitleName]"
+ pam_anointment_authority_title_hor: "Лидер течения"
+ pam_anointment_authority_fallback: "Религиозная власть"
 
  # Doctrines related to Coronations
  doctrine_coronation_name: "Традиции коронации"
  doctrine_no_anointment_name: "Без помазания"
  doctrine_no_anointment_desc: "В этой конфессии священные масла не касаются чела правителей — они обретают власть без помазания или божественного обряда."
  doctrine_anointment_permitted_name: "Помазание разрешено"
- doctrine_anointment_permitted_desc: "Даже императоры не преклоняют колено ради какого-то одного ритуала. Глава конфессии может проводить ритуал, но окончательное решение принимает сам престол."
+ doctrine_anointment_permitted_desc: "Даже императоры не преклоняют колено ради какого-то одного ритуала. Высший церковный иерарх может проводить ритуал, но окончательное решение принимает сам престол."
  doctrine_imperial_anointment_name: "Императорское помазание"
- doctrine_imperial_anointment_desc: "Чтобы стать императором, нужно преклонить колено, ибо только глава конфессии может даровать окончательную и неоспоримую власть."
+ doctrine_imperial_anointment_desc: "Чтобы стать императором, нужно преклонить колено, ибо только верховный церковный иерарх может даровать окончательную и неоспоримую легитимность."
  doctrine_parameter_no_anointment: "У [Concept('characters', 'персонажей')|E] нет доступа к [Concept('activity_option', 'параметру занятия')|E] «[Concept('coronation_anointment', 'Помазание')|E]»"
  doctrine_parameter_theocratic_coronation: "У [Concept('characters', 'персонажей')|E] есть доступ к [Concept('activity_option', 'параметру занятия')|E] «[Concept('coronation_anointment', 'Помазание')|E]»"
- doctrine_parameter_imperial_anointment: "[Concept('characters', 'Персонажи')|E] [Concept('title_tier', 'уровня')|E] [Concept('empire', 'императора')|E] и выше должны использовать [Concept('activity_option', 'параметр занятия')|E] «[Concept('coronation_anointment', 'Помазание')|E]», чтобы получить [Concept('law', 'закон')|E] «[GetLaw('crowned_emperor').GetName]»"
+ doctrine_parameter_imperial_anointment: "[Concept('characters', 'Персонажи')|E] [Concept('title_tier', 'уровня')|E] [Concept('empire', 'императора')|E] и выше должны использовать [Concept('activity_option', 'параметр занятия')|E] «[Concept('coronation_anointment', 'Помазание')|E]», чтобы получить [Concept('law', 'закон')|E] «[GetLaw('crowned_emperor').GetName]» (при условии, что у их [Concept('rite', 'течения')|E] есть [Concept('head_of_faith', 'глава конфессии')|E] или церковный [Concept('head_of_rite', 'лидер течения')|E])"
  doctrine_parameter_coronation_artifact: "Если [Concept('characters', 'персонаж')|E] этой [Concept('faith', 'конфессии')|E] обладает таким [Concept('artifact', 'артефактом')|E], как [FAITH.Custom('CoronationRequiresArtifact')|l], он получит доступ к дополнительным [Concept('activity_options', 'параметрам занятия')|E]"
+ doctrine_parameter_no_anointment_coronation_cost_discount: "Базовая стоимость #TOOLTIP:ACTIVITY_TYPE,activity_coronation #L коронации#!#! уменьшается на #P [EmptyScope.ScriptValue('coronation_no_anointment_cost_discount')|%0]#!"
+ doctrine_parameter_imperial_anointment_piety_bonus: "[piety_i][Concept('piety', 'Благочестие')|E] от [Concept('coronation_anointment', 'помазания')|E] увеличивается на #P [EmptyScope.ScriptValue('coronation_imperial_anointment_piety_bonus')|+%0]#!"
  coronation_custom_crown_artifact: "Корона"
  coronation_custom_regalia_artifact: "Регалия"
  coronation_custom_crown_or_regalia_artifact: "Корона или регалия"
@@ -103,8 +114,8 @@
  coronation_pope_not_anointment: "[Concept('head_of_faith', 'Глава конфессии')|E] прибудет только на [Concept('coronation', 'коронацию')|E] с [Concept('coronation_anointment', 'помазанием')|E]: $VALUE|=+0$"
  coronation_liege_value: "Коронация [Concept('vassal', 'вассала')|E]: $VALUE|=+0$"
  coronation_suzerain_value: "Коронация [Concept('tributary', 'данника')|E]: $VALUE|=+0$"
- coronation_tributary_value: "Коронация [Concept('suzerain', 'повелителя')|E]: $VALUE|=+0$"
- coronation_hof_supported_anointment: "[Concept('head_of_faith', 'Глава конфессии')|E] поддерживает [Concept('anointment', 'помазание')|E]: $VALUE|=+0$"
+ coronation_tributary_value: "Коронуется [GetSuzerainRelationship(GetPlayer)]: $VALUE|=+0$"
+ coronation_hof_supported_anointment: "Религиозная власть поддерживает [Concept('anointment', 'помазание')|E]: $VALUE|=+0$"
 
  # Laws for Coronation
  crowned_laws: "Законы коронации"
@@ -139,7 +150,7 @@
  coronation_offer_support: "Предложить поддержку"
  coronation_offer_support_desc: "Оказав поддержку короне, вы рассчитываете на улучшение [Concept('opinion', 'мнения')|E], [Concept('relation', 'особые отношения')|E] или [Concept('alliance', 'союз')|E] с ее владельцем."
  coronation_advocate_domain: "Представить интересы домена"
- coronation_advocate_domain_desc: "Вы попытаетесь убедить сюзерена вести политику, способствующую росту [Concept('development', 'развития')|E], [Concept('control', 'контроля')|E] и [Concept('county_opinion', 'народного мнения')|E] в вашей части [Concept('realm', 'державы')|E]."
+ coronation_advocate_domain_desc: "Вы попытаетесь убедить сюзерена вести политику, способствующую росту [Concept('prosperity', 'процветания')|E], [Concept('control', 'контроля')|E] и [Concept('popular_opinion', 'народного мнения')|E] в вашей части [Concept('realm', 'державы')|E]."
  coronation_profess_rights: "Заявить свои права"
  coronation_profess_rights_desc: "Вы гордо и уверенно требуете у сюзерена [Concept('hook', 'услугу')|E] или улучшение [Concept('vassal_contract', 'вассального договора')|E]."
  coronation_disrupt_loyalists: "Навредить лоялистам"
@@ -206,7 +217,7 @@
  GetHeirPreparationOathText: "Подготовить наследника"
  GetInstallClaimantsOathText: "Возвести претендентов на престолы"
  GetMendTheFractureOathText: "Устранить раскол"
- GetProvideForTheWarriorsOathText: "Проследить, что мои [ROOT.Char.Custom('KnightCulturePluralNoTooltip')|l] получат поддержку"
+ GetProvideForTheWarriorsOathText: "Проследить, что мои [GetPlayer.Custom('KnightCulturePluralNoTooltip')|l] получат поддержку"
  GetProvideForTheFaithfulOathText: "Позаботиться о верующих"
  GetProvideForThePoorOathText: "Позаботиться о бедняках"
  GetRepentOathText: "Искупить грехи"
@@ -245,13 +256,13 @@
  oath_mend_the_fracture_county: "Раскол устранен принесшим обет сюзереном"
  oath_provide_for_the_warriors: "Воины обеспечены необходимым"
  oath_provide_for_the_warriors_province: "Исполнен обет перед воинами"
- oath_provide_for_the_warriors_province_desc: "Открывает возможность построить [Concept('building', 'здание')|E] «[GetBuilding('oath_warriors_building_04').GetName]» в этом [Concept('barony', 'баронстве')|E]"
+ oath_provide_for_the_warriors_province_desc: "Открывает возможность построить [Concept('building', 'здание')|E] «[GetBuildingType('oath_warriors_building_04').GetName]» в этом [Concept('barony', 'баронстве')|E]"
  oath_provide_for_the_faithful: "Верующие обеспечены необходимым"
  oath_provide_for_the_faithful_province: "Исполнен обет перед верующими"
- oath_provide_for_the_faithful_province_desc: "Открывает возможность построить [Concept('building', 'здание')|E] «[GetBuilding('oath_faithful_building_04').GetName]» в этом [Concept('barony', 'баронстве')|E]"
+ oath_provide_for_the_faithful_province_desc: "Открывает возможность построить [Concept('building', 'здание')|E] «[GetBuildingType('oath_faithful_building_04').GetName]» в этом [Concept('barony', 'баронстве')|E]"
  oath_provide_for_the_poor: "Бедняки обеспечены необходимым"
  oath_provide_for_the_poor_province: "Исполнен обет перед бедняками"
- oath_provide_for_the_poor_province_desc: "Открывает возможность построить [Concept('building', 'здание')|E] «[GetBuilding('oath_poor_building_04').GetName]» в этом [Concept('barony', 'баронстве')|E]"
+ oath_provide_for_the_poor_province_desc: "Открывает возможность построить [Concept('building', 'здание')|E] «[GetBuildingType('oath_poor_building_04').GetName]» в этом [Concept('barony', 'баронстве')|E]"
  oath_repent: "Искупление грехов"
  oath_peaceful_ai_modifier: "Миролюбие"
  oath_warlike_ai_modifier: "$game_concept_ai_warlike_personality$"
@@ -380,12 +391,11 @@
  ## Other
  coronation_events.0110.desc.fallback_compassionate: "#emp «Клянусь блюсти справедливые законы и обычаи #L [activity.GetHost.GetPrimaryTitle.GetAdjective|l]ого#! народа, править с мудростью, а судить с милосердием».#!"
  coronation_events.0110.desc.fallback_honorable: "#emp «Обязуюсь соблюдать мир и согласие, о которых молятся [activity.GetHost.GetFaith.AltPriestTermPlural] [activity.GetHost.GetFaith.HighGodNamePossessive], и честью моей клянусь защищать вольности и свободы #L [activity.GetHost.GetPrimaryTitle.GetAdjective|l]их#! подданных».#!"
- coronation_events.0110.desc.fallback_feckless: "#emp «Я, э-э-э… клянусь всеми подобающими клятвами #L [activity.GetHost.GetPrimaryTitle.GetAdjective|l]ой#! державы… Обязуюсь делать то, о чём просят [activity.GetHost.GetFaith.AltPriestTermPlural], отвечать на призывы страны… Ну и всё такое».#!"
+ coronation_events.0110.desc.fallback_feckless: "#emp «Я, э-э-э… клянусь всеми подобающими клятвами #L [activity.GetHost.GetPrimaryTitle.GetAdjective|l]ой#! державы… Обязуюсь делать то, о чём просят [activity.GetHost.GetFaith.AltPriestTermPlural], отвечать на призывы страны… Ну и всё такое».#!"
  coronation_events.0110.desc.fallback: "#emp «Властью своей клянусь служить процветанию #L [activity.GetHost.GetPrimaryTitle.GetAdjective|l]ой#! державы, почитать обычаи ее народа и принести славу нашей великой стране».#!"
+ coronation_events.0110.desc.outro: ""
  coronation_events.0110.regular: "Посмотрим, выполнит ли [Select_CString(activity.GetHost.IsFemale, 'она', 'он' )] свои обещания…"
  coronation_events.0110.no_oath: "Это всего лишь церемониальная речь."
- coronation_events.0110.desc.outro: ""
-
 
  coronation_events.0150.t: "Нарушенный обет: [SCOPE.Custom('GetOathSpecific')|V]"
  coronation_events.0150.desc: "Я слышу перешептывания за закрытыми дверями. Я вижу разочарование в их глазах. И я чувствую на себе тяжесть позора.\n\nОни все знают о моем провале. О нарушении обета, обещания, данного всем моим подданным.\n\nКак мне теперь смотреть им в глаза? Как жить с таким позором?"
@@ -408,16 +418,17 @@
  oath_reconquest_tooltip: "Добейтесь [Concept('completely_control', 'полного контроля')|E] [Concept('de_jure', 'де-юре')|E] над титулом [THIS.Var('oath_reconquest_title').Title.GetName] #low ([root_scope.MakeScope.ScriptValue('oath_reconquest_value_1')]/[root_scope.MakeScope.ScriptValue('oath_reconquest_value_2')])#!"
  martial_oath_2_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V расширить державу#!:\n$EFFECT_LIST_BULLET$Размер [Concept('realm', 'державы')|E] должен составлять хотя бы [host.MakeScope.ScriptValue('oath_conquest_value_1')|V0] #low (сейчас [host.MakeScope.ScriptValue('oath_conquest_value_2')|V0])#!\n$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 20 лет#!\n$EFFECT_LIST_BULLET$Выберите между бонусом для [Concept('capital', 'столицы')|E] и переходом [Concept('de_jure', 'де-юре')|E] [Concept('titles', 'титулов')|E]\n$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E] и модификатор «[GetModifier('oath_of_conquest').GetNameWithTooltip]»"
  ## Stewardship
- stewardship_oath_1_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V хранить мир#!:\n\t$EFFECT_LIST_BULLET$Нужно прожить в мире не менее #V 5 лет#! подряд\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 50 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E], [development_i][Concept('development', 'развитие')|E] и модификатор «[GetModifier('oath_of_peace').GetNameWithTooltip]»"
- stewardship_oath_2_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V придать новый облик державе#!:\n\t$EFFECT_LIST_BULLET$Нужно построить или улучшить не менее #V 8#! [Concept('buildings', 'зданий')|E]\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 20 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E], [development_i][Concept('development', 'развитие')|E] и модификатор «[GetModifier('oath_of_buildings').GetNameWithTooltip]»"
+ stewardship_oath_1_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V хранить мир#!:\n\t$EFFECT_LIST_BULLET$Нужно прожить в мире не менее #V 5 лет#! подряд\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 50 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E], [prosperity_i][Concept('prosperity', 'процветание')|E] и модификатор «[GetModifier('oath_of_peace').GetNameWithTooltip]»"
+ stewardship_oath_2_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V придать новый облик державе#!:\n\t$EFFECT_LIST_BULLET$Нужно построить или улучшить не менее #V 8#! [Concept('buildings', 'зданий')|E]\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 20 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E], [prosperity_i][Concept('prosperity', 'процветание')|E] и модификатор «[GetModifier('oath_of_buildings').GetNameWithTooltip]»"
  ## Intrigue
 
  ## Learning
- learning_oath_1_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V способствовать просвещению#!:[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('learning_oath_1_university_exists').GetValue, '(CFixedPoint)0' ), 'learning_oath_1_tooltip_need_university', 'learning_oath_1_tooltip_need_development' )]\n\t$EFFECT_LIST_BULLET$Необходимо иметь не менее #V [learning_oath_temp_cost]#! [gold_i][Concept('gold', 'золота')|E]\n\t$EFFECT_LIST_BULLET$Необходимо выполнить #V 1#! из следующих условий:\n\t\t\t$EFFECT_LIST_BULLET$Иметь [Concept('education_trait', 'свойство образования')|E] пятого уровня\n\t\t\t$EFFECT_LIST_BULLET$Каждый [Concept('councillor', 'советник')|E] должен обладать навыком #V 20#! и выше для своей должности\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 50 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E] и [SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('learning_oath_1_university_exists').GetValue, '(CFixedPoint)0' ), 'learning_oath_1_tooltip_university', 'learning_oath_1_tooltip_no_university' )]"
+ learning_oath_1_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V способствовать просвещению#!:[SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('learning_oath_1_university_exists').GetValue, '(CFixedPoint)0' ), 'learning_oath_1_tooltip_need_university', 'learning_oath_1_tooltip_need_prosperity' )]\n\t$EFFECT_LIST_BULLET$Необходимо иметь не менее #V [learning_oath_temp_cost]#! [gold_i][Concept('gold', 'золота')|E]\n\t$EFFECT_LIST_BULLET$Необходимо выполнить #V 1#! из следующих условий:\n\t\t\t$EFFECT_LIST_BULLET$Иметь [Concept('education_trait', 'свойство образования')|E] пятого уровня\n\t\t\t$EFFECT_LIST_BULLET$Каждый [Concept('councillor', 'советник')|E] должен обладать навыком #V 20#! и выше для своей должности\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 50 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E] и [SelectLocalization( GreaterThan_CFixedPoint( GetPlayer.MakeScope.Var('learning_oath_1_university_exists').GetValue, '(CFixedPoint)0' ), 'learning_oath_1_tooltip_university', 'learning_oath_1_tooltip_no_university' )]"
  learning_oath_1_tooltip_university: "модификатор «[GetModifier('oath_university_county').GetNameWithTooltip]»"
- learning_oath_1_tooltip_no_university: "[GetBuilding('generic_university').GetName|l]"
- learning_oath_1_tooltip_need_university: "\n\t$EFFECT_LIST_BULLET$Необходимо иметь [Concept('county', 'графство')|E] с #TOOLTIP:BUILDING,generic_university #L университетом#!#! и [development_i][Concept('development','развитием')|E] не ниже #V 30#!"
+ learning_oath_1_tooltip_no_university: "[GetBuildingType('generic_university').GetName]"
+ learning_oath_1_tooltip_need_university: "\n\t$EFFECT_LIST_BULLET$Необходимо иметь [Concept('county', 'графство')|E], где есть [GetBuildingType('generic_university').GetName|l], а [prosperity_i][Concept('prosperity','процветание')|E] не ниже #V 30#!"
  learning_oath_1_tooltip_need_development: "\n\t$EFFECT_LIST_BULLET$Необходимо иметь [Concept('county', 'графство')|E] с [development_i][Concept('development','развитием')|E] не ниже #V 30#!"
+ learning_oath_1_tooltip_need_prosperity: "\n\t$EFFECT_LIST_BULLET$Необходимо иметь [Concept('county', 'графство')|E] с [prosperity_i][Concept('prosperity','процветанием')|E] не ниже #V 30#!"
 
  #Purge Pretenders
  purge_pretenders_oath_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V избавиться от самозванцев#!:\n\t$EFFECT_LIST_BULLET$На ваш [Concept('primary_title', 'первый титул')|E] не должно быть [Concept('claimant', 'претендентов')|E], кроме ваших [Concept('children', 'детей')|E]\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 50 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][legitimacy|El], [prestige_i][prestige|El] и модификатор «[GetModifier('oath_of_purge_pretenders').GetNameWithTooltip]».\n\t$EFFECT_LIST_BULLET$[SelectLocalization(GetPlayer.GetGovernment.IsType('nomad_government'), 'purge_pretenders_oath_nomad', '')][SelectLocalization(GetPlayer.GetGovernment.IsType('administrative_government'), 'purge_pretenders_oath_admin', '')][SelectLocalization(Not(Or(GetPlayer.GetGovernment.IsType('nomad_government'), GetPlayer.GetGovernment.IsType('administrative_government'))), 'purge_pretenders_oath_default', '')]"
@@ -438,11 +449,11 @@
  # Mend the Fracture
  mend_the_fracture_oath_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V устранить раскол#!:\n$EFFECT_LIST_BULLET$Нужно повысить [Concept('cultural_acceptance', 'терпимость')|E] к [Concept('culture', 'культуре')|E], принятой более чем в #V 40%#! моей [Concept('realm', 'державы')|E], хотя бы до #V 70#!.\n$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 20 лет#!\n$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E], модификатор «[GetModifier('oath_mend_the_fracture').GetNameWithTooltip]», и обе культуры получат [Concept('culture_tradition', 'традицию')|E] «[GetCultureTradition('oath_mend_the_fracture_tradition').GetName]»."
  # Provide for the Warriors
- provide_for_the_warriors_oath_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V обеспечить воинов всем необходимым#!:\n\t$EFFECT_LIST_BULLET$Нужно построить не менее #V 3#! [Concept('buildings', 'зданий')|E] «[GetBuilding('oath_warriors_building_02').GetName]». Эта линейка зданий доступна, пока действует [Concept('oath', 'обет')|E].\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 20 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E], модификатор «[GetModifier('oath_provide_for_the_warriors').GetNameWithTooltip]» и доступ к финальному улучшению: [GetBuilding('oath_warriors_building_04').GetName]."
+ provide_for_the_warriors_oath_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V обеспечить воинов всем необходимым#!:\n\t$EFFECT_LIST_BULLET$Нужно построить не менее #V 3#! [Concept('buildings', 'зданий')|E] «[GetBuildingType('oath_warriors_building_02').GetName]». Эта линейка зданий доступна, пока действует [Concept('oath', 'обет')|E].\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 20 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E], модификатор «[GetModifier('oath_provide_for_the_warriors').GetNameWithTooltip]» и доступ к финальному улучшению: [GetBuildingType('oath_warriors_building_04').GetName]."
  # Provide for the Faithful
- provide_for_the_faithful_oath_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V позаботиться о верующих#!:\n\t$EFFECT_LIST_BULLET$Нужно построить не менее #V 3#! [Concept('buildings', 'зданий')|E] «[GetBuilding('oath_faithful_building_02').GetName]». Эта линейка зданий доступна, пока действует [Concept('oath', 'обет')|E].\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 20 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E], модификатор «[GetModifier('oath_provide_for_the_faithful').GetNameWithTooltip]» и доступ к финальному улучшению: [GetBuilding('oath_faithful_building_04').GetName]."
+ provide_for_the_faithful_oath_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V позаботиться о верующих#!:\n\t$EFFECT_LIST_BULLET$Нужно построить не менее #V 3#! [Concept('buildings', 'зданий')|E] «[GetBuildingType('oath_faithful_building_02').GetName]». Эта линейка зданий доступна, пока действует [Concept('oath', 'обет')|E].\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 20 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E], модификатор «[GetModifier('oath_provide_for_the_faithful').GetNameWithTooltip]» и доступ к финальному улучшению: [GetBuildingType('oath_faithful_building_04').GetName]."
  # Provide for the Poor
- provide_for_the_poor_oath_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V позаботиться о бедняках#!:\n\t$EFFECT_LIST_BULLET$Нужно построить не менее #V 3#! [Concept('buildings', 'зданий')|E] «[GetBuilding('oath_poor_building_02').GetName]». Эта линейка зданий доступна, пока действует [Concept('oath', 'обет')|E].\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 20 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E], модификатор «[GetModifier('oath_provide_for_the_poor').GetNameWithTooltip]» и доступ к финальному улучшению: [GetBuilding('oath_poor_building_04').GetName]."
+ provide_for_the_poor_oath_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V позаботиться о бедняках#!:\n\t$EFFECT_LIST_BULLET$Нужно построить не менее #V 3#! [Concept('buildings', 'зданий')|E] «[GetBuildingType('oath_poor_building_02').GetName]». Эта линейка зданий доступна, пока действует [Concept('oath', 'обет')|E].\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 20 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E], модификатор «[GetModifier('oath_provide_for_the_poor').GetNameWithTooltip]» и доступ к финальному улучшению: [GetBuildingType('oath_poor_building_04').GetName]."
  # Repent
  repent_oath_tooltip: "Я приношу [Concept('oath', 'обет')|E] #V искупить грехи#!:\n\t$EFFECT_LIST_BULLET$Необходимо совершить хотя бы #V 4#! [Concept('pilgrimages', 'паломничества')|E] и показать #TOOLTIP:STATIC_MODIFIER,piety_level_3 #V #L истовую веру#!#!#!\n\t$EFFECT_LIST_BULLET$Необходимо выполнить в течение #V 20 лет#!\n\t$EFFECT_LIST_BULLET$Награды: [legitimacy_i][Concept('legitimacy', 'легитимность')|E], [prestige_i][Concept('prestige', 'престиж')|E], модификатор «[GetModifier('oath_repent').GetNameWithTooltip]», а любые [Concept('sinful', 'греховные')|E] [Concept('traits', 'свойства')|E] будут заменены на [Concept('virtuous', 'добродетели')|E]."
 
@@ -711,7 +722,7 @@
  provide_for_the_warriors_oath_decision_timer: "\t#weak ([RemainingTime('provide_for_the_warriors_oath_timer')])#!"
  provide_for_the_warriors_oath_decision_desc: "Я [Select_CString(ROOT.Char.IsFemale, 'дала', 'дал' )] клятву, что [ROOT.Char.Custom('KnightCulturePluralNoTooltipLowercase')] и [ROOT.Char.Custom('GetFighterTermPlural')|l] державы [ROOT.Char.GetPrimaryTitle.GetNameNoTier] получат все необходимое и даже больше, чтобы подготовить их к предстоящим войнам. $provide_for_the_warriors_oath_decision_desc_extra$"
  provide_for_the_warriors_oath_decision_desc_extra: "\n\n@alert_icon!#alert_trial Осталось [RemainingTime('provide_for_the_warriors_oath_timer')] на исполнение [Concept('oath', 'обета')|E]#![IsOngoingCoronationOath('provide_for_the_warriors_oath')]"
- provide_for_the_warriors_oath_decision_tooltip: "Построить #V 3#! [Concept('buildings', 'здания')|E] «[GetBuilding('oath_warriors_building_02').GetName]»."
+ provide_for_the_warriors_oath_decision_tooltip: "Построить #V 3#! [Concept('buildings', 'здания')|E] «[GetBuildingType('oath_warriors_building_02').GetName]»."
  provide_for_the_warriors_oath_decision_confirm: "Мое право на власть зависит от их силы"
 
  # Provide for the Faithful
@@ -719,7 +730,7 @@
  provide_for_the_faithful_oath_decision_timer: "\t#weak ([RemainingTime('provide_for_the_faithful_oath_timer')])#!"
  provide_for_the_faithful_oath_decision_desc: "Я [Select_CString(ROOT.Char.IsFemale, 'дала', 'дал' )] клятву оказать покровительство #L [ROOT.Char.GetPrimaryTitle.GetAdjective|l]им#! верующим и возвести новые институты благочестия на своих землях. $provide_for_the_faithful_oath_decision_desc_extra$"
  provide_for_the_faithful_oath_decision_desc_extra: "\n\n@alert_icon!#alert_trial Осталось [RemainingTime('provide_for_the_faithful_oath_timer')] на исполнение [Concept('oath', 'обета')|E]#![IsOngoingCoronationOath('provide_for_the_faithful_oath')]"
- provide_for_the_faithful_oath_decision_tooltip: "Построить #V 3#! [Concept('buildings', 'здания')|E] «[GetBuilding('oath_faithful_building_02').GetName]»."
+ provide_for_the_faithful_oath_decision_tooltip: "Построить #V 3#! [Concept('buildings', 'здания')|E] «[GetBuildingType('oath_faithful_building_02').GetName]»."
  provide_for_the_faithful_oath_decision_confirm: "Наша сила в вере"
 
  # Provide for the Poor
@@ -727,7 +738,7 @@
  provide_for_the_poor_oath_decision_timer: "\t#weak ([RemainingTime('provide_for_the_poor_oath_timer')])#!"
  provide_for_the_poor_oath_decision_desc: "Я [Select_CString(ROOT.Char.IsFemale, 'дала', 'дал' )] клятву обеспечить #L [ROOT.Char.GetPrimaryTitle.GetAdjective|l]их#! бедняков всем необходимым как их добрый и щедрый сюзерен. $provide_for_the_poor_oath_decision_desc_extra$"
  provide_for_the_poor_oath_decision_desc_extra: "\n\n@alert_icon!#alert_trial Осталось [RemainingTime('provide_for_the_poor_oath_timer')] на исполнение [Concept('oath', 'обета')|E]#![IsOngoingCoronationOath('provide_for_the_poor_oath')]"
- provide_for_the_poor_oath_decision_tooltip: "Построить #V 3#! [Concept('buildings', 'здания')|E] «[GetBuilding('oath_poor_building_02').GetName]»."
+ provide_for_the_poor_oath_decision_tooltip: "Построить #V 3#! [Concept('buildings', 'здания')|E] «[GetBuildingType('oath_poor_building_02').GetName]»."
  provide_for_the_poor_oath_decision_confirm: "Им больше не нужно страдать"
 
  # Repent
@@ -788,9 +799,9 @@
  # Artifacts
 
  ach_spawned_crown_name: "Корона [crown_title.GetAdjectiveNoTooltip|l]ой державы"
- ach_spawned_crown_desc: "[SCOPE.Custom('ArtifactArticleWealth')]ый венец [SCOPE.Custom('ArtifactQuality')] качества. Выкован из [newly_created_artifact.GetFeatureText( 'decoration_material_wire' )]. [title_founder.GetTitledFirstName] [Select_CString(title_founder.IsFemale, 'была', 'был' )] первым монархом, сделавшим этот венец символом своей власти. С тех пор им [Select_CString(title_founder.IsFemale, 'короновалась каждая', 'короновался каждый' )] #L [crown_title.GetAdjective|l][Select_CString(title_founder.IsFemale, 'ая', 'ий' )] #! [title_founder.GetTitleAsNameNoTooltip|l]."
+ ach_spawned_crown_desc: "[SCOPE.Custom('ArtifactArticleWealth')]ый венец [SCOPE.Custom('ArtifactQuality')] качества. Выкован из [newly_created_artifact.GetFeatureText( 'decoration_material_wire' )]. [title_founder.GetTitledFirstName] [Select_CString(title_founder.IsFemale, 'была', 'был' )] первым монархом, сделавшим этот венец символом своей власти. С тех пор им [Select_CString(title_founder.IsFemale, 'короновалась каждая', 'короновался каждый' )] #L [crown_title.GetAdjective|l][Select_CString(title_founder.IsFemale, 'ая', 'ий' )]#! [title_holder_reference.GetTitleAsNameNoTooltip|l]."
  ach_spawned_regalia_name: "Регалия [crown_title.GetAdjectiveNoTooltip|l]ой державы"
- ach_spawned_regalia_desc: "[SCOPE.Custom('ArtifactArticleWealth')]ая регалия [SCOPE.Custom('ArtifactQuality')] качества. [title_founder.GetTitledFirstName] [Select_CString(title_founder.IsFemale, 'была', 'был' )] первым монархом, сделавшим этот предмет символом своей власти. С тех пор его [Select_CString(title_founder.IsFemale, 'носила каждая', 'носил каждый' )] #L [crown_title.GetAdjective|l][Select_CString(title_founder.IsFemale, 'ая', 'ий' )] #! [title_founder.GetTitleAsNameNoTooltip|l]."
+ ach_spawned_regalia_desc: "[SCOPE.Custom('ArtifactArticleWealth')]ая регалия [SCOPE.Custom('ArtifactQuality')] качества. [title_founder.GetTitledFirstName] [Select_CString(title_founder.IsFemale, 'была', 'был' )] первым монархом, сделавшим этот предмет символом своей власти. С тех пор его [Select_CString(title_founder.IsFemale, 'носила каждая', 'носил каждый' )] #L [crown_title.GetAdjective|l][Select_CString(title_founder.IsFemale, 'ая', 'ий' )]#! [title_holder_reference.GetTitleAsNameNoTooltip|l]."
 
 
  # Host activity rewards
@@ -842,7 +853,7 @@
  coronation_events.0310.g.success: "Будут затронуты #V сторонники#!: #P [host.MakeScope.Var('reward_tier_plus_one').GetValue]#!"
  coronation_events.0310.g.no_improvement: "Будут затронуты #V сторонники#!: #P [host.MakeScope.Var('reward_tier').GetValue]#!"
  coronation_events.0310.h: "Верные короне земли будут процветать!"
- coronation_events.0310.h.reward.tooltip: "#V Сторонники коронации#! получат [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_vassal_development_boost_modifier').GetNameWithTooltip]» на 20 лет."
+ coronation_events.0310.h.reward.tooltip: "#V Сторонники коронации#! получат [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_vassal_prosperity_boost_modifier').GetNameWithTooltip]» на 20 лет."
  coronation_events.0310.h.crit_success: "$coronation_events.0310.g.crit_success$"
  coronation_events.0310.h.success: "$coronation_events.0310.g.success$"
  coronation_events.0310.h.no_improvement: "$coronation_events.0310.g.no_improvement$"
@@ -856,7 +867,7 @@
  coronation_events.0310.j.crit_success: "#V Будут улучшены [Concept('artifacts', 'артефакты')|E]: #!#P [host.MakeScope.Var('reward_tier_plus_two').GetValue]#!"
  coronation_events.0310.j.success: "#V Будут улучшены [Concept('artifacts', 'артефакты')|E]: #!#P [host.MakeScope.Var('reward_tier_plus_one').GetValue]#!"
  coronation_events.0310.j.no_improvement: "#V Будут улучшены [Concept('artifacts', 'артефакты')|E]: #!#P [host.MakeScope.Var('reward_tier').GetValue]#!"
- coronation_events.0310.k.reward.tooltip: "[Concept('counties', 'Графства')|E] вашего [Concept('domain', 'домена')|E] получат [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_development_boost_modifier').GetNameWithTooltip]» на 20 лет."
+ coronation_events.0310.k.reward.tooltip: "[Concept('counties', 'Графства')|E] вашего [Concept('domain', 'домена')|E] получат [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_prosperity_boost_modifier').GetNameWithTooltip]» на 20 лет."
  coronation_events.0310.k.crit_success: "#V Будут затронуты ваши [Concept('counties', 'графства')|E]: #!#P [host.MakeScope.Var('reward_tier_plus_two').GetValue]#!"
  coronation_events.0310.k.success: "#V Будут затронуты ваши [Concept('counties', 'графства')|E]: #!#P [host.MakeScope.Var('reward_tier_plus_one').GetValue]#!"
  coronation_events.0310.k.no_improvement: "#V Будут затронуты ваши [Concept('counties', 'графства')|E]: #!#P [host.MakeScope.Var('reward_tier').GetValue]#!"
@@ -879,11 +890,12 @@
  coronation_events.0312.t: "Конец праздника"
  coronation_events.0312.desc.high_magnificence: "Великолепная коронация завершилась. Гости возвращаются по домам, впечатленные роскошными церемониями."
  coronation_events.0312.desc.mid_magnificence: "Коронация завершилась. Гости возвращаются по домам, оставшись слегка под впечатлением от церемоний."
- coronation_events.0312.desc.low_magnificence: "Убогая коронация завершилась. [host.GetName] скверный устроитель, но всё равно [ROOT.Char.GetTitleAsNameNoTooltip|l]."
+ coronation_events.0312.desc.low_magnificence: "Убогая коронация завершилась. [host.GetName] скверный устроитель, но всё равно [host.GetTitleAsNameNoTooltip|l]."
  coronation_events.0312.a: "[host.GetTitledFirstNameNoTooltip] начинает свое правление."
  coronation_events.0312.cultural_acceptance: "Поскольку [host.GetTitledFirstNameNoTooltip] [Select_CString(host.IsFemale, 'имела', 'имел' )] [Concept('intent', 'намерение')|E] #V впечатлить гостей#!, [Concept('cultural_acceptance', 'терпимость')|E] #L [ROOT.Char.GetCulture.GetCollectiveNoun|l]ой#! и #L [host.GetCulture.GetCollectiveNoun|l]ой#! культур выросла."
  coronation_events.0312.better_councillors: "Поскольку [host.GetTitledFirstNameNoTooltip] [Select_CString(host.IsFemale, 'имела', 'имел' )] [Concept('intent', 'намерение')|E] #V встретиться со сторонниками#!, вы получили [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_better_councillors_modifier').GetNameWithTooltip]» на 20 лет."
  coronation_events.0312.vassal_development_boost: "Поскольку [host.GetTitledFirstNameNoTooltip] [Select_CString(host.IsFemale, 'имела', 'имел' )] [Concept('intent', 'намерение')|E] #V встретиться со сторонниками#!, вы получили [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_vassal_development_boost_modifier').GetNameWithTooltip]» на 20 лет."
+ coronation_events.0312.vassal_prosperity_boost: "Поскольку [host.GetTitledFirstNameNoTooltip] [Select_CString(host.IsFemale, 'имела', 'имел' )] [Concept('intent', 'намерение')|E] #V встретиться со сторонниками#!, вы получили [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_vassal_prosperity_boost_modifier').GetNameWithTooltip]» на 20 лет."
  coronation_events.0312.vassal_defensive_boost: "Поскольку [host.GetTitledFirstNameNoTooltip] [Select_CString(host.IsFemale, 'имела', 'имел' )] [Concept('intent', 'намерение')|E] #V встретиться со сторонниками#!, вы получили [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_vassal_defensive_boost_modifier').GetNameWithTooltip]» на 20 лет."
 
  coronation_events.0400.desc: "Обдумав вашу просьбу, я прихожу к выводу, что вы достойны моего благословения и заслуживаете получить знак расположения [ROOT.Char.GetFaith.HighGodNamePossessive]."
@@ -897,9 +909,11 @@
  coronation_stress_reward_tt: "Следующие #V недоброжелатели#! получат #V огромное#! количество [Concept('stress', 'стресса')|E]:"
  coronation_better_councillors_reward_tt: "Следующие #V сторонники#! получат [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_better_councillors_modifier').GetNameWithTooltip]»:"
  coronation_vassal_development_boost_reward_tt: "Следующие #V сторонники#! получат [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_vassal_development_boost_modifier').GetNameWithTooltip]»:"
+ coronation_vassal_prosperity_boost_reward_tt: "Следующие #V сторонники#! получат [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_vassal_prosperity_boost_modifier').GetNameWithTooltip]»:"
  coronation_vassal_defensive_boost_reward_tt: "Следующие #V сторонники#! получат [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_vassal_defensive_boost_modifier').GetNameWithTooltip]»:"
  coronation_artifact_boost_reward_tt: "Следующие [Concept('artifacts', 'артефакты')|E] получат #P положительный#! [Concept('modifier', 'модификатор')|E]:"
  coronation_host_development_boost_reward_tt: "Следующие [Concept('counties', 'графства')|E] получат [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_development_boost_modifier').GetNameWithTooltip]»:"
+ coronation_host_prosperity_boost_reward_tt: "Следующие [Concept('counties', 'графства')|E] получат [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_prosperity_boost_modifier').GetNameWithTooltip]»:"
  coronation_host_defense_boost_reward_tt: "Следующие [Concept('counties', 'графства')|E] получат [Concept('modifier', 'модификатор')|E] «[GetModifier('ach_intent_defense_boost_modifier').GetNameWithTooltip]»:"
  coronation_host_reward_tier_one_tt: "Затронуты: [first_reward_target.GetName]"
  coronation_host_reward_tier_two_tt: "Затронуты: [first_reward_target.GetName] и [second_reward_target.GetName]"
@@ -921,10 +935,14 @@
  ach_intent_better_councillors_modifier_desc: "Этот персонаж был решительным сторонником недавно коронованного сюзерена и стремится проявить себя в качестве советника."
  ach_intent_vassal_development_boost_modifier: "Встреча со сторонниками: развитие"
  ach_intent_vassal_development_boost_modifier_desc: "Богатый урожай, свежая древесина и камень для строительства: земли этого персонажа процветают от возросшей экономической активности благодаря недавно коронованному сюзерену."
+ ach_intent_vassal_prosperity_boost_modifier: "Встреча со сторонниками: процветание"
+ ach_intent_vassal_prosperity_boost_modifier_desc: "Богатый урожай, свежая древесина и камень для строительства: земли этого персонажа процветают от возросшей экономической активности благодаря недавно коронованному сюзерену."
  ach_intent_vassal_defensive_boost_modifier: "Встреча со сторонниками: защита"
  ach_intent_vassal_defensive_boost_modifier_desc: "$ach_intent_defense_boost_modifier_desc$"
  ach_intent_development_boost_modifier: "Возвышение короны: развитие"
  ach_intent_development_boost_modifier_desc: "Богатый урожай, свежая древесина и камень для строительства: земли этого персонажа процветают от возросшей экономической активности благодаря недавно коронованному сюзерену."
+ ach_intent_prosperity_boost_modifier: "Возвышение короны: процветание"
+ ach_intent_prosperity_boost_modifier_desc: "Богатый урожай, свежая древесина и камень для строительства: земли этого персонажа процветают от возросшей экономической активности благодаря недавно коронованному сюзерену."
  ach_intent_defense_boost_modifier: "Возвышение короны: защита"
  ach_intent_defense_boost_modifier_desc: "Из укрепленных ворот выходят патрули стражи. Это графство дополнительно укреплено по желанию недавно коронованного сюзерена."
 
@@ -935,13 +953,15 @@
  coronation_anointment_request: "$game_concept_anointment_request$"
  coronation_anointment_request_desc: "Добиться того, что [recipient.GetTitledFirstName] согласится провести [Concept('anointment', 'помазание')|E]."
  coronation_anointment_request_extra_icon: "$hook_extra_icon$"
- anoinment_request_accepted_tt: "[recipient.GetShortUIName] по возможности примет приглашение на ваше [coronation_i][Concept('anointment', 'помазание')|E]"
+ anoinment_request_accepted_tt: "[recipient.GetShortUIName|U] примет будущее приглашение на [coronation_i][Concept('anointment', 'помазание')|E]"
  already_using_hook: "Уже используется [hook_i][Concept( 'hook', 'рычаг влияния' )|E]"
  coronation_request_return_land_trigger: "Вы не владеете [Concept('de_jure', 'де-юре')|E] [Concept('land', 'землями')|E], на которые претендует [recipient.GetTitledFirstName]"
  TRADE_LAND_FOR_BETTER_AI_ACCEPTANCE: "Вернуть [title_i][Concept('de_jure', 'де-юре')|E] [Concept('land', 'земли')|E]"
  TRADE_LAND_ACCEPTANCE_SEND_OPTION: "Возврат [Concept('de_jure', 'де-юре')|E] [Concept('land', 'земель')|E]: $VALUE|=+0$"
  CORONATION_ANOINTMENT_REQUEST_INTERACTION_NOTIFICATION: "Покорнейше прошу вас о благословении и поддержке в моем законном восхождении на престол."
  anointment_request_already_supported: "[recipient.GetTitledFirstName] уже [Select_CString(recipient.IsFemale, 'согласилась', 'согласился' )] поддержвать ваше [Concept('anointment', 'помазание')|E]"
+ anointment_request_no_holy_site: "Для этого [Concept('anointment', 'помазания')|E] нет доступных [Concept('holy_site', 'святых мест')|E]"
+ activity_coronation_hof_no_anointment_situation: "[GetPlayer.Custom('pam_anointment_authority_name_loc')] не станет устраивать или поддерживать [Concept('coronation_anointment', 'помазание')|E], пока ситуация «[GetSituation('the_christian_church').GetName]» находится в этой [Concept('situation_phase', 'фазе')|E]"
  coronation_realm_size_desc: "$CB_REALM_SIZE_COST$"
  coronation_empire_req: "[Concept('title_tier', 'Уровень')|E] [Concept('empire', 'империи')|E] или выше"
  activity_coronation_predicted_cost: "Стоимость #TOOLTIP:ACTIVITY_TYPE,activity_coronation #L коронации#!#! зависит в основном от [Concept('activity_type', 'типа')|E] и выбранных [Concept('activity_options', 'параметров')|E]."
@@ -949,6 +969,7 @@
  coronation_nomadic_reg: "[GetGovernment('nomad_government').GetNameNoTooltip]"
  coronation_tribal_nomadic_reg: "[GetGovernment('tribal_government').GetNameNoTooltip], [GetGovernment('wanua_government').GetNameNoTooltip|l] или [GetGovernment('nomad_government').GetNameNoTooltip|l]"
  coronation_discount_reg: "От события"
+ coronation_no_anointment_cost_desc: "$doctrine_no_anointment_name$"
  HOF_is_ai_tt: "[head_of_faith|E] $IS_LOCAL_PLAYER_TRIGGER|l$"
  coronation_conclusion_summary_desc_crown: "[host.GetTitledFirstNameNicknamedRegnal|U] [Select_CString(host.IsFemale, 'коронована', 'коронован' )] как [Select_CString(host.IsFemale, 'законная', 'законный' )] [host.GetTitleAsNameNoTooltip|l] #L [host.GetPrimaryTitle.GetAdjective|l]их#! земель. Отныне покой и безопасность державы в [host.GetHerHis] руках."
  coronation_conclusion_summary_desc: "[host.GetTitledFirstNameNicknamedRegnal|U] [Select_CString(host.IsFemale, 'взошла', 'взошел' )] на престол как [Select_CString(host.IsFemale, 'законная', 'законный' )] [host.GetTitleAsNameNoTooltip|l] #L [host.GetPrimaryTitle.GetAdjective|l]их#! земель. Отныне безопасность и процветание державы в [host.GetHerHis] руках."

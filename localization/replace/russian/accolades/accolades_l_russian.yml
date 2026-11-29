@@ -245,8 +245,8 @@
  levy_captaincy_modifier: "Капитан ополчения"
  levy_captaincy_modifier_desc: "Опытный [acclaimed_knight|El] обратил внимание на ополчение этого персонажа."
   
- accolade_development_growth_on_tournament_completion_low: "$EFFECT_LIST_BULLET$Когда закончится [GetActivityType( 'activity_tournament').GetName], ваше наименее развитое [Concept( 'county', 'графство' )|E] получит [EmptyScope.ScriptValue('accolade_development_growth_on_tournament_completion_value')|=+0] [Concept( 'development_growth', 'прироста развития' )|E]"
- accolade_development_growth_on_tournament_completion_high: "$EFFECT_LIST_BULLET$Когда закончится [GetActivityType( 'activity_tournament').GetName], ваше наименее развитое [Concept( 'county', 'графство' )|E] получит [EmptyScope.ScriptValue('accolade_development_level_on_tournament_completion_value')|=+0] к уровню [Concept( 'development', 'развития' )|E]"
+ accolade_prosperity_growth_on_tournament_completion_low: "$EFFECT_LIST_BULLET$Когда закончится [GetActivityType( 'activity_tournament').GetName|l], [Concept('prosperity_growth', 'рост процветания')|E] в вашем наименее процветающем [Concept('county', 'графстве')|E] увеличится на [EmptyScope.ScriptValue('accolade_prosperity_growth_on_tournament_completion_value')|=+0]"
+ accolade_prosperity_growth_on_tournament_completion_high: "$EFFECT_LIST_BULLET$Когда закончится [GetActivityType( 'activity_tournament').GetName|l], ваше наименее процветающее [Concept('county', 'графство')|E] получит [EmptyScope.ScriptValue('accolade_prosperity_level_on_tournament_completion_value')|=+0] к уровню [Concept('prosperity', 'процветания')|E]"
  accolade_increase_control_bonus: "$EFFECT_LIST_BULLET$[Concept( 'councillor_task', 'Задание совета' )|E] по #high усилению контроля над графством#! иногда дает значительный бонус"
   
  accolade_train_commanders_bonus: "$EFFECT_LIST_BULLET$[Concept( 'councillor_task', 'Задание совета' )|E] по #high обучению командиров#! иногда повышает [Concept( 'knight', 'рыцарский' )|E] опыт у персонажа [GetTrait('tourney_participant').GetName( GetNullCharacter )]"
@@ -357,6 +357,7 @@
  acclaimed_knight_prestige_from_victory: "$EFFECT_LIST_BULLET$За победы этого [Concept( 'knight', 'рыцаря' )|E] в [Concept( 'battle', 'битве' )|E] дается [prestige_i][Concept( 'prestige', 'престиж' )|E]"
  acclaimed_knight_prestige_from_victory_high: "$EFFECT_LIST_BULLET$За победы этого [Concept( 'knight', 'рыцаря' )|E] в [Concept( 'battle', 'битве' )|E] дается значительный [prestige_i][Concept( 'prestige', 'престиж' )|E]"
  acclaimed_knight_feast_wedding_invite_acceptance_bonus: "$EFFECT_LIST_BULLET$Принятие гостем приглашения на занятие «[GetActivityType('activity_feast').GetName]» и занятие «[GetActivityType( 'activity_wedding' ).GetName]»: [EmptyScope.ScriptValue('accolade_feast_wedding_invite_acceptance_value')|=+0]"
+ acclaimed_knight_feast_wedding_invite_acceptance_bonus_tt: "У одной из ваших [Concept('accolades', 'акколад')|E] есть атрибут «[GetAccoladeType('master_of_revels_attribute').GetName]»: [EmptyScope.ScriptValue('accolade_feast_wedding_invite_acceptance_value')|=+0]"
   
  #ACCOLADE RANK CUSTOM LOC 
  accolade_rank_flavor_unsung: "#high Невоспетый#! #weak (Ранг 0)#!"
@@ -590,7 +591,7 @@
  accolade_death: "Смерть"
  accolade_judgment: "Приговор"
  accolade_sorrow: "Горе"
- accolade_vanquisher: "[Select_CString(CHARACTER.IsFemale, 'Покорительница', 'Покоритель' )]"
+ accolade_vanquisher: "Покоритель"
   
  accolade_pagans: "язычников"
  accolade_heretics: "еретиков"
@@ -690,34 +691,34 @@
  #Common attribute unlocks
 
  marauder_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('sadistic').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('callous').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('vengeful').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('army', 'армия')|E], в которой сражается [Concept('acclaimed_knight', 'именитый рыцарь')|E], [Concept('occupies', 'оккупирует')|E] вражеское [Concept('holding', 'владение')|E]"
- accolade_marauder_unlock.t: "[marauder.GetName] [Select_CString(marauder.IsFemale, 'воодушевлена', 'воодушевлен' )] разорением вражеской твердыни"
+ accolade_marauder_unlock.t: "[marauder.GetFirstNameNoTooltip] [Select_CString(marauder.IsFemale, 'воодушевлена', 'воодушевлён')] разграблением"
  accolade_marauder_unlock.tt: "[marauder.GetName] может быть [Concept('acclaimed', Select_CString(marauder.IsFemale, 'удостоена', 'удостоен' ) )|E] акколады «[GetAccoladeType('marauder_attribute').GetName]»"
 
  idealist_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('compassionate').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('forgiving').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('generous').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('trusting').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] может получить доступ к атрибуту, когда #high вы#! без всяких условий освобождаете [Concept('prisoner', 'узника')|E]"
- accolade_idealist_unlock.t: "[idealist.GetName] [Select_CString(idealist.IsFemale, 'воодушевлена', 'воодушевлен' )] освобождением узника"
+ accolade_idealist_unlock.t: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] освобождением узника"
  accolade_idealist_unlock.tt: "При виде нашего милосердного обращения с пленными [idealist.GetName] [Select_CString(idealist.IsFemale, 'испытала', 'испытал' )] душевный подъем. [idealist.GetSheHe|U] может [Concept('acclaimed', 'удостоиться')|E] акколады «[GetAccoladeType('idealist_attribute').GetName]»"
 
  charmer_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('seducer').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('lustful').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] может получить доступ к атрибуту, когда вы завершаете [Concept('scheme', 'происки')|E] по #TOOLTIP:SCHEME_TYPE,seduce #L соблазнению#!#!"
- accolade_charmer_unlock.t: "[accolade_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] дерзким соблазнением"
+ accolade_charmer_unlock.t: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] соблазнением"
  accolade_charmer_unlock.tt: "[accolade_knight.GetName] может [Concept('acclaimed', 'удостоиться')|E] акколады «[GetAccoladeType('charmer_attribute').GetName]»"
 
  thug_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('reaver').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('wrathful').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('arbitrary').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('arrogant').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('impatient').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('army', 'армия')|E], в которой сражается [Concept('acclaimed_knight', 'именитый рыцарь')|E], убивает вражеских [Concept('knights', 'рыцарей')|E]"
- accolade_thug_unlock.t: "[accolade_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] убийством врагов в бою"
+ accolade_thug_unlock.t: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] битвой"
  accolade_thug_unlock.tt: "[accolade_knight.GetName] может [Concept('acclaimed', 'удостоиться')|E] акколады «[GetAccoladeType('thug_attribute').GetName]»"
 
  disciplinarian_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('organizer').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('overseer').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('diligent').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('temperate').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('stubborn').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('army', 'армия')|E], в которой сражается [Concept('acclaimed_knight', 'именитый рыцарь')|E], терпит поражение в [Concept('battle', 'битве')|E]"
- accolade_disciplinarian_unlock.t: "[accolade_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] поражением в битве"
+ accolade_disciplinarian_unlock.t: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] битвой"
  accolade_disciplinarian_unlock.tt: "[accolade_knight.GetName] может [Concept('acclaimed', 'удостоиться')|E] акколады «[GetAccoladeType('disciplinarian_attribute').GetName]»"
 
  fanatic_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('holy_warrior').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('zealous').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('army', 'армия')|E], в которой сражается [Concept('acclaimed_knight', 'именитый рыцарь')|E], [Concept('battles', 'ведет бой')|E] с враждебной [Concept('faith', 'конфессией')|E]"
  fanatic_attribute.battle_message_tt: "[acclaimed_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'проявила', 'проявил' )] себя в битве против конфессии, воплощающей зло"
 
- stalwart_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('honest').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('just').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('patient').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('unyielding_defender').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('acclaimed_knight', 'именитый рыцарь')|E] [Concept('traveling', 'путешествует')|E] в составе #high вашей#! [Concept('entourage', 'свиты')|E] по [Concept('provinces', 'провинциям')|E] с высоким уровнем [Concept('travel_danger', 'опасности')|E]"
+ stalwart_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[Concept('acclaimed_knight', 'Именитый капитан')|E] обладает свойством «[GetTrait('honest').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[Concept('acclaimed_knight', 'Именитый капитан')|E] обладает свойством «[GetTrait('just').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[Concept('acclaimed_knight', 'Именитый капитан')|E] обладает свойством «[GetTrait('patient').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[Concept('acclaimed_knight', 'Именитый капитан')|E] обладает свойством «[GetTrait('unyielding_defender').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('acclaimed_knight', 'именитый капитан')|E] [Concept('traveling', 'путешествует')|E] в составе #high вашей#! [Concept('entourage', 'свиты')|E] по [Concept('baronies', 'баронствам')|E] с высоким уровнем [Concept('travel_danger', 'опасности')|E]"
  accolade_stalwart_unlock.t: "[accolade_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] путешествием через опасные земли"
  accolade_stalwart_unlock.tt: "[accolade_knight.GetName] может [Concept('acclaimed', 'удостоиться')|E] акколады «[GetAccoladeType('stalwart_attribute').GetName]»"
 
  scoundrel_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('ambitious').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('gregarious').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('greedy').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('deceitful').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('adventurer').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] может получить доступ к атрибуту, когда #high вы#! завершаете любые [Concept('hostile_scheme', 'агрессивные')|E] [Concept('scheme', 'происки')|E], кроме #TOOLTIP:SCHEME_TYPE,murder #L убийства#!#!"
- accolade_scoundrel_unlock.t: "[accolade_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] агрессивными происками"
+ accolade_scoundrel_unlock.t: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] происками"
  accolade_scoundrel_unlock.tt: "[accolade_knight.GetName] может [Concept('acclaimed', 'удостоиться')|E] акколады «[GetAccoladeType('scoundrel_attribute').GetName]»"
 
  valiant_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('brave').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('berserker').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('reckless').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('army', 'армия')|E], в которой сражается [Concept('acclaimed_knight', 'именитый рыцарь')|E], [Concept('battles', 'ведет бой')|E] с численно превосходящим противником"
@@ -726,34 +727,34 @@
 
  #Skilled attribute unlocks
  politicker_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('diplomat').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[diplomacy_skill|E] [Concept('acclaimed_knight', 'именитого рыцаря')|E] — [EmptyScope.ScriptValue('skill_accolade_qualifying_value')|V0]\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('acclaimed_knight', 'именитый рыцарь')|E] участвует в таких [Concept('activity', 'занятиях')|E], как [GetActivityType('activity_coronation').GetName|l] или [GetActivityType('activity_wedding').GetName|l]"
- accolade_politicker_unlock.t_coronation: "[accolade_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] политическими интригами во время коронации"
- accolade_politicker_unlock.t_wedding: "[accolade_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] политическими интригами во время свадьбы"
+ accolade_politicker_unlock.t_coronation: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] коронацией"
+ accolade_politicker_unlock.t_wedding: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] свадьбой"
  accolade_politicker_unlock.tt: "[accolade_knight.GetName] может [Concept('acclaimed', 'удостоиться')|E] акколады «[GetAccoladeType('politicker_attribute').GetName]»"
 
  reeve_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('administrator').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[stewardship_skill|E] [Concept('acclaimed_knight', 'именитого рыцаря')|E] — [EmptyScope.ScriptValue('skill_accolade_qualifying_value')|V0] и выше\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('acclaimed_knight', 'именитый рыцарь')|E] участвует в таком [Concept('activity', 'занятии')|E], как [GetActivityType('activity_tour').GetName|l]"
- accolade_reeve_unlock.t: "[accolade_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] большим туром"
+ accolade_reeve_unlock.t: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] большим туром"
  accolade_reeve_unlock.tt: "[accolade_knight.GetName] может [Concept('acclaimed', 'удостоиться')|E] акколады «[GetAccoladeType('reeve_attribute').GetName]»"
 
  manipulator_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('schemer').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[intrigue_skill|E] [Concept('acclaimed_knight', 'именитого рыцаря')|E] — [EmptyScope.ScriptValue('skill_accolade_qualifying_value')|V0] и выше\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] может получить доступ к атрибуту, когда #high вы#! завершаете [Concept('scheme', 'происки')|E] по #TOOLTIP:SCHEME_TYPE,murder #L убийству#!#!"
- accolade_manipulator_unlock.t: "[accolade_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] замыслом убийства"
+ accolade_manipulator_unlock.t: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] убийством"
  accolade_manipulator_unlock.tt: "[accolade_knight.GetName] может [Concept('acclaimed', 'удостоиться')|E] акколады «[GetAccoladeType('manipulator_attribute').GetName]»"
 
  tactician_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('strategist').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[martial_skill|E] [Concept('acclaimed_knight', 'именитого рыцаря')|E] — [EmptyScope.ScriptValue('skill_accolade_qualifying_value')|V0] и выше\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('acclaimed_knight', 'именитый рыцарь')|E] соглашается сыграть в [Concept('board_games', 'настольные игры')|E]"
- accolade_tactician_unlock.t: "[accolade_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] размышлениями над стратегической игрой"
+ accolade_tactician_unlock.t: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] размышлениями о стратегии"
  accolade_tactician_unlock.tt: "[accolade_knight.GetName] может [Concept('acclaimed', 'удостоиться')|E] акколады «[GetAccoladeType('tactician_attribute').GetName]»"
 
  mentor_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('whole_of_body').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[learning_skill|E] [Concept('acclaimed_knight', 'именитого рыцаря')|E] — [EmptyScope.ScriptValue('skill_accolade_qualifying_value')|V0] и выше\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('acclaimed_knight', 'именитый рыцарь')|E] становится [Concept('guardian', 'опекуном')|E] #high вашего#! ребенка"
- accolade_mentor_unlock.t: "[accolade_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] обучением подопечного"
+ accolade_mentor_unlock.t: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] наставничеством"
  accolade_mentor_unlock.tt: "[accolade_knight.GetName] может [Concept('acclaimed', 'удостоиться')|E] акколады «[GetAccoladeType('mentor_attribute').GetName]»"
 
  contender_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[prowess|E] [Concept('acclaimed_knight', 'именитого рыцаря')|E] — #V 24#! и выше\n$EFFECT_LIST_BULLET$[trait_level_track_xp|E] «[GetTrait('tourney_participant').GetName( GetNullCharacter )]» [Concept('acclaimed_knight', 'именитого рыцаря')|E] в пеших состязаниях — #V 50#! и выше\n$EFFECT_LIST_BULLET$[trait_level_track_xp|E] «[GetTrait('tourney_participant').GetName( GetNullCharacter )]» [Concept('acclaimed_knight', 'именитого рыцаря')|E] в конных состязаниях — #V 50#! и выше\n$EFFECT_LIST_BULLET$[trait_level_track_xp|E] «[GetTrait('tourney_participant').GetName( GetNullCharacter )]» [Concept('acclaimed_knight', 'именитого рыцаря')|E] в поединках интеллектов — #V 50#! и выше\n$EFFECT_LIST_BULLET$[trait_level_track_xp|E] «[GetTrait('tourney_participant').GetName( GetNullCharacter )]» [Concept('acclaimed_knight', 'именитого рыцаря')|E] в стрельбе из лука — #V 50#! и выше"
 
  huntsmaster_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('lifestyle_hunter').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$Ваша [Concept('cultures', 'культура')|E] и культура [Concept('acclaimed_knight_possessive', 'именитого рыцаря')|E] не имеют [Concept('tradition', 'традиции')|E] #V $tradition_vegetarianism_name$#!\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('acclaimed_knight', 'именитый рыцарь')|E] посещает #TOOLTIP:ACTIVITY_TYPE,activity_hunt #L охоту#!#!"
- accolade_huntsmaster_unlock.t: "[accolade_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] охотой"
+ accolade_huntsmaster_unlock.t: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] охотой"
  accolade_huntsmaster_unlock.tt: "[accolade_knight.GetName] может [Concept('acclaimed', 'удостоиться')|E] акколады «[GetAccoladeType('huntsmaster_attribute').GetName]»"
 
  master_of_revels_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('lifestyle_reveler').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('acclaimed_knight', 'именитый рыцарь')|E] посещает [GetActivityType('activity_feast').GetName|l]"
- accolade_master_of_revels_unlock.t_feast: "[accolade_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] веселой пирушкой"
+ accolade_master_of_revels_unlock.t_feast: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] попойкой"
  accolade_master_of_revels_unlock.tt: "[accolade_knight.GetName] может [Concept('acclaimed', 'удостоиться')|E] акколады «[GetAccoladeType('master_of_revels_attribute').GetName]»"
 
  #MaA attribute unlocks
@@ -795,27 +796,27 @@
  horse_archer_attribute.unlock_tt_2: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[culture|E] [Concept('acclaimed_knight', 'именитого рыцаря')|E] позволяет нанимать #TOOLTIP:MEN_AT_ARMS_TYPE,horse_archers#L конных лучников#!#! в качестве [Concept('men_at_arms', 'профессионалов')|E]\n$EFFECT_LIST_BULLET$У [Concept('acclaimed_knight', 'именитого рыцаря')|E] [Concept('nomadic', 'кочевая')|E] [Concept('government', 'форма правления')|E]\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('nomadic_philosophy').GetName( GetNullCharacter )]»"
  horse_archer_attribute.battle_message_tt: "[acclaimed_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'проявила', 'проявил' )] себя, командуя конными лучниками в бою. [acclaimed_knight.GetSheHe|U] может быть [Concept('acclaimed', Select_CString(acclaimed_knight.IsFemale, 'удостоена', 'удостоен' ) )|E] акколады «[GetAccoladeType('horse_archer_attribute').GetName]»"
 
- gunpowder_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('scholar').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[learning_skill|E] [Concept('acclaimed_knight', 'именитого рыцаря')|E] — [EmptyScope.ScriptValue('skill_accolade_acceptable_value')|V0] и выше\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('acclaimed_knight', 'именитый рыцарь')|E] сражается в [Concept('battle', 'битве')|E] вместе с любыми [Concept('men_at_arms', 'профессиональными')|E] [Concept('gunpowder', 'стрелками-пехотинцами')|E]"
+ gunpowder_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('erudite').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[learning_skill|E] [Concept('acclaimed_knight_possessive', 'именитого рыцаря')|E] — [EmptyScope.ScriptValue('skill_accolade_acceptable_value')|V0] и выше\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('acclaimed_knight', 'именитый рыцарь')|E] сражается в [Concept('battle', 'битве')|E] вместе с любыми [Concept('men_at_arms', 'профессиональными')|E] [Concept('gunpowder', 'стрелками-пехотинцами')|E]"
  gunpowder_attribute.unlock_tt_2: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[culture|E] [Concept('acclaimed_knight_possessive', 'именитого рыцаря')|E] обладает [Concept('innovation', 'инновацией')|E] #V $innovation_gunpowder$#!\n$EFFECT_LIST_BULLET$[culture|E] [Concept('acclaimed_knight_possessive', 'именитого рыцаря')|E] обладает [Concept('innovation', 'инновацией')|E] #V $innovation_fire_medicine$#!"
  gunpowder_attribute.battle_message_tt: "[acclaimed_knight.GetName] [Select_CString(accolade_knight.IsFemale, 'проявила', 'проявил' )] себя, командуя стрелками-пехотинцами в бою. [acclaimed_knight.GetSheHe|U] может быть [Concept('acclaimed', Select_CString(acclaimed_knight.IsFemale, 'удостоена', 'удостоен' ) )|E] акколады «[GetAccoladeType('gunpowder_attribute').GetName]»"
 
  besieger_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('military_engineer').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('logistician').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$Можно получить доступ к атрибуту, когда [Concept('acclaimed_knight', 'именитый рыцарь')|E] сражается в [Concept('battle', 'битве')|E] вместе с любыми [Concept('men_at_arms', 'профессиональными')|E] [Concept('siege_weapons', 'осадными орудиями')|E]"
- accolade_besieger_unlock.t: "Под впечатлением от командования осадными орудиями"
+ accolade_besieger_unlock.t: "[besieger.GetFirstNameNoTooltip] [Select_CString(besieger.IsFemale, 'воодушевлена', 'воодушевлён')] осадой"
  accolade_besieger_unlock.tt: "[besieger.GetName] может быть [Concept('acclaimed', Select_CString(besieger.IsFemale, 'удостоена', 'удостоен' ) )|E] акколады «[GetAccoladeType('besieger_attribute').GetName]»"
 
  house_knight_attribute.unlock_tt: "Выполняется любое из нижеследующих условий:\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] принадлежит к #high вашему#! [Concept('house', 'дому')|E]\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] обладает свойством «[GetTrait('loyal').GetName( GetNullCharacter )]»\n$EFFECT_LIST_BULLET$[acclaimed_knight|E] является вашим [Concept('friend', 'другом')|E]"
  house_knight_attribute.unlock_denounced_tt: "[acclaimed_knight|E] не обладает свойством «[GetTrait('denounced').GetName( GetNullCharacter )]»"
 
- maa_accolade_unlock.t: "[acclaimed_knight.GetName] [Select_CString(acclaimed_knight.IsFemale, 'воодушевлена', 'воодушевлен' )] битвой"
+ maa_accolade_unlock.t: "[accolade_knight.GetFirstNameNoTooltip] [Select_CString(accolade_knight.IsFemale, 'воодушевлена', 'воодушевлён')] битвой"
 
  single_maa_attribute_allowance: "Для [Concept('accolade', 'акколады')|E] еще не выбрана [Concept('accolade_type', 'специализация')|E] на определенном типе [Concept('men_at_arms', 'профессиональных солдат')|E]"
 
  #Squires tooltip
  SQUIRES_BASE_VALUE: "Базовая пригодность"
  SQUIRES_GLORY_VALUE: "[glory|E], добытая [Concept('acclaimed_knight', 'именитым рыцарем')|E]"
- SQUIRES_OWNER_MARTIAL_VALUE: "Навык «[Concept('martial', 'военное дело')|E]» у [Concept('liege', 'сюзерена')|E]"
+ SQUIRES_OWNER_MARTIAL_VALUE: "Навык [Concept('martial', 'военного дела')|E] у [Concept('liege', 'сюзерена')|E]"
  SQUIRES_PROWESS_VALUE: "[prowess|E] [Concept('acclaimed_knight_possessive', 'именитого рыцаря')|E]"
- SQUIRES_MARTIAL_VALUE: "Навык «[Concept('martial', 'военное дело')|E]» у [Concept('acclaimed_knight_possessive', 'именитого рыцаря')|E]"
+ SQUIRES_MARTIAL_VALUE: "Навык [Concept('martial', 'военного дела')|E] у [Concept('acclaimed_knight_possessive', 'именитого капитана')|E]"
  SQUIRES_BLADEMASTER_VALUE: "[trait|E] «[GetTrait('lifestyle_blademaster').GetName( GetNullCharacter )]» у [Concept('acclaimed_knight_possessive', 'именитого рыцаря')|E]"
  SQUIRES_HASTILUDES_VALUE_BASE: "[trait|E] «[GetTrait('tourney_participant').GetName( GetNullCharacter )]» у [Concept('acclaimed_knight_possessive', 'именитого рыцаря')|E]"
  SQUIRES_HASTILUDES_VALUE_FOOT: "[trait_level_track_xp|E] «[GetTrait('tourney_participant').GetName( GetNullCharacter )]» в пеших состязаниях у [Concept('acclaimed_knight_possessive', 'именитого рыцаря')|E]"
@@ -833,9 +834,53 @@
  accolade_knight_training.desc: "Ваш [Concept('acclaimed_knight', 'именитый рыцарь')|E] получает опыт как [type.GetName]"
 
  #AGOT Modified
- #message_filter_accolade_squire_training: "Именитый рыцарь обучает оруженосца"
- message_filter_accolade_squire_training: "Именитый капитан обучает новобранца"
+ #message_filter_accolade_squire_training: "@accolade_icon! Именитый рыцарь обучает оруженосца"
+ message_filter_accolade_squire_training: "@accolade_icon! Именитый капитан обучает новобранца"
+ message_filter_accolade_squire_training_desc: "Один из ваших [Concept('acclaimed_knights', 'именитых рыцарей')|E] обучает [Concept('accolade_squire', 'оруженосца')|E]"
  #AGOT Modified
- #message_filter_accolade_knight_training: "Именитый рыцарь улучшает навыки"
- message_filter_accolade_knight_training: "Именитый капитан улучшает навыки"
+ #message_filter_accolade_knight_training: "@accolade_icon! Именитый рыцарь улучшает навыки"
+ message_filter_accolade_knight_training: "@accolade_icon! Именитый капитан улучшает навыки"
+ message_filter_accolade_knight_training_desc: "Один из ваших [Concept('acclaimed_knights', 'именитых рыцарей')|E] улучшает свои навыки"
  accolade_education_tt: "Увеличивается вероятность повысить @skill_prowess_icon![Concept('prowess', 'доблесть')|E] и другие [Concept('skills', 'навыки')|E] и [Concept('traits', 'свойства')|E], связанные с [Concept('accolade', 'акколадой')|E] [Select_CString(guardian.IsLocalPlayer, 'вашего персонажа', Concatenate('персонажа ', guardian.GetShortUIName))] — «[guardian.GetAcclaimedAccolade.GetName]»"
+
+ recipient_accolade_major_glory_tt: "[recipient.GetAcclaimedAccolade.GetName] получает [THIS.Char.MakeScope.ScriptValue('major_glory_value')|0P] ед. [Concept('glory', 'славы')|E]"
+ recipient_accolade_medium_glory_tt: "[recipient.GetAcclaimedAccolade.GetName] получает [THIS.Char.MakeScope.ScriptValue('medium_glory_value')|0P] ед. [Concept('glory', 'славы')|E]"
+ recipient_accolade_minor_glory_tt: "[recipient.GetAcclaimedAccolade.GetName] получает [THIS.Char.MakeScope.ScriptValue('minor_glory_value')|0P] ед. [Concept('glory', 'славы')|E]"
+ accolade_revoke_tt: "[recipient.GetShortUIName] не [Select_CString(recipient.IsFemale, 'должна', 'должен')] обладать землями, либо у вас должен быть достаточно высокий [Concept('crown_authority', 'авторитет короны')|E], чтобы лишать других [Concept('titles', 'титулов')|E]"
+ ACCOLADE_VIEW_INTERACTIONS_BUTTON_TOOLTIP: "#T Показать взаимодействия с [Concept('acclaimed_knight', 'именитым рыцарем')|E]#!"
+ accolade_filter_tag_desc: "Взаимодействия с [Concept('acclaimed_knight', 'именитым рыцарем')|E]"
+ accolade_rank_4_req_tt: "[recipient.GetAcclaimedAccolade.GetName] обладает [Concept('accolade_rank_short', 'рангом')|E] не ниже чем $accolade_rank_flavor_lionized$ и имеет доступ ко всем сопутствующим [Concept('accolade_types', 'атрибутам')|E]"
+ half_of_possible_maa_tt: "У вас на службе должно состоять не меньше половины от предельного количества личных [Concept('regiments', 'полков')|E] [Concept('men_at_arms', 'профессионалов')|E]"
+ accolade_gain_alliance_tt: "Становится вашим [Concept('ally', 'союзником')|E]"
+ make_accolade_into_mercenary_decision: "От рыцарского отряда наёмников"
+ make_accolade_into_mercenary_decision_desc: "Избавиться от [Concept('accolade_possessive', 'акколады')|E], отпустив обладающего ею [Concept('acclaimed_knight', 'именитого рыцаря')|E] на волю в качестве [Concept('ally', 'союзника')|E]-[Concept('adventurer', 'авантюриста')|E] с армией [Concept('men_at_arms', 'профессионалов')|E]"
+ accolade_mercenary_gold_tt: "Пока вы остаётесь [Concept('allies', 'союзниками')|E], [acclaimed_knight.GetShortUIName] будет ежегодно дарить вам @gold_icon![Concept('gold', 'золото')|E]"
+ accolade_destruction_warning_tt: "@warning_icon! #X [Concept('accolade', 'Акколада')|E] «[accolade.GetName]» прекратит существование. Все накопленные очки [Concept('glory', 'славы')|E] и [Concept('accolade_ranks', 'ранги акколады')|E] будут утрачены!#!"
+ accolade_renown_gain_major_tt: "[owner_dynasty.GetName|U] получает @dynasty_prestige_icon!#P [owner_dynasty.MakeScope.ScriptValue('major_dynasty_prestige_value')|0]#! ед. [Concept('dynasty_prestige', 'признания')|E]"
+ accolade_renown_gain_medium_tt: "[owner_dynasty.GetName|U] получает @dynasty_prestige_icon!#P [owner_dynasty.MakeScope.ScriptValue('medium_dynasty_prestige_value')|0]#! ед. [Concept('dynasty_prestige', 'признания')|E]"
+ accolade_renown_gain_minor_tt: "[owner_dynasty.GetName|U] получает @dynasty_prestige_icon!#P [owner_dynasty.MakeScope.ScriptValue('minor_dynasty_prestige_value')|0]#! ед. [Concept('dynasty_prestige', 'признания')|E]"
+ accolade_mercenary_accolade_name: "[accolade.GetNameNoTooltip]"
+ accolade_mercenary_kings_men_name: "Те, кем повелевает [accolade_owner.GetTitledFirstNameNoTooltip|l]"
+ accolade_mercenary_knightly_company_name: "[acclaimed_knight.GetCulture.GetCollectiveNounNoTooltip|U]ая рыцарская компания"
+ accolade_honor_band_name: "[accolade_owner.GetPrimaryTitle.GetAdjectiveNoTooltip|U]ий почётный отряд"
+ accolade_free_knights_name: "Вольные [accolade_owner.Custom('KnightCulturePluralNoTooltip')|l]"
+ accolade_rulers_swords_name: "Мечи, которыми владеет [accolade_owner.GetTitleAsNameNoTooltip]"
+ accolade_culture_riders_name: "[acclaimed_knight.GetCulture.GetCollectiveNounNoTooltip] всадники"
+ accolade_culture_company_name: "[accolade_owner.GetPrimaryTitle.GetAdjectiveNoTooltip]ая компания"
+ new_laamp_title_name_entered_text: "[acclaimed_knight.GetLocalizedText('new_laamp_title_name')]"
+ accolade_mercenary_regiment_tt: "Нанимает ещё один [Concept('regiment', 'полк')|E] [Concept('men_at_arms', 'профессионалов')|E], зависящий от [Concept('accolade_type', 'атрибута акколады')|E] или [Concept('culture', 'культуры')|E] [Concept('knight', 'рыцаря')|E]"
+ accolade_merc_gold.t: "Союзник-рыцарь дарит золото"
+ accolade_merc_gold.desc: "[accolade_merc.GetName] сохраняет вам признательность за покровительство."
+ glorious_accolade_mercenary: "Прославленный вольный рыцарь"
+ glorious_accolade_mercenary_desc: "Когда-то этот легендарный воитель пользовался почётом при доме своего сюзерена, а сегодня собирает под свои знамёна тех, кто рвётся в бой."
+ august_accolade_mercenary: "Досточтимый вольный рыцарь"
+ august_accolade_mercenary_desc: "$glorious_accolade_mercenary_desc$"
+ lionized_accolade_mercenary: "Идеализированный вольный рыцарь"
+ lionized_accolade_mercenary_desc: "$glorious_accolade_mercenary_desc$"
+ accolade.0100.t: "[ROOT.Char.Custom('KnightCultureNoTooltip')|U]-наёмник из владения [ROOT.Char.GetPrimaryTitle.GetNameNoTierPossessiveNoTooltip]"
+ accolade.0100.desc: "[ROOT.Char.Custom('KnightCulturePluralNoTooltip')|U], чья родина — [ROOT.Char.GetPrimaryTitle.GetNameNoTier], подчас удостаиваются великой чести; имя ей — #EMP [accolade.GetNameNoTooltip]#!. Слава, покрывающая её носителей, распространяется далеко за пределы моего [ROOT.Char.Custom('GetTitleTierAdjective')|l]ого дома.\n\nА посему я, скромный слуга такого [recipient.Custom('FormalComplimentAdjective')]ого человека, как [recipient.GetName], свожу почитателей [Select_CString(recipient.IsFemale, 'её', 'его')] акколады в вольную компанию, где служат исключительно [ROOT.Char.Custom('GetFighterTermPlural')|l], не боящиеся по моему велению искать славы в бою!"
+ accolade.0100.a_special: "Как замечательно быть бесстрашным героем…"
+ accolade.0100.a: "Благородному имени нужна славная армия."
+ acclaimed_mercenary_knights_tt: "Получает #high 4#! новых [Concept('knights', 'рыцарей')|E]"
+ switch_to_acclaimed_mercenary_tt: "@alert_icon! #alert_trial #bold Вы начинаете игру за персонажа [recipient.GetShortUIName]#!#!"
+ accolade_mercenary_reduced_reward_tt: "@alert_icon! #alert_trial Влияние эффектов снижено, поскольку [Concept('accolade_rank', 'ранг акколады')|E] «[accolade.GetName]» ниже #high 6#!#!"
