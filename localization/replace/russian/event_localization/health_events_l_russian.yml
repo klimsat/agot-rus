@@ -75,7 +75,7 @@
  health.1005.t: "[SCOPE.Custom('EventTitleDisease')]: зелёная лихорадка"
  health.1005.desc: "Известно немало историй, когда храбрые солдаты умирали как мухи, даже не ступив на поле боя. Но я, [ROOT.Char.GetTitleAsNameNoTooltip|l]? Мне уготована иная судьба, не этот болезненный, лихорадочный кошмар.\n\nОчередная порция пищи возвращается в мою глотку, и я молю об облегчении, а ноздри щипет резкий запах желчи."
  #AGOT Modified
- #health.1005.court_physician.desc: "\n\n«Не беспокойтесь, [ROOT.Char.GetLadyLord]! Тиф можно вылечить, уверяю вас»."
+ #health.1005.court_physician.desc: "\n\n«Не беспокойтесь, [ROOT.Char.Custom('FormOfAddressForLiege')]! Тиф можно вылечить, уверяю вас»."
  health.1005.court_physician.desc: "\n\n«Не беспокойтесь, [ROOT.Char.Custom('FormOfAddressForLiege')]! Зелёную лихорадку можно вылечить, уверяю вас»."
  health.1005.a: "Прошу, пусть это закончится."
 
@@ -91,7 +91,7 @@
 
  health.1008.t: "[SCOPE.Custom('EventTitleDisease')]: огонь любви"
  health.1008.desc: "Жжение в паху стало настолько невыносимым, что мне пришлось извиниться и уйти к себе в [ROOT.Char.Custom('GetChamber')]. В одиночестве я наконец могу почесаться и обрести облегчение.\n\nНет, никакого облегчения нет: стоило мне почесаться, как эти ужасные волдыри вскрылись!"
- health.1008.partner.a: "[infecting_partner.GetFirstNameNoTooltip]...!"
+ health.1008.partner.a: "[infecting_partner.GetFirstNameNoTooltip]?.."
  health.1008.no_partner.a: "Как? Кто?!"
 
  health.1013.t: "[SCOPE.Custom('EventTitleDisease')]: сифилис"
@@ -123,7 +123,7 @@
 
  #Recover from diseases, by Mathilda Bjarnehed
  health.1101.t: "[SCOPE.Custom('EventTitleDisease')]: стать самим собой"
- health.1101.desc: "Проснувшись утром и глядя на первые лучи солнца, я внезапно осознаю, что впервые за эти недели мне удалось хорошо выспаться. Приступы кашля не тревожили меня ночью!\n\nВозвращение здоровья было долгим, но я вновь ощущаю себя в его теплых объятиях."
+ health.1101.desc: "Проснувшись с первыми лучами солнца, я внезапно осознаю, что впервые за эти недели мне удалось хорошо выспаться. Приступы кашля не тревожили меня ночью!\n\nВозвращение здоровья было долгим, но я вновь ощущаю себя в его тёплых объятиях."
  health.1101.a: "Как хорошо снова быть в порядке."
 
  health.1102.t: "[SCOPE.Custom('EventTitleDisease')]: силы возвращаются"
@@ -305,7 +305,10 @@
  health.3001.decision.desc: "Мир полон опасностей, и даже [ROOT.Char.GetTitleTierName|l] и [Select_CString(ROOT.Char.IsFemale, 'ее', 'его' )] [ROOT.Char.Custom('GetCourtierPlural')|l] не могут их избежать. По моему приказу слуги отыскали несколько подходящих кандидатов на роль придворного врача."
  health.3001.already_sick.desc: "Наконец мои слуги нашли несколько людей, которые вполне могут занять место врача. В любом случае привередничать в наши дни не приходится."
  health.3001.a: "Очевидно, [high_skill_option.GetFirstNameNoTooltip] обладает значительным опытом."
- health.3001.a.tt: "[GetCourtPositionType('court_physician_court_position').GetName()] также получает ежемесячное жалование — [gold_i][SCOPE.ScriptValue('court_position_physician_salary')]"
+ health.3001.a.poor: "По крайней мере, [high_skill_option.GetFirstNameNoTooltip] горит энтузиазмом."
+ health.3001.a.tt: "[GetCourtPositionType('court_physician_court_position').GetName()|U] также получает ежемесячное жалованье — [SelectLocalization( GetPlayer.HasTreasury, 'health.3001.upkeep.treasury', 'health.3001.upkeep.gold' )][SCOPE.ScriptValue('court_position_physician_salary')]"
+ health.3001.upkeep.treasury: "[treasury_i]"
+ health.3001.upkeep.gold: "[gold_i]"
  health.3001.a.aptitude: "[Concept( 'aptitude', 'Пригодность' )|E] [Select_CString(high_skill_option.IsLocalPlayer, '', 'персонажа ' )][high_skill_option.GetNamePossessiveOrMy][Select_CString(high_skill_option.IsLocalPlayer, 'его персонажа', '' )] — [high_skill_option.GetCourtPositionAptitude( GetCourtPositionType( 'court_physician_court_position' ) )]"
  health.3001.b: "[low_skill_option.GetFirstNameNoTooltip] горит энтузиазмом, но, возможно, ничего больше предложить не сможет."
  health.3001.b.aptitude: "[Concept( 'aptitude', 'Пригодность' )|E] [Select_CString(low_skill_option.IsLocalPlayer, '', 'персонажа ' )][low_skill_option.GetNamePossessiveOrMy][Select_CString(low_skill_option.IsLocalPlayer, 'его персонажа', '' )] — [low_skill_option.GetCourtPositionAptitude( GetCourtPositionType( 'court_physician_court_position' ) )]"
@@ -314,6 +317,8 @@
  health.3001.d.two: "Оба кандидата не производят на меня особого впечатления."
  health.3001.d.more: "Никто из кандидатов не производит на меня особого впечатления."
  health.3001.e: "[excellent_skill_option.GetFirstNameNoTooltip] пользуется известностью в ученых кругах."
+ health.3001.e.average: "Очевидно, [excellent_skill_option.GetFirstNameNoTooltip] обладает значительным опытом."
+ health.3001.e.poor: "По крайней мере, [excellent_skill_option.GetFirstNameNoTooltip] горит энтузиазмом."
  health.3001.e.aptitude: "[Concept( 'aptitude', 'Пригодность' )|E] [Select_CString(excellent_skill_option.IsLocalPlayer, '', 'персонажа ' )][excellent_skill_option.GetNamePossessiveOrMy][Select_CString(excellent_skill_option.IsLocalPlayer, 'его персонажа', '' )] — [excellent_skill_option.GetCourtPositionAptitude( GetCourtPositionType( 'court_physician_court_position' ) )]"
  health.3001.d.tt: "Никого из них на должность «[GetCourtPositionType('court_physician_court_position').GetName()]» я нанимать не стану."
 

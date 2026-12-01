@@ -1,9 +1,9 @@
 ﻿l_russian:
  #A practice duel gone terribly wrong, Peter Vilberg
  martial_chivalry.0001.t: "Недостойный противник"
- martial_chivalry.0001.opening: "Поначалу мне казалось, что этот пехотинец совершил глупость, ступив на тренировочное поле."
- martial_chivalry.0001.hard_fight: "Но бой оказался более трудным, чем мне думалось, и постепенно стало ясно, что мой противник не сумеет остановиться и его дикие и яростные удары могут мне навредить!"
- martial_chivalry.0001.easy_fight: "\n\nХотя поначалу казалось, что [duel_opponent.GetTitledFirstName] не представляет угрозы, постепенно стало очевидно, что [duel_opponent.GetSheHe] не сумеет остановиться и [duel_opponent.GetHerHis] дикие и яростные удары навредят мне!"
+ martial_chivalry.0001.opening: "К нашим учебным занятиям на поле присоединяется [duel_opponent.GetTitledFirstName|l] — простой пехотинец. Разумеется, нет никаких сомнений, что наши закалённые в бою [ROOT.Char.Custom('KnightCulturePluralNoTooltip')|l] без труда одолеют [Select_CString(duel_opponent.IsFemale, 'её', 'его' )]!\n\n"
+ martial_chivalry.0001.hard_fight: "Но вскоре становится очевидно, что если [Select_CString(duel_opponent.IsFemale, 'она', 'он' )] всё-таки сумеет нанести по мне удар — мощный, пусть и неточный, — то тогда мне несдобровать!"
+ martial_chivalry.0001.easy_fight: "\n\nХотя поначалу казалось, что [Select_CString(duel_opponent.IsFemale, 'она', 'он' )] не представляет угрозы, постепенно стало очевидно, что [Select_CString(duel_opponent.IsFemale, 'эта женщина', 'этот человек' )] не сумеет остановиться, прежде чем [Select_CString(duel_opponent.IsFemale, 'её', 'его' )] дикие и яростные удары навредят мне!"
  martial_chivalry.0001.conclusion: "Разоружить [duel_opponent.GetHerHis] внезапно стало вопросом жизни и смерти.\n\nКогда [SCOPE.sC('duel_opponent').GetHerHis] меч наконец упал на землю, мне было непросто скрыть свое облегчение."
  martial_chivalry.0001.a: "Мне бы пригодились люди вроде вас!"
  martial_chivalry.0001.a.tt: "Очень надеюсь, [duel_opponent.GetTitledFirstName] хорошо вам послужит."
@@ -244,7 +244,7 @@
  martial_chivalry.6000.desc: "Как известно, доблестный рыцарь всегда ищет приключений — свергает жестоких тиранов, проходит тайные испытания, спасает из беды невинных. А где лучше тренироваться для новых подвигов, как не в лесной глуши?\n\nРаньше мне не приходилось бывать в этой части леса, и потому развалины, внезапно появившиеся среди густой растительности, показались мне испытанием, достойным рыцаря.\n\nСудя по всему, [ROOT.Char.Custom('GetFaithTemple')|l] заброшена давным-давно. Дверь полностью прогнила, оконные витражи сменились паутиной, а на месте скамеек остались лишь сломанные ветви. Мое приближение спугнуло целую стаю птиц."
  martial_chivalry.6000.a: "[ROOT.Char.GetFaith.HouseOfWorship|U], в таком месте? Что может быть увлекательнее?"
  martial_chivalry.6000.a.tt: "Внутри может быть что-то интересное…"
- martial_chivalry.6000.b: "[bishop.Custom2('MyCharacterIntroduction', ROOT.Char)|U] захочет узнать об этой находке."
+ martial_chivalry.6000.b: "[bishop.GetTitledFirstNameNoTooltip] захочет узнать об этой находке."
  martial_chivalry.6000.c: "Это место можно приспособить под склад."
  #AGOT Modified
  #ignored_church_modifier: "Склад в заброшенной церкви"
@@ -288,3 +288,21 @@
  martial_chivalry.6003.c: "Это призрак! Привидение! Нужно бежать отсюда сломя голову, скорее!"
  martial_chivalry.6003.d: "Пусть [dummy_attracted_gender.GetSheHe] торчит здесь хоть целую вечность."
  martial_chivalry.6003.d_tt: "Это научит [dummy_attracted_gender.GetHerHis] галантному отношению."
+
+ #For the Faith! - Blessed by your Court Chaplain. - By JosH
+ martial_chivalry.7000.t: "Праведная война"
+ martial_chivalry.7000.desc: "Звучит рог, и воины из всех уголков моих владений собираются на битву.\n\nЯ уже собираюсь выезжать, как вдруг ко мне подходит [court_chaplain.GetCouncilTitle|l] [court_chaplain.GetFirstName] — человек, поднявший на борьбу за наше дело самых праведных своих последователей; в [Select_CString(court_chaplain.IsFemale, 'её', 'его' )] глазах горит огонь.\n\n«На меня снизошло видение — не иначе как от [ROOT.Char.GetFaith.HighGodNamePossessive]! Наше дело праведное, мы победим. Прошу вас, позвольте мне прочитать проповедь, чтобы наши [ROOT.Char.Custom('GetFighterTermPlural')|l] вдохновились на ратные подвиги!»"
+ martial_chivalry.7000.a: "Разрешаю. Разожгите их пыл."
+ martial_chivalry.7000.b: "Пусть лучше милость высших сил снизойдет на меня."
+ martial_chivalry.7000.c: "Я поведу их в бой — и скажу им, что с нами [ROOT.Char.GetFaith.HighGodName]!"
+ faithful_few: "Искренне верующие"
+
+ #So Much Death! - Reflection. - By JosH
+ extra_martial_chivalry.0001.t: "Царство смерти"
+ extra_martial_chivalry.0001.desc.memory: "В зловонной груде тел не разобрать, кто враг, а кто друг: все они одинаково пропитались кровью и гнилью. Даже поднимающийся туман не в силах скрыть от глаз страшное побоище, развернувшееся под безучастными лучами заходящего солнца.\n\nСтоит мне закрыть глаза, как передо мной встаёт одна и та же картина: [battle_memory.GetDescription]…\n\nНеужели такова участь правителя? Или же я просто предвестник смерти?"
+ extra_martial_chivalry.0001.a: "Я могу спасать жизни, а не губить."
+ extra_martial_chivalry.0001.a.tt: "Смерть — это познание."
+ extra_martial_chivalry.0001.b: "Я воздвигну что-нибудь ради потомков."
+ extra_martial_chivalry.0001.b.tt: "Я умею разрушать, но при этом знаю, как уберечься от краха."
+ extra_martial_chivalry.0001.c: "Таков мой удел. Я не сверну с этого пути."
+ extra_martial_chivalry.0001.c.tt: "Дорога к славе вымощена телами."

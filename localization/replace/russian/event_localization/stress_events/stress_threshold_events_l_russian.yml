@@ -1,12 +1,12 @@
 ﻿l_russian:
  stress_threshold_cooldown_message: "Если по прошествии [SCOPE.ScriptValue('stress_threshold_cooldown_duration_in_years')|V0] лет вы все еще [Concept( 'stressed', 'испытываете стресс' )|E], то можете пострадать от [Concept( 'mental_break', 'нервного срыва' )|E]"
 
- # System Messages
+ #System Messages
  stress_threshold.0010.toast: "Тяжесть стресса"
  stress_threshold.0010.text: "У вас повысился [Concept( 'stress_level', 'уровень стресса' )|E]"
  stress_threshold.0400.toast: "Вы превысили свой предел [Concept( 'stress', 'стресса' )|E] и вернулись на 3-й [Concept( 'stress_level', 'уровень стресса' )|E]"
 
- # Level 1 Stress Events
+ #Level 1 Stress Events
  stress_threshold.1001.t: "Нервный срыв: мрачные мысли"
  stress_threshold.1001.desc: "В последнее время меня терзает чувство вины и стыда. Все мои грехи, недостатки, неудачи... Мрачные мысли отвлекают от работы и лишают сна по ночам.\n\nНужно как-то прекратить эти страдания разума, но что мне поможет?"
  stress_threshold.1001.contrite.gain: "Нужно исповедоваться во всех прегрешениях!"
@@ -18,10 +18,10 @@
  stress_threshold.1001.drunkard.gain: "Может, выпить бокал-другой?"
  stress_threshold.1001.drunkard.effect: "Буду пить, пока эти мысли не исчезнут."
  #AGOT Modified
- #stress_threshold.1001.hashishiyah.gain: "Some hashish will put my mind at ease..."
+ #stress_threshold.1001.hashishiyah.gain: "Немного гашиша — и мой разум освободится..."
  stress_threshold.1001.hashishiyah.gain: "Немного макового молока — и мой разум освободится..."
  #AGOT Modified
- #stress_threshold.1001.hashishiyah.effect: "A relaxing night with a tray of hashish cakes will help."
+ #stress_threshold.1001.hashishiyah.effect: "Проведу спокойную ночь с блюдом пирожных с гашишем."
  stress_threshold.1001.hashishiyah.effect: "Проведу спокойную ночь с кубком макового молока."
  stress_threshold.1001.journaller.gain: "Нужно записать мои страхи — это поможет сосредоточиться."
  stress_threshold.1001.journaller.effect: "Я проведу ночь в кабинете, в одиночестве."
@@ -34,10 +34,9 @@
  stress_threshold.1011.rakish.tt: "Распутному поведению сопутствуют опасности..."
  stress_threshold.1011.reclusive.gain: "Мне нужно уединиться, чтобы избежать искушения!"
  stress_threshold.1011.reclusive.effect: "Лишь в одиночестве я обрету умиротворение!"
- stress_threshold.1011.conversion.interfaith: "Возможно, мне поможет новый взгляд на жизнь? Что если меня спасет [new_faith.HighGodName]?"
- stress_threshold.1011.conversion.intrafaith: "Возможно, [new_faith.HighGodName] поможет там, где [ROOT.Char.GetFaith.HighGodName] явно терпит поражение?"
- stress_threshold.1011.conversion.judaism: "Древние заповеди помогут мне сохранить чистоту."
- stress_threshold.1011.conversion.christianity: "Иисус, избавь меня от искушения!"
+ stress_threshold.1011.conversion.embracing: "[new_faith.GetAdjectiveNoTooltip] позволит мне не скрывать своих желаний..."
+ stress_threshold.1011.conversion.forbidding_sodomy: "[new_faith.GetAdjectiveNoTooltip]! Избави меня от содомитской похоти!"
+ stress_threshold.1011.conversion.forbidding: "[new_faith.GetAdjectiveNoTooltip]! Избави меня от грязных помыслов!"
  stress_threshold.1011.exercise.gain: "Возможно, стоит поискать новый способ разрядки..."
  stress_threshold.1001.exercise.effect: "Хорошая разминка поможет справиться со страстью."
  stress_threshold.1011.endure: "Закушу губу и постараюсь сосредоточиться!"
@@ -46,17 +45,24 @@
  stress_threshold.1501.intro.desc: "С каждым днем мне все труднее заставлять себя вылезать из кровати."
  stress_threshold.1501.helper.desc: "[scoped_helper.Custom2('MyCharacterIntroductionNoComma', ROOT.Char)|U] ждет меня, но я знаю, что [Select_CString(scoped_helper.IsFemale,'ее', 'его')] слова не принесут мне облегчения."
  stress_threshold.1501.nohelper.desc: "Я заставляю себя подняться с кровати, но меня совершенно не волнуют пустяковые дела [ROOT.Char.Custom('GetCourt_RU_Gen')]. Есть тоже совсем не хочется."
- stress_threshold.1501.faith.desc: "\n\nДаже то, что говорят [scoped_ruler.GetFaith.AltPriestTermPlural], проходит мимо меня."
+ stress_threshold.1501.faith.desc: "\n\nДаже то, что говорят [scoped_ruler.GetFaith.AltPriestTermPlural], проходит мимо меня, а мои мольбы остаются без ответа."
  stress_threshold.1501.fallback.desc: "\n\nНет больше сил выносить однообразие жизни."
  stress_threshold.1501.a: "Я больше не могу [scoped_helper.GetHerHis] терпеть!"
  stress_threshold.1501.b: "Думаю, я снова пренебрегу обедом."
  stress_threshold.1501.c: "Просто оставьте меня в покое."
  stress_threshold.1501.d: "Вся еда на вкус, как пепел. Зачем вообще нужно есть?"
  stress_threshold.1501.e: "Я не позволю мрачным мыслям меня отвлечь."
- stress_threshold.1501.f: "[scoped_ruler.GetFaith.GetAdherentNamePlural] бессмысленно прожигают свои жизни."
-#AGOT Added
+ stress_threshold.1501.f: "[scoped_ruler.GetRite.GetAdjectiveNoTooltip|U]... подводит меня."
+ stress_1011_homosexuality_embrace_tt: "#EMP [new_faith.GetAdjective] более терпимо относится к вашей [Concept('sexuality', 'сексуальной ориентации')|E], чем [stress_character.GetRite.GetAdjective|l]#!"
+ stress_1011_adultery_embrace_tt: "#EMP [new_faith.GetAdjective] более терпимо относится к [Select_CString(stress_character.IsFemale, 'женским', 'мужским' )] изменам, чем [stress_character.GetRite.GetAdjective|l]#!"
+ stress_1011_lust_embrace_tt: "#EMP [new_faith.GetAdjective] относится к похоти с большим пониманием, чем [stress_character.GetRite.GetAdjective|l]#!"
+ stress_1011_homosexuality_condemn_tt: "#EMP [new_faith.GetAdjective] более сурово осуждает вашу [Concept('sexuality', 'сексуальную ориентацию')|E], чем [stress_character.GetRite.GetAdjective|l]#!"
+ stress_1011_adultery_condemn_tt: "#EMP [new_faith.GetAdjective] более строго относится к [Select_CString(stress_character.IsFemale, 'женским', 'мужским' )] изменам, чем [stress_character.GetRite.GetAdjective|l]#!"
+ stress_1011_lust_condemn_tt: "#EMP [new_faith.GetAdjective] более строго относится к похоти, чем [stress_character.GetRite.GetAdjective|l]#!"
+ stress_threshold.1501.f.flavor: "Меня снедают тревоги, а стыд не даёт сомкнуть глаз... а вот последователи [new_faith.GetNameNoTooltip|l]ого учения живут не тужат."
+ #AGOT Added
  stress_threshold.1501.g: "Почему мне нужно следить за своей внешностью?"
-#AGOT Added
+ #AGOT Added
  stress_threshold.1501.h: "Я больше не могу вести себя #italic прилично#!."
 
  stress_threshold.1502.t: "Нервный срыв: раздражение"
@@ -70,7 +76,7 @@
  stress_threshold.1502.e: "Придется потерпеть."
  stress_threshold.1502.f: "Может, вести дневник моих несчастий?"
  stress_threshold.1502.g: "[scoped_ruler.GetFaith.HighGodName], как хочется выпить!"
-#AGOT Added
+ #AGOT Added
  stress_threshold.1502.h: "Возможно, я стану [Select_CString(ROOT.Char.IsFemale, 'невыносимой', 'невыносимым' )] для окружающих!"
 
  stress_threshold.1503.t: "Нервный срыв: пусто на душе"
@@ -92,7 +98,7 @@
  stress_threshold.1504.g: "Я попробую собраться, записывая свои мысли."
  stress_threshold.1504.h: "Седлайте коня, я хочу прокатиться!"
  stress_threshold.1504.i: "Мне нужно посидеть и подумать в тишине."
-#AGOT Added
+ #AGOT Added
  stress_threshold.1504.i: "Я не могу тратить силы на то, что думают обо мне другие!"
  stress_threshold.1504.j: "Мне просто нужно освободиться... #EMP *пук*#!"
 
@@ -108,9 +114,9 @@
  stress_threshold.1601.rakish.effect: "Путешествие в бордель поможет упорядочить мои мысли!"
  stress_threshold.1601.reclusive.gain: "Возможно, мне удастся сосредоточиться в одиночестве..."
  stress_threshold.1601.reclusive.effect: "Я смогу сосредоточиться в одиночестве..."
-#AGOT Added
+ #AGOT Added
  stress_threshold.1601.uncouth.gain: "Возможно, я начну лучше размышлять лучше, если буду тратить меньше времени на внешность..."
-#AGOT Added
+ #AGOT Added
  stress_threshold.1601.uncouth.effect: "Я могу гораздо лучше сосредоточиться, когда не беспокоюсь о том, что думают обо мне другие."
  stress_threshold.1601.irritable.gain: "Возможно, я смогу подумать, если все вокруг #EMP замолчат#!!"
  stress_threshold.1601.irritable.effect: "Я просто скажу всем #EMP умолкнуть#!!"
@@ -127,10 +133,10 @@
  stress_threshold.1601.drunkard.gain: "Возможно, я смогу собраться, если выпью..."
  stress_threshold.1601.drunkard.effect: "После выпивки мне всегда проще собраться."
  #AGOT Modified
- #stress_threshold.1601.hashishiyah.gain: "Some hashish will hopefully calm my mind..."
+ #stress_threshold.1601.hashishiyah.gain: "Надеюсь, гашиш успокоит мой разум..."
  stress_threshold.1601.hashishiyah.gain: "Надеюсь, маковое молоко успокоит мой разум..."
  #AGOT Modified
- #stress_threshold.1601.hashishiyah.effect: "I am never calmer than after an evening with some hashish cakes."
+ #stress_threshold.1601.hashishiyah.effect: "Ничто так не успокаивает, как тихий вечер и пирожные с гашишем."
  stress_threshold.1601.hashishiyah.effect: "Ничто так не успокаивает, как тихий вечер и маковое молоко."
  stress_threshold.1601.journaller.gain: "Перенесение мыслей на бумагу должно внести ясность..."
  stress_threshold.1601.journaller.effect: "Перенося мысли на бумагу, я всегда немного успокаиваюсь!"
@@ -150,9 +156,9 @@
  stress_threshold.1602.rakish.effect: "Ничто так не собирает меня, как вожделение и похоть!"
  stress_threshold.1602.reclusive.gain: "Возможно, я смогу успокоиться в одиночестве..."
  stress_threshold.1602.reclusive.effect: "Я всегда достигаю очищения в одиночестве."
-#AGOT Added
+ #AGOT Added
  stress_threshold.1602.uncouth.gain: "Возможно, станет гораздо легче, если я запущу себя..."
-#AGOT Added
+ #AGOT Added
  stress_threshold.1602.uncouth.effect: "Я чувствую себя гораздо лучше, когда запускаю себя."
  stress_threshold.1602.irritable.gain: "Было бы проще, если бы люди просто #EMP оставили меня в покое#!!"
  stress_threshold.1602.irritable.effect: "Я скажу им, что думаю об их #EMP осмотрительности#!!"
@@ -171,15 +177,15 @@
  stress_threshold.1602.drunkard.gain: "Если выпить достаточно много, все чувства угаснут..."
  stress_threshold.1602.drunkard.effect: "Я всегда могу утопить свои эмоции в стакане!"
  #AGOT Modified
- #stress_threshold.1602.hashishiyah.gain: "Perhaps some hashish will bring calm."
+ #stress_threshold.1602.hashishiyah.gain: "Возможно, немного гашиша принесет мне покой."
  stress_threshold.1602.hashishiyah.gain: "Возможно, немного макового молока принесет мне покой."
  #AGOT Modified
- #stress_threshold.1602.hashishiyah.effect: "Hashish always centers me."
+ #stress_threshold.1602.hashishiyah.effect: "Гашиш всегда помогает сосредоточиться."
  stress_threshold.1602.hashishiyah.effect: "Маковое молоко всегда помогает сосредоточиться."
  stress_threshold.1602.burdened.gain: "Как бы мне хотелось задуматься #EMP хоть о чём-то#! другом…"
  stress_threshold.1602.burdened.effect: "Если расслабиться и ни о чём не думать, беспокойство пройдет."
 
- # Level 2 Stress Events
+ #Level 2 Stress Events
  stress_threshold.2001.t: "Нервный срыв: неблагодарность"
  stress_threshold.2001.desc: "Твари неблагодарные! Они что, не знают, чем я жертвую ради них?\n\nЯ без конца работаю во благо [ROOT.Char.Custom('GetRealmOrDomicile_RU_Gen')|l], в ответ же слышу только жалобы и новые требования!\n\nА теперь [victim.GetFirstName] еще сомневается в моих приказах?!"
  stress_threshold.2001.arbitrary.gain: "Я — [ROOT.Char.GetTitleAsNameNoTooltip|l], мое слово — закон!"
@@ -193,7 +199,7 @@
  stress_threshold.2101.witch.effect: "Хотя бы [ROOT.Char.GetFaith.WitchGodName] меня понимает."
  stress_threshold.2101.drunkard.effect: "Кажется, мой единственный друг — [ROOT.Char.Custom('RegionalAlcoholicDrink')|U]."
  #AGOT Modified
- #stress_threshold.2101.hashishiyah.effect: "At least this hashish-topped cake won't judge me."
+ #stress_threshold.2101.hashishiyah.effect: "По крайней мере, пирожное с гашишем меня не осуждает."
  stress_threshold.2101.hashishiyah.effect: "По крайней мере, глоток макового молока расслабит меня."
  stress_threshold.2101.endure: "Может, я все выдумываю..."
 
@@ -218,10 +224,10 @@
  stress_threshold.2202.desc: "[stress_character.GetSheHe|U] в последнее время здорово [Select_CString(stress_character.IsFemale, 'нервничала', 'нервничал' )], но"
  stress_threshold.2202.desc.rival: "в ответ на просьбу объясниться на меня обрушились новые оскорбления."
  stress_threshold.2202.desc.other: "так себя вести..."
- stress_threshold.2202.a: "Я отвечу тем же: «[stress_character.Custom2('InsultNoun', ROOT.Char)U]!»"
+ stress_threshold.2202.a: "Я отвечу тем же: «[stress_character.Custom2('InsultNoun', ROOT.Char)|U]!»"
  stress_threshold.2202.b: "Значит, даже [stress_character.GetSheHe] страдает... Это успокаивает."
 
- # Level 3 Stress Events
+ #Level 3 Stress Events
  stress_threshold.3001.t: "Нервный срыв: голоса"
  stress_threshold.3001.desc: "[ROOT.Char.Custom('GetCourt')|l] погряз во лжи и фальши, но я знаю, кто всегда говорит правду.\n\nОни всегда со мной. У меня в голове.\n\nОни говорят, что знают правду...\n\nНо так ли это?"
  stress_threshold.3001.possessed.gain: "Да, только голоса знают правду!"

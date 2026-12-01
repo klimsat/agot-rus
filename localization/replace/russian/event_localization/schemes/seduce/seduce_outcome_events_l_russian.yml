@@ -4,8 +4,11 @@
 
  seduce_outcome.0001.t: "Сейчас или никогда"
  seduce_outcome.0001.desc: "[target.GetTitledFirstNamePossessive] реагирует на мои поползновения так, что я все понимаю. Пора привести мой план в действие.\n\n"
- seduce_outcome.0001.positive.desc: "Думаю, мои шансы велики, но нельзя забывать, что [discoverer.Custom2('NamePossessiveCharacterIntroduction', target)] не теряет бдительности..."
- seduce_outcome.0001.negative.desc: "И все же последствия меня пугают. [discoverer.Custom2('NamePossessiveCharacterIntroduction', target)] и [discoverer.GetHerHis] агенты могут прятаться в любой тени, подслушивать за каждой стеной..."
+ seduce_outcome.0001.positive.desc: "Думаю, мои шансы велики, но нельзя забывать, что"
+ seduce_outcome.0001.negative.desc: "И всё же я опасаюсь последствий."
+ seduce_outcome.0001.positive.consequence.desc: "[discoverer.Custom2('NamePossessiveCharacterIntroduction', target)] не теряет бдительности…"
+ seduce_outcome.0001.negative.consequence.desc: "[discoverer.Custom2('NamePossessiveCharacterIntroduction', target)|U] и [Select_CString(discoverer.IsFemale, 'её', 'его' )] соучастники могут прятаться в любой тени, подслушивать за каждой стеной…"
+ seduce_outcome.0001.no_discoverer.consequence.desc: "$seduce_outcome.0001.negative.desc$"
  seduce_outcome.0001.a: "[target.GetFirstNameNoTooltip] будет [Select_CString(target.IsFemale, 'моей', 'моим' )]!"
  seduce_outcome.0001.a.tt: "Я продолжу попытки, пока [target.GetTitledFirstName] не поддастся соблазнению"
  seduce_outcome.0001.b: "Я не могу рисковать разоблачением..."
@@ -128,6 +131,7 @@
 
  seduce_outcome.3901.t: "Змея при дворе"
  seduce_outcome.3901.desc: "Я вижу тревогу на лице [Select_CString(dummy_servant_gender.IsFemale, 'служанки', 'слуги' )]. [dummy_servant_gender.GetSheHe|U] [Select_CString(dummy_servant_gender.IsFemale, 'принесла', 'принес' )] плохие новости.\n\n«[ROOT.Char.Custom('FormOfAddressForLiege')|U], скорее! Из покоев, в которых почивает [target.Custom2('YourCharacterIntroductionNoComma', ROOT.Char)], только что [Select_CString(owner.IsFemale, 'выбралась', 'выбрался' )] [owner.Custom2('YourCharacterIntroduction', ROOT.Char)]!»"
+ seduce_outcome.3902.desc: "«[ROOT.Char.Custom('FormOfAddressForLiege')|U], у меня для вас плохие новости! Из покоев, в которых почивает [target.Custom2('YourCharacterIntroductionNoComma', ROOT.Char)], только что [Select_CString(owner.IsFemale, 'вышла', 'вышел' )] [owner.Custom2('YourCharacterIntroduction', ROOT.Char)]!»"
  seduce_outcome.3900.a: "Мне все ясно!"
 
  seduce_outcome.3000.desc: "Мы с верховным понтификом встречаемся тайно, и все мое естество пронизано страстью и благоговением скорее плотским, нежели духовным. Конечно, так благословение [SCOPE.sC('owner').GetHerHis|U] святейшества еще никто не получал.\n\n[owner.GetHerHis|U] рука тянется ко мне, я закрываю глаза и опускаюсь на колени..."
@@ -148,11 +152,11 @@
  seduce_outcome.3301.t: "В моих покоях"
  seduce_outcome.3301.desc: "От предвкушения мурашки пробегают у меня по спине, когда стук в дверь нарушает тишину моих покоев. Неужели это #EMP [SCOPE.sC('owner').GetSheHe]#!?\n\n[owner.GetTitledFirstName] [SCOPE.sC('owner').Custom('quirk_pos_adverb')] улыбается мне, [SCOPE.sC('owner').GetHerHis] взгляд полон вожделения. Наконец-то! В [SCOPE.sC('owner').GetHerHis] объятиях жар в моей груди вспыхивает ярким пламенем, и остаток ночи проходит в жарком огненном тумане."
  seduce_outcome.3301.a: "О [owner.GetFirstNameNoTooltip], [owner.Custom('LoverPetName')] [Select_CString(owner.IsFemale, 'моя', 'мой' )], давай встретимся снова!"
- seduce_outcome.3301.a.tt: "#F И снова, и снова, и снова!..#!"
+ seduce_outcome.3301.a.tt: "#F И снова, и снова, и снова!#!"
  #AGOT Modified, breaks for lowborns
- #seduce_outcome.3301.b: "That [owner.GetTitleTierName] sure knows how to please a [ROOT.Char.GetWomanMan]."
+ #seduce_outcome.3301.b: "[Select_CString(owner.IsFemale, 'Эта', 'Этот' )] [owner.GetTitleTierName|l] хорошо знает, как доставить удовольствие."
  seduce_outcome.3301.b: "[owner.GetSheHe|U] хорошо знает, как доставить удовольствие."
- 
+
  seduce_outcome.3302.desc_opening: "Я прогуливаюсь по саду, и внезапно моим глазам предстает зрелище прекраснее любого цветка: [owner.GetTitledFirstName] в одежде слуги и с [target.Custom('quirk_pos_adjective')]ой улыбкой на лице.\n\n"
  seduce_outcome.3302.desc_court_owner: "«Ради встречи с тобой, [ROOT.Char.Custom('LoverPetName')] [Select_CString(ROOT.Char.IsFemale, 'моя', 'мой' )], я преодолею любые трудности, и расстояние — меньшая из них!»"
  seduce_outcome.3302.desc_not_court_owner: "«Ничто не разлучит нас, [ROOT.Char.Custom('LoverPetName')] [Select_CString(ROOT.Char.IsFemale, 'моя', 'мой' )], — ни расстояние, ни [court_owner.GetTitledFirstName]!»"

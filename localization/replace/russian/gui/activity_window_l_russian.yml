@@ -56,12 +56,16 @@
  ACTIVITY_GUEST_MAY_NOT_ARRIVE: "@warning_icon! #X Может #bold опоздать#!#!"
  ACTIVITY_SPECIAL_GUEST_ACCEPTANCE: "[Select_CString(Character.IsFemale, 'Она', 'Он')] с большей вероятностью согласится принять ваше приглашение"
  ACTIVITY_GUEST_LIST_SELECT_HONORARY_GUEST: "#T Выбрать: [ActivityGuestListWindow.GetSelectingSpecialGuest.GetType.GetNameIfHost( ActivityGuestListWindow.GetHost )]#!\n[Character.GetShortUINameNoTooltip] будет выполнять роль «[ActivityGuestListWindow.GetSelectingSpecialGuest.GetType.GetNameIfHost( ActivityGuestListWindow.GetHost )]», [ActivityType.GetLocalizedTextWithFallback( 'special_guest_acceptance', 'ACTIVITY_SPECIAL_GUEST_ACCEPTANCE' )]."
+ ACTIVITY_GUEST_INVITE_RULE_LOCKED_TT: "#T Обязательное приглашение#!\n\n[Concept('activity_guests', 'Гости')|E] из категории «[ActivityGuestInviteRule.GetName|V]» не могут быть исключены из [Concept('activity', 'занятия')|E] типа «[ActivityType.GetNameNoTooltip]»."
+ ACTIVITY_GUEST_INVITE_RULE_UNLOCKED_TT: "#T Необязательное приглашение#!\n\n[Concept('activity_guests', 'Гостей')|E] из категории «[ActivityGuestInviteRule.GetName|V]» можно исключить из [Concept('activity', 'занятия')|E] типа «[ActivityType.GetNameNoTooltip]». Исключённые группы не будут приглашаться и являться на занятие, за исключением случаев, когда они также состоят в другой категории гостей или являются частью [Concept('entourage', 'свиты')|E] приглашённого гостя.[SelectLocalization( ActivityGuestListWindow.IsInviteRuleActive( OrderedActivityInviteRule.Self ), 'ACTIVITY_GUEST_INVITE_RULE_INCLUDED_TT', 'ACTIVITY_GUEST_INVITE_RULE_EXCLUDED_TT' )]"
+ ACTIVITY_GUEST_INVITE_RULE_INCLUDED_TT: "\n\n#I Щёлкните, чтобы включить категорию «[ActivityGuestInviteRule.GetName]»"
+ ACTIVITY_GUEST_INVITE_RULE_EXCLUDED_TT: "\n\n#I Щёлкните, чтобы исключить категорию «[ActivityGuestInviteRule.GetName]»"
 
  ACTIVITY_SPECIAL_OPTION_SELECTED: "#P Выбрано#!"
  ESTIMATED_ARRIVAL: "Примерное время прибытия"
  JOIN_CHANCE: "Вероятность согласия"
 
- ACTIVITY_PHASE_TOOLTIP: "#T [ActivityPhase.GetName]#!\n[ActivityPhase.GetDescription]"
+ ACTIVITY_PHASE_TOOLTIP: "#T [ActivityPhase.GetName]#!\n[ActivityPhase.GetDescription( Activity.Self )]"
 
  activity_waiting_for_guests: "в ожидании [Concept( 'activity_guests', 'гостей' )|E]. Остается еще [Activity.GetNumWaitingForCharacters]"
  activity_waiting_for_phase: "в ожидании, пока начнется [Activity.GetCurrentPhase.GetPhase.GetName|l]"
@@ -124,7 +128,7 @@
 
  ACTIVITY_WINDOW_SPECIAL_PROGRESS_TOOLTIP: "#ts Счет: [ActivityWindow.GetSpecialProgressValue|^V]#!"
 
- ACTIVITY_WINDOW_PHASE_IN_PROGRESS_TOOLTIP: "#T [ActivityPhase.GetName]#!\nПоследнее действие: [ActivityWindow.GetLastWeeklyPulseEffectData.GetTitle|V][AddLine( ActivityWindow.GetLastWeeklyPulseEffectData.GetEffectText )]\n\n[Subtract_int32( DaysPerWeek, GetTicksSinceLastProgress( Activity.GetID, DaysPerWeek ) )|V] дн. до следующего возможного [Concept( 'activity_phase_action', 'действия' )|E].\n\n[ActivityPhase.GetDescription]"
+ ACTIVITY_WINDOW_PHASE_IN_PROGRESS_TOOLTIP: "#T [ActivityPhase.GetName]#!\nПоследнее действие: [ActivityWindow.GetLastWeeklyPulseEffectData.GetTitle|V][AddLine( ActivityWindow.GetLastWeeklyPulseEffectData.GetEffectText )]\n\n[Subtract_int32( DaysPerWeek, GetTicksSinceLastProgress( Activity.GetID, DaysPerWeek ) )|V] дн. до следующего возможного [Concept('activity_phase_action', 'действия')|E].\n\n[ActivityPhase.GetDescription( Activity.Self )]"
  ACTIVITY_PULSE_ACTION_NONE: "Нет"
  ACTIVITY_TIME_UNTIL_PROGRESS: " ([Activity.GetEstimatedProgressPhaseDate.GetTimeToDate] до [Select_CString(Activity.IsCurrentPhaseActive, 'окончания', 'начала')])"
 
