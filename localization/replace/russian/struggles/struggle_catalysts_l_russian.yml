@@ -1,13 +1,13 @@
 ﻿l_russian:
  ##################################################
- # Catalyst UI Keys
+ #Catalyst UI Keys
  PHASE_CATALYST_DESCRIPTION_HEADER: "#S Катализация к фазе [StrugglePhase.GetNameNoTooltip]#!"
  PHASE_CATALYST_DESCRIPTION_HEADER_INFO: "#I Завершите катализацию сколько угодно раз, чтобы увеличить прогресс фазы#!"
  PHASE_CATALYST_DESCRIPTION_ENTRY: "[CatalystEntry.GetCatalystDescription]"
  PHASE_CATALYST_COMPLETIONS: "[Select_CString(GreaterThan_int32(Struggle.GetNumCompletionsOfCatalystForPhase(StruggleWindow.GetSelectedPhase, CatalystEntry.GetCatalyst), '(int32)0'), '#COLOR_GREEN ', '#COLOR_GRAY ')]x[Struggle.GetNumCompletionsOfCatalystForPhase(StruggleWindow.GetSelectedPhase, CatalystEntry.GetCatalyst)]#!"
 
  ##################################################
- # Catalyst Names
+ #Catalyst Names
  catalyst_passing_of_time: "[struggle_catalyst_catalyst|E]: ежегодное изменение"
  catalyst_passing_of_time_desc: "Каждый год смещается в сторону этой [Concept('struggle_phase', 'фазы борьбы')|E]"
  catalyst_demanding_important_conversion: "[struggle_catalyst_catalyst|E]: требование обращения"
@@ -68,11 +68,11 @@
  catalyst_imprison_important_desc: "Заключить в тюрьму [Concept( 'character', 'персонажа' )|E] в ранге [Concept( 'duke', 'герцога' )|E] или выше, в том числе [Concept( 'head_of_faith', 'главу конфессии' )|E] или [Concept( 'cultural_head', 'культурного идеолога' )|E]"
 
  #AGOT Modified
- #catalyst_successfully_expelled_interloper: "Win [iberian_reclamation|E] [struggle_catalyst_catalyst|E]"
+ #catalyst_successfully_expelled_interloper: "[struggle_catalyst_catalyst|E]: выиграна [iberian_reclamation|E]"
  catalyst_successfully_expelled_interloper: "[struggle_catalyst_catalyst|E]: выиграна [btw_reclamation|E]"
  #AGOT Modified
- #catalyst_successfully_expelled_interloper_desc: "Win an [iberian_reclamation|E] against an [struggle_uninvolved|E] $game_concept_character$"
- catalyst_successfully_expelled_interloper_desc: "Выиграть [btw_reclamation|E] против [Concept('struggle_uninvolved', 'не вовлеченного в борьбу')|E] персонажа"
+ #catalyst_successfully_expelled_interloper_desc: "Выиграть [Concept('iberian_reclamation', 'иберийскую рекламацию')|E] против [Concept('struggle_uninvolved', 'не вовлеченного в борьбу')|E] персонажа"
+ catalyst_successfully_expelled_interloper_desc: "Выиграть [Concept('btw_reclamation', 'рекламацию земель за Стеной')|E] против [Concept('struggle_uninvolved', 'не вовлеченного в борьбу')|E] персонажа"
  catalyst_truce_was_enforced: "[struggle_catalyst_catalyst|E]: [enforced_truce|E]"
  catalyst_truce_was_enforced_desc: "[enforced_truce|E] с [Concept( 'struggle_involved', 'вовлеченным в борьбу' )|E] [Concept( 'ruler', 'правителем' )|E]"
  catalyst_execute_important: "[struggle_catalyst_catalyst|E]: казнь правителя [Concept('title_tier', 'уровня')|E] [Concept('duke', 'герцога')|E] или выше"
@@ -112,8 +112,8 @@
  catalyst_reveal_secret_important_desc: "Раскрыть [secret|El] [Concept( 'struggle_involved', 'вовлеченного в борьбу' )|E] [Concept( 'ruler', 'правителя' )|E]"
  catalyst_sign_truce_outside_war: "[struggle_catalyst_catalyst|E]: подписание [Concept( 'truce', 'перемирия' )|E]"
  catalyst_sign_truce_outside_war_desc: "Заключить [truce|El] вне [wars|El] с другим [Concept( 'struggle_involved', 'вовлеченным в борьбу' )|E] [Concept( 'ruler', 'правителем' )|E]"
- catalyst_improve_development_vassal_diff_faith_culture: "[struggle_catalyst_catalyst|E]: рост развития"
- catalyst_improve_development_vassal_diff_faith_culture_desc: "Увеличить [development|El] в [Concept( 'county', 'графстве' )|E] иной [Concept( 'faith', 'конфессии' )|E] или [Concept( 'culture', 'культуры' )|E]"
+ catalyst_improve_prosperity_vassal_diff_faith_culture: "[struggle_catalyst_catalyst|E]: рост процветания"
+ catalyst_improve_prosperity_vassal_diff_faith_culture_desc: "Увеличить [prosperity|El] в [Concept('county', 'графстве')|E] иной [Concept('faith', 'конфессии')|E] или [Concept('culture', 'культуры')|E]"
  catalyst_independence_from_non_dejure_vassal: "[struggle_catalyst_catalyst|E]: предоставлена независимость"
  catalyst_independence_from_non_dejure_vassal_desc: "$grant_independence_interaction$ не-[de_jure|El] [Concept( 'vassal', 'вассалу' )|E]"
  catalyst_grant_privilege_to_diff_faith_culture_vassal: "[struggle_catalyst_catalyst|E]: дарование привилегий"
@@ -299,11 +299,11 @@
  catalyst_caliph_or_emperor_accepts_faction_demands: "[Concept( 'holder', 'Носитель' )|E] титула [GetTitleByKey('d_sunni').GetBaseName] или [GetTitleByKey('e_arabia').GetBaseName] принял требования [Concept( 'faction', 'фракции' )|E]"
  catalyst_caliph_or_emperor_accepts_faction_demands_desc: "[Concept( 'holder', 'Носитель' )|E] титула [GetTitleByKey('d_sunni').GetBaseName] или [GetTitleByKey('e_arabia').GetBaseName] принимает требования [Concept( 'faction', 'фракции' )|E]"
 
- catalyst_caliph_died_violently: "[GetFaithByKey('ashari').ReligiousHeadName|U] суннитов умер насильственной смертью"
- catalyst_caliph_died_violently_desc: "[GetFaithByKey('ashari').ReligiousHeadName|U] суннитов умирает насильственной смертью\n#WEAK ([EmptyScope.ScriptValue('catalyst_cooldown_between_significant_character_deaths_years_value')] г./лет восстановления)#!"
+ catalyst_caliph_died_violently: "[GetFaithByKey('sunni').ReligiousHeadName|U] суннитов умер насильственной смертью"
+ catalyst_caliph_died_violently_desc: "[GetFaithByKey('sunni').ReligiousHeadName|U] суннитов умирает насильственной смертью\n#WEAK ([EmptyScope.ScriptValue('catalyst_cooldown_between_significant_character_deaths_years_value')] г./лет восстановления)#!"
 
- catalyst_caliph_died_naturally: "[GetFaithByKey('ashari').ReligiousHeadName|U] суннитов умер естественной смертью"
- catalyst_caliph_died_naturally_desc: "[GetFaithByKey('ashari').ReligiousHeadName|U] суннитов умирает естественной смертью\n#WEAK ([EmptyScope.ScriptValue('catalyst_cooldown_between_significant_character_deaths_years_value')] г./лет восстановления)#!"
+ catalyst_caliph_died_naturally: "[GetFaithByKey('sunni').ReligiousHeadName|U] суннитов умер естественной смертью"
+ catalyst_caliph_died_naturally_desc: "[GetFaithByKey('sunni').ReligiousHeadName|U] суннитов умирает естественной смертью\n#WEAK ([EmptyScope.ScriptValue('catalyst_cooldown_between_significant_character_deaths_years_value')] г./лет восстановления)#!"
 
  supporter_and_detractor: "[GetTrait('fp3_struggle_supporter').GetName( GetNullCharacter )] и [GetTrait('fp3_struggle_detractor').GetName( GetNullCharacter )]"
  supporter_and_detractor_caps: "[GetTrait('fp3_struggle_supporter').GetName( GetNullCharacter )] и [GetTrait('fp3_struggle_detractor').GetName( GetNullCharacter )]"
