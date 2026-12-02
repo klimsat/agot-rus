@@ -13,6 +13,19 @@
  MAA_SIEGE_TIER_DIFF: "$EFFECT_LIST_BULLET$ Уровень осады: $VALUE|0V$"
  MAA_PURSUIT_DIFF: "$EFFECT_LIST_BULLET$[pursuit|E]: $VALUE|0+=$"
  MAA_SCREEN_DIFF: "$EFFECT_LIST_BULLET$[screen|E]: $VALUE|0+=$"
+ MAA_MAINTENANCE_LOW: ""
+ MAA_MAINTENANCE_HIGH: ""
+ #MAA 'Full Maintenance' (aka. 'high') & 'Reduced Maintenance' (aka. 'low') costs
+ MAA_REGIMENT_HIGH_MONTHLY_MAINTENANCE_COST_BREAKDOWN: "#T [Concept('full_maintenance', 'Полное содержание')|E]: $COST$#!\n$BREAKDOWN$"
+ MAA_REGIMENT_LOW_MONTHLY_MAINTENANCE_COST_BREAKDOWN: "#T [Concept('reduced_maintenance', 'Сниженное содержание')|E]: $COST$#!\n$BREAKDOWN$"
+ MAA_TYPE_HIGH_MONTHLY_MAINTENANCE_COST_BREAKDOWN: "#T [Concept('full_maintenance', 'Полное содержание')|E]: $COST$#!\n$BREAKDOWN$"
+ MAA_TYPE_LOW_MONTHLY_MAINTENANCE_COST_BREAKDOWN: "#T [Concept('reduced_maintenance', 'Сниженное содержание')|E]: $COST$#!\n$BREAKDOWN$"
+ MAA_TYPE_BASE_COST: "$great_project_base_contribution_cost_desc$: $COST$"
+ MAA_HOLDER_MULTIPLIER: "[Character.GetName]"
+ MAA_REGIMENT_RAISED_MULTIPLIER: "Войско собрано $BREAKDOWN_MULTIPLICATION_PREFIX$$MULTIPLIER|2$"
+ MAA_REGIMENT_UNRAISED_MULTIPLIER: "Войско не собрано $BREAKDOWN_MULTIPLICATION_PREFIX$$MULTIPLIER|2$"
+ MAA_CONTROL_VALUE: "$EFFECT_LIST_BULLET$[Concept('control_baseline', 'Базовый контроль')|E] над [Concept('county', 'графством')|E] размещения: $VALUE|1=V$"
+ MAA_REINFORCEMENT_RATE: "$EFFECT_LIST_BULLET$Скорость пополнения при размещении: $VALUE|1=V$"
  MAA_COUNTERS_EFFECT: "$EFFECT_LIST_BULLET$Противодействие: $TYPE|V$"
  MAA_COUNTERS_EFFECT_SHORT: "$TYPE|V$"
  MAA_COUNTERS_LABEL: "[MenAtArmsType.GetNameNoTooltip] [Concept( 'counters', 'противодействуют' )|E]: \n[MenAtArmsType.GetCountersString]"
@@ -49,16 +62,28 @@
  REGIMENT_SIEGE: "#V +[MenAtArmsType.GetStat( GetPlayer, Province.Self, Title.Self, 'siege_value' )|1V]#! ед./д."
  REGIMENT_SIEGE_TT: "#T [Concept( 'siege_progress', 'Прогресс осады' )|E]: [MenAtArmsType.GetStat( GetPlayer, Province.Self, Title.Self, 'siege_value' )|1V] ед./д.#!\n[MenAtArmsType.GetStatDesc( GetPlayer, Province.Self, Title.Self, 'siege_value' )]"
 
+ REGIMENT_MAINTENANCE_LOW_TT: "#T Стоимость [Concept('reduced_maintenance', 'сниженного содержания')|E]: [MenAtArmsType.GetStat( GetPlayer, Province.Self, Title.Self, 'maintenance_low' )|1V]#!\n[MenAtArmsType.GetStatDesc( GetPlayer, Province.Self, Title.Self, 'maintenance_low' )]"
+ REGIMENT_MAINTENANCE_HIGH_TT: "#T Стоимость [Concept('full_maintenance', 'полного содержания')|E]: [MenAtArmsType.GetStat( GetPlayer, Province.Self, Title.Self, 'maintenance_high' )|1V]#!\n[MenAtArmsType.GetStatDesc( GetPlayer, Province.Self, Title.Self, 'maintenance_high' )]"
+ REGIMENT_CONTROL_VALUE: "#V +[MenAtArmsType.GetStat( GetPlayer, Province.Self, Title.Self, 'control_value' )|1V]#!"
+ REGIMENT_CONTROL_VALUE_TT: "#T [Concept('county_control', 'Контроль над графством')|E] размещения: [MenAtArmsType.GetStat( GetPlayer, Province.Self, Title.Self, 'control_value' )|1V]#!\n[MenAtArmsType.GetStatDesc( GetPlayer, Province.Self, Title.Self, 'control_value' )]"
+ REGIMENT_REINFORCEMENT_VALUE_TT: "#T Скорость пополнения при размещении: [MenAtArmsType.GetStat( GetPlayer, Province.Self, Title.Self, 'reinforcement_rate' )|1V]#!\n[MenAtArmsType.GetStatDesc( GetPlayer, Province.Self, Title.Self, 'reinforcement_rate' )]"
+
  REGIMENT_PROVINCE_DAMAGE: "[MenAtArmsType.GetProvinceStat( GetPlayer, Province.Self, Title.Self, 'damage' )|1=+^] ед."
  REGIMENT_PROVINCE_TOUGHNESS: "[MenAtArmsType.GetProvinceStat( GetPlayer, Province.Self, Title.Self, 'toughness' )|1=+^] ед."
  REGIMENT_PROVINCE_PURSUIT: "[MenAtArmsType.GetProvinceStat( GetPlayer, Province.Self, Title.Self, 'pursuit' )|1=+^] ед."
  REGIMENT_PROVINCE_SCREEN: "[MenAtArmsType.GetProvinceStat( GetPlayer, Province.Self, Title.Self, 'screen' )|1=+^] ед."
  REGIMENT_PROVINCE_SIEGE: "[MenAtArmsType.GetProvinceStat( GetPlayer, Province.Self, Title.Self, 'siege_value' )|2=+^] ед./д."
+ REGIMENT_PROVINCE_MAINTENANCE_LOW: "[MenAtArmsType.GetProvinceStat( GetPlayer, Province.Self, Title.Self, 'maintenance_low' )|2=-^]"
+ REGIMENT_PROVINCE_MAINTENANCE_HIGH: "[MenAtArmsType.GetProvinceStat( GetPlayer, Province.Self, Title.Self, 'maintenance_high' )|2=-^]"
+ REGIMENT_PROVINCE_CONTROL_VALUE: "[MenAtArmsType.GetProvinceStat( GetPlayer, Province.Self, Title.Self, 'control_value' )|1=+^]"
  REGIMENT_PROVINCE_DAMAGE_TT: "#T Дополнительный [damage|El]: $REGIMENT_PROVINCE_DAMAGE$#!\n[MenAtArmsType.GetProvinceStatDesc( GetPlayer, Province.Self, 'damage' )]"
  REGIMENT_PROVINCE_TOUGHNESS_TT: "#T Дополнительная [toughness|El]: $REGIMENT_PROVINCE_TOUGHNESS$#!\n[MenAtArmsType.GetProvinceStatDesc( GetPlayer, Province.Self, 'toughness' )]"
  REGIMENT_PROVINCE_PURSUIT_TT: "#T Дополнительное [pursuit|El]: $REGIMENT_PROVINCE_PURSUIT$#!\n[MenAtArmsType.GetProvinceStatDesc( GetPlayer, Province.Self, 'pursuit' )]"
  REGIMENT_PROVINCE_SCREEN_TT: "#T Дополнительная [screen|El]: $REGIMENT_PROVINCE_SCREEN$#!\n[MenAtArmsType.GetProvinceStatDesc( GetPlayer, Province.Self, 'screen' )]"
  REGIMENT_PROVINCE_SIEGE_TT: "#T Дополнительный [siege_progress|El]: $REGIMENT_PROVINCE_SIEGE$#!\n[MenAtArmsType.GetProvinceStatDesc( GetPlayer, Province.Self, 'siege_value' )]"
+ REGIMENT_PROVINCE_CONTROL_TT: "#T Дополнительный [Concept('control', 'контроль')|E]: $REGIMENT_PROVINCE_CONTROL_VALUE$#!\n[MenAtArmsType.GetProvinceStatDesc( GetPlayer, Province.Self, 'control_value' )]"
+ REGIMENT_PROVINCE_MAINTENANCE_LOW_TT: "#T Стоимость [Concept('reduced_maintenance', 'сниженного содержания')|E]: $REGIMENT_PROVINCE_MAINTENANCE_LOW$#!\n[MenAtArmsType.GetProvinceStatDesc( GetPlayer, Province.Self, 'maintenance_low' )]"
+ REGIMENT_PROVINCE_MAINTENANCE_HIGH_TT: "#T Стоимость [Concept('full_maintenance', 'полного содержания')|E]: $REGIMENT_PROVINCE_MAINTENANCE_HIGH$#!\n[MenAtArmsType.GetProvinceStatDesc( GetPlayer, Province.Self, 'maintenance_high' )]"
  REGIMENT_ORIGIN_LOCATION: "[Concept( 'stationed', 'Расположение' )|E]: [Province.GetBaronyNameExplicitly]"
  REGIMENT_NO_ORIGIN_LOCATION: "@warning_icon! #X Не [Concept( 'stationed', 'размещены' )|E] во [Concept( 'holding', 'владении' )|E]#!"
  OPEN_MAA_ORIGIN_SELECT_VIEW: "#T Изменить [Concept( 'stationed_holding', 'расположение' )|E]#!"
@@ -78,7 +103,8 @@
  REPLACE_MAA_ORIGIN_BODY: "Заменить [Concept( 'stationed', 'размещенный' )|E] полк [Province.GetMaaOriginHere.GetName|l] во владении [Province.GetBaronyNameExplicitly] на полк [Regiment.GetName|l]"
  REPLACE_MAA_ORIGIN_ACCEPT: "Заменить"
  VIEW_MAA_ORIGIN_TT: "#T Посмотреть [Concept( 'stationed_regiment', 'размещенный полк' )|E]#!"
- SHOW_MAA_ORIGIN_TT: "#T [stationed_regiment|E]#!\n[Province.GetTitle.GetHolder.GetShortUIName|U] [Concept( 'stationed', Province.GetTitle.GetHolder.LocalPlayerString( 'разместили', 'расместил' ))|E] [regiment|El] [Province.GetMaaOriginHere.GetName|l] #weak ([Province.GetMaaOriginHere.GetMAAType.GetBaseTypeName|l])#! в этом [Concept( 'holding', 'владении' )|E]."
+ SHOW_MAA_ORIGIN_TT: "#T [stationed_regiment|E]#!\n[Province.GetTitle.GetHolder.GetShortUIName|U] [Concept('stationed', Province.GetTitle.GetHolder.LocalPlayerString( 'разместили', 'разместил' ))|E] [regiment|El] [Province.GetMaaOriginHere.GetName|l] #weak ([Province.GetMaaOriginHere.GetMAAType.GetBaseTypeName|l])#! в этом [Concept('holding', 'владении')|E]. [SelectLocalization(GreaterThan_CFixedPoint(Province.GetMaaOriginHere.GetMAAType.GetStat(Province.GetTitle.GetHolder, Province.Self, Province.GetTitle, 'control_value'), '(CFixedPoint)0'), 'SHOW_MAA_ORIGIN_TT_CONTROL_ADD', '')]"
+ SHOW_MAA_ORIGIN_TT_CONTROL_ADD: "\nУвеличивает @control_icon![Concept('control_baseline', 'базовое значение контроля над графством')|E] на [Province.GetMaaOriginHere.GetMAAType.GetStat( Province.GetTitle.GetHolder, Province.Self, Province.GetTitle, 'control_value' )|1=+^]"
  MAA_UNSTATIONED: "Не размещен"
 
  REGIMENT_SIEGE_MAX_FORT_LEVEL: "Эффективны до #high [MenAtArmsType.GetMaxFortLevel]#! ур. [Concept( 'fort_level', 'форта' )|E]"
@@ -90,7 +116,7 @@
  REGIMENT_WINTER_HARSH_MODIFIER_TOOLTIP: "#T Суровая зима#!\n[MenAtArmsType.GetWinterHarshModifier.GetEffectString]"
 
  TRANSFER_TITLE_MAA_NOT_TITLE_MAA: "@warning_icon! Только [Concept( 'men_at_arms', 'профессионалов' )|E] титула можно перебрасывать между титулами."
- TRANSFER_TITLE_MAA_NOT_ADMINISTRATIVE: "@warning_icon! [TITLE.GetNameNoTooltip] — #bold не#! [GetGovernment( 'administrative_government' ).GetName|l]"
+ TRANSFER_TITLE_MAA_NOT_SUPPORTED: "@warning_icon! [TITLE.GetNameNoTooltip] #bold не#! подчиняется [Concept('government', 'правительству')|E], которое поддерживает [Concept('title', 'титулярных')|E] [Concept('men_at_arms', 'профессионалов')|E]"
  TRANSFER_TITLE_MAA_ALREADY_CONTROLS_MAA: "@warning_icon! [TITLE.GetName] уже контролирует один или несколько выбранных полков профессионалов."
  TRANSFER_TITLE_MAA_ALREADY_OWNS_MAA: "@warning_icon! [TITLE.GetName] уже контролирует один или несколько выбранных полков профессионалов."
 
@@ -206,8 +232,8 @@
  pikemen_unit_flavor: "#F Смыкая строй, эти бойцы с длинными пиками образуют глухие стены копий, которые остановят любую конницу.#!"
  armored_horsemen_flavor: "#F Тяжеловооруженные, закованные в броню всадники правят бал на открытых равнинах.#!"
  crossbowmen_flavor: "#F Арбалет долго перезаряжается, но прост в использовании, а его болты пробивают большинство доспехов с довольно большого расстояния.#!"
- handgunners_flavor: "#F Одновременно дорогостоящее и взрывоопасное, это грубое огнестрельное оружие невероятно эффективно.#!\n#help Доступно при наличии #TOOLTIP:BUILDING,powder_magazine_01 #L порохового погреба#!#!.#!"
- fire_lancers_flavor: "#F С помощью экспериментальных формул воины со странным древковым оружием способны обрушить дождь из огня на перепуганного врага.#!\n#help Доступно при наличии #TOOLTIP:BUILDING,powder_magazine_01 #L порохового погреба#!#!.#!"
+ handgunners_flavor: "#F Одновременно дорогостоящее и взрывоопасное, это грубое огнестрельное оружие невероятно эффективно.#!\n#help Доступно при наличии здания «[GetBuildingType('powder_mills_1').GetName]».#!"
+ fire_lancers_flavor: "#F С помощью экспериментальных формул воины со странным древковым оружием способны обрушить дождь из огня на перепуганного врага.#!\n#help Доступно при наличии здания «[GetBuildingType('powder_mills_1').GetName]».#!"
  gakgung_archers_flavor: "#F Эти лучники используют мощные рефлексивные луки и кольца, чтобы пускать стрелы на огромное расстояние."
  pesilat_warriors_flavor: "#F Хотя обычно они вооружены #italic крисами#!, #italic голоками#! или другим из бесчисленного множества видов оружия ближнего боя, знатоки силата сведущи и в бое без оружия.#!"
  samurai_flavor: "#F #italic Буси#! прислуживают знати и высшим эшелонам общества. Они вооружены мечами и защищены лакированными кожаными или металлическими доспехами.#!"
@@ -235,12 +261,13 @@
  huscarl_flavor: "#F Мастерски владея щитами, немецкие хускарлы способны укрыться даже от залпа вражеских стрел.#!"
  landsknecht_flavor: "#F Немецкие ландскнехты с массивными двуручными мечами прорывают отряды вражеских пикинеров.#!"
  #AGOT Modified
- # longbowmen_flavor: "#F Though they require a lifetime to properly master, the longbows of England and Wales are powerful enough to pierce plate and can loose volleys at an almost-unequaled rate.#!"
+ #longbowmen_flavor: "#F Чтобы научиться стрелять из английских и валлийских длинных луков, требуется целая вечность, но они столь мощны, что пробивают даже тяжелую броню, и обладают практически непревзойденной скорострельностью.#!"
  longbowmen_flavor: "#F Чтобы научиться стрелять из длинных луков, требуется целая вечность, но они столь мощны, что пробивают даже тяжелую броню, и обладают практически непревзойденной скорострельностью.#!"
  goedendag_flavor: "#F Фламандский годендаг — внушительная шипастая палица, с которой не страшно противостоять атакам кавалерии.#!"
  gendarme_flavor: "#F Редкая тяжелая конница сравнится с блистательной французской жандармерией, которая повергает весь мир в благоговейный трепет.#!"
  chasseur_flavor: "#F Утремерские рыцари владеют искусством европейской верховой езды и сирийской пустынной тактики.#!"
  picchieri_flavor: "#F Построение латинских копьеносцев делало их мобильнее и смертоноснее обычных пикинеров.#!"
+ condottieri_flavor: "#F Кондотьеры — это наёмные отряды под командованием капитанов, которые сами договариваются об оплате и условиях службы. Основная боевая единица — копьё, состоящее из конного воина и сопровождающих его бойцов. В целом это одни из лучших профессиональных воинов своего времени. Правда, некоторые считают, что они слишком уж старательно избегают потерь — куда куда старательнее других солдат. Ни один контракт не стоит того, чтобы погибать за него.#!"
  praetorian_flavor: "#F Палатинцы — лучшие из лучших, элитные римские бойцы, преданные лично императору.#!"
  caballero_flavor: "#F В отличие от многих других конников иберийские кабальерос уверенно себя чувствуют как на плоских равнинах, так и на каменистых склонах холмов.#!"
  cataphract_flavor: "#F Греческие катафрактарии в железной броне сомнут едва ли не любую линию защиты.#!"
@@ -284,8 +311,10 @@
  pikemen_militia_flavor: "#F Они готовы сражаться за свою землю и достоинство. На грани отчаяния они обратят своё оружие против любого знатного лорда, чтобы силой взять то, что им причитается.#!"
 
  #Religious MaA
- teutonic_knights: "Рыцари ордена"
- teutonic_knights_flavor: "#F Фанатичные рыцари — это тяжелая конница, которую практически невозможно остановить и которая прекрасно проявляет себя в масштабных битвах против пехоты.#!"
+ order_serjeants: "Пешие рыцари ордена"
+ order_serjeants_flavor: "#F Эти братья ордена встают плечом к плечу и образуют прочную стену из щитов с изображением распятия.#!"
+ order_knights: "Рыцари ордена"
+ order_knights_flavor: "#F Эти давшие присягу рыцари известны своим безрассудным фанатизмом и сокрушительными атаками язычников.#!"
 
  skirmishers_lowercase: "застрельщики"
  light_cavalry_lowercase: "легкая конница"
@@ -299,7 +328,7 @@
  levies_lowercase: "ополчение"
  gunpowder_lowercase: "огнестрельная пехота"
 
- # Accolade MaA
+ #Accolade MaA
  accolade_maa_archers: "Свита лучников"
  accolade_maa_archers_flavor: "[Concept( 'retinue_maa', 'Свита профессионалов' )|E]\n#F Эти элитные лучники — не какие-то там браконьеры: их вымуштровали стрелять метко и быстро.#!"
  accolade_maa_skirmishers: "Свита застрельщиков"
@@ -326,9 +355,9 @@
  #MPO
  nomadic_riders: "Всадники орды"
  nomadic_riders_flavor: "#F $nomadic_riders$ рождаются в седле и всю жизнь совершенствуют искусство конного боя.#!"
- #AGOT Modified 
- #kheshig: "Kheshig" 
- #kheshig_flavor: "#F The elite guard of a nomadic ruler, the $kheshig$ guarantee the safety of their liege, day and night. The #EMP khorchin#!, their battle division, extends this guard onto the field of battle.#!" 
+ #AGOT Modified
+ #kheshig: "Кэшик"
+ #kheshig_flavor: "#F Элитная гвардия кочевого правителя — $kheshig$ — денно и нощно охраняет покой сюзерена. Боевые отряды зовутся #EMP хорчинами#! — они защищают владыку и на поле боя.#!"
  kheshig: "Великая стража"
  kheshig_flavor: "#F Элитная гвардия кочевого правителя — $kheshig$ — денно и нощно охраняет покой сюзерена. Они вызывают страх на полях сражений.#!"
  nomadic_horde: "[Concept('horde', 'Кочевая орда')|E]"
@@ -337,8 +366,8 @@
  steppe_raiders_flavor: "#F Эти всадники — не просто дозорные: они никогда не преминут жестоко обрушиться на одинокого врага и просто ничего не подозревающих жертв.#!"
 
  torch_bearers: "Факелоносцы"
- #AGOT Modified 
- # torch_bearers_flavor: "#F On the boundless steppe, there's no need for siege towers or catapults — just a blazing torch and a swift horse, enough to set every yurt aflame.#!" 
+ #AGOT Modified
+ #torch_bearers_flavor: "#F На бескрайних просторах степей не нужны ни осадные башни, ни катапульты — чтобы предать любую юрту огню, достаточно лишь быстрого коня и пылающего факела.#!"
  torch_bearers_flavor: "#F На бескрайних просторах степей не нужны ни осадные башни, ни катапульты — чтобы предать любой шатёр огню, достаточно лишь быстрого коня и пылающего факела.#!"
 
  heavy_horse_archers: "Тяжелые конные лучники"
