@@ -44,9 +44,9 @@
  must_have_upgradeable_artifact_tt: "У вас #bold нет#! взятого [Concept('artifact', 'артефакта')|E], который можно улучшить"
   
  antiquarian_court_position_task_scout_for_artifacts: "Поиск редких артефактов"
- antiquarian_court_position_task_scout_for_artifacts_desc: "Ваш хранитель древности изучит старинные тома и расследует обрывочные слухи в поисках тех, кто мог бы привезти ко двору что-нибудь выдающееся."
- antiquarian_court_position_task_scout_for_artifacts_tt: "Каждый год есть шанс, что хранитель древностей [Concept('inspiration', 'вдохновенит')|E] кого-нибудь при [Concept('court', 'дворе')|E] на поиски приключений #weak (шанс увеличивается в зависимости от [Concept('aptitude', 'пригодности')|E])#!"
- antiquarian_inspired_adventurer_message: "Хранитель древностей вдохновляет на поиски приключений!"
+ antiquarian_court_position_task_scout_for_artifacts_desc: "Ваш [GetPlayer.Custom('GetAntiquarianCourtPositionTitle')|l] изучит старинные тома и расследует обрывочные слухи в поисках тех, кто мог бы привезти ко двору что-нибудь выдающееся."
+ antiquarian_court_position_task_scout_for_artifacts_tt: "Каждый год есть шанс, что [liege.Custom('GetAntiquarianCourtPositionTitle')|l] [Concept('inspiration', 'вдохновит')|E] кого-нибудь при [Concept('court', 'дворе')|E] на поиски приключений #weak (шанс увеличивается в зависимости от [Concept('aptitude', 'пригодности')|E])#!"
+ antiquarian_inspired_adventurer_message: "[ROOT.Char.Custom('GetAntiquarianCourtPositionTitle')] вдохновляет на поиски приключений!"
  antiquarian_inspired_adventurer_effect: "[Select_CString(adventure_target.IsFemale, 'Ваша', 'Ваш' )] [ROOT.Char.Custom2('RelationToMeShort', SCOPE.sC('adventure_target'))] [adventure_target.GetFirstName] [Select_CString(adventure_target.IsFemale, 'получила', 'получил' )] [Concept('inspiration', 'вдохновение')|E] на поиски #V приключений#!"
   
  antiquarian_court_position_task_improve_artifacts: "Улучшить артефакты"
@@ -56,7 +56,7 @@
   
  artifact_prowess_1_modifier: "Доблесть"
  #AGOT Modified 
- #artifact_knight_effectiveness_1_modifier: "Knight Effectiveness"
+ #artifact_knight_effectiveness_1_modifier: "Эффективность рыцарей"
  artifact_knight_effectiveness_1_modifier: "Эффективность капитанов"
  artifact_glory_hound_levy_contribution_mult_1_modifier: "Вклад ополчением охотников за славой"
  artifact_enemy_hard_casualty_modifier_1_modifier: "Модификатор тяжелых потерь врага"
@@ -92,12 +92,10 @@
  artifact_courtier_and_guest_opinion_1_modifier: "Мнение придворных и гостей"
  artifact_men_at_arms_maintenance_1_modifier: "Удешевление содержания профессионалов"
  artifact_build_gold_cost_1_modifier: "Снижение стоимости строительства"
- artifact_domain_tax_mult_1_modifier: "Налоги домена"
  artifact_zealot_vassal_opinion_1_modifier: "Мнение фанатичных вассалов"
  artifact_zealot_tax_contribution_mult_1_modifier: "Налоговый вклад фанатичных вассалов"
  artifact_belligerent_tax_contribution_mult_1_modifier: "Налоговый вклад воинственных вассалов"
  artifact_court_grandeur_baseline_add_1_modifier: "Величие двора"
- artifact_development_growth_1_modifier: "Прирост развития"
  artifact_glory_hound_vassal_opinion_1_modifier: "Мнение охотников за славой"
  artifact_belligerent_vassal_opinion_1_modifier: "Мнение воюющего"
  artifact_vassal_limit_1_modifier: "Максимум вассалов"
@@ -120,7 +118,9 @@
  artifact_scheme_resistance_add_3_modifier: "Сопротивление проискам"
   
  antiquarian_court_position_task_exibit_artifacts: "Выставка выдающихся артефактов"
- antiquarian_court_position_task_exibit_artifacts_desc: "Ваш хранитель древностей продемонстрирует народу ваши великолепные артефакты, показав всем, что вы обладаете чем-то по истине уникальным."
+ antiquarian_court_position_task_exibit_artifacts_desc: "Ваш хранитель древностей продемонстрирует народу ваши великолепные артефакты, показав всем, что вы обладаете чем-то поистине уникальным."
+ antiquarian_court_position_task_exibit_artifacts_merchant: "$antiquarian_court_position_task_exibit_artifacts$"
+ antiquarian_court_position_task_exibit_artifacts_merchant_desc: "$antiquarian_court_position_task_exibit_artifacts_desc$"
   
  court_musician_court_position_task_bolster_legitimacy: "Укрепление легитимности"
  court_musician_court_position_task_bolster_legitimacy_desc: "Этот персонаж укрепит ваше право на власть с помощью песен и танцев."
