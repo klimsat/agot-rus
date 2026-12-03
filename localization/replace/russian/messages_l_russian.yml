@@ -626,7 +626,7 @@
  msg_great_project_started_title: "Проект «[GreatProject.GetNameNoTooltip]» начат"
  msg_great_project_started_desc: "Проект «[GreatProject.GetName]» получил достаточно [Concept('great_project_contributions', 'вклада')|E] для начала.\nОн будет завершен через [GreatProject.GetConstructionEndDate.GetTimeToDate|V]."
  msg_great_project_aborted_title: "Проект «[GreatProject.GetNameNoTooltip]» заброшен"
- msg_great_project_aborted_desc: "В [Concept('great_project', 'проект')|E] «[GreatProject.GetType.GetName]», находящийся во владении [GreatProject.GetLocation.GetName], больше нельзя внести вклад."
+ msg_great_project_aborted_desc: "В [Concept('great_project', 'проект')|E] «[GreatProject.GetName]», находящийся во владении [GreatProject.GetLocation.GetName], больше нельзя внести вклад."
  msg_great_project_completed_title: "Проект «[GreatProject.GetNameNoTooltip]» завершен"
  msg_great_project_completed_desc: "Проект «[GreatProject.GetName]» во владении [GreatProject.GetLocation.GetName] был успешно завершен"
 
@@ -680,8 +680,8 @@
  msg_appointed_to_title: "Назначение на должность"
  msg_appointed_to_title_desc: "Будучи лучшим кандидатом, вы были назначены управлять титулом [RIGHT_TITLE.GetDefinitiveName]"
 
- msg_tributary_invalidated_title: "Дань отменена"
- msg_tributary_invalidated_desc: "Договор о дани, который заключили [LEFT_CHARACTER.GetName] и [RIGHT_CHARACTER.GetName], более не действителен."
+ msg_tributary_invalidated_title: "[LEFT_CHARACTER.Custom('TributaryTypeNoTooltip')] больше не выплачивается"
+ msg_tributary_invalidated_desc: "Договор «[LEFT_CHARACTER.Custom('TributaryType')]», который заключили [LEFT_CHARACTER.GetShortUIName] и [RIGHT_CHARACTER.GetShortUIName], более не действителен"
 
  monastic_founder_beatified_t: "Основатель ордена причислен к лику блаженных"
  monastic_founder_beatified_desc: "[ROOT.Char.GetName] [Select_CString(ROOT.Char.IsFemale, 'умерла', 'умер')] и [Select_CString(ROOT.Char.IsFemale, 'ее', 'его')] святость постепенно начинают признавать."
@@ -705,5 +705,9 @@
  msg_clerical_region_conversion_ended_desc: "[LEFT_TITLE.GetDefinitiveName|U] теперь придерживается в #L [RITE.GetName|l]ого#! течения в результате влияния державы [RIGHT_TITLE.GetDefinitiveName]"
  msg_build_queue_item_invalidated: "Запланированное строительство отменено"
  msg_build_queue_item_invalidated_desc: "[BUILDING_TYPE.GetName] во владении [HOLDING.GetName] больше невозможно построить"
+ msg_domicile_build_queue_item_invalidated: "Запланированное строительство в [Concept('domicile', 'имении')|E] отменено"
+ msg_domicile_build_queue_item_invalidated_desc: "[DOMICILE_BUILDING_TYPE.GetName] в имении [DOMICILE.GetName] больше невозможно построить"
  msg_build_queue_item_started: "Начато строительство из очереди"
  msg_build_queue_item_started_desc: "Во владении «[HOLDING.GetName]» началось строительство здания «[BUILDING_TYPE.GetName]», ранее поставленного в очередь"
+ msg_domicile_build_queue_item_started: "Запланированное строительство в [Concept('domicile', 'имении')|E] началось"
+ msg_domicile_build_queue_item_started_desc: "В имении [DOMICILE.GetName] началось строительство здания «[DOMICILE_BUILDING_TYPE.GetName]»"

@@ -618,7 +618,7 @@
  convert_whole_realm_to_feudalism_decision_tooltip: "[government|E] меняет форму правления и выбирает [feudalism|El]"
 
  #AGOT Modified
- # islamic_vassals_will_convert: "Поскольку я мусульманин, все мои [Concept( 'tribal', 'племенные' )|E] вассалы станут [Concept( 'clan', 'кланами' )|E]"
+ #islamic_vassals_will_convert: "Поскольку я мусульманин, все мои [Concept( 'tribal', 'племенные' )|E] вассалы станут [Concept( 'clan', 'кланами' )|E]"
  islamic_vassals_will_convert: "Мои [Concept( 'tribal', 'племенные' )|E] вассалы станут [Concept( 'clan', 'кланами' )|E]"
  other_vassals_will_convert: "Мои [Concept( 'tribal', 'племенные' )|E] вассалы примут [Concept( 'feudalism', 'феодализм' )|E]"
  clan_liege_vassals_will_convert: "Поскольку мой [Concept( 'liege', 'сюзерен' )|E] имеет [Concept( 'clan_government', 'клановую форму правления' )|E], мои [Concept( 'tribal', 'племенные' )|E] вассалы примут $game_concept_clan$"
@@ -627,8 +627,8 @@
  all_vassals_will_convert: "Все ваши вассалы примут [feudalism|El]"
  all_permafrost_will_clear: "Все [Concept('counties', 'графства')|E] [Concept('realm', 'державы')|E] потеряют [Concept('modifiers', 'модификаторы')|E] «[GetModifier('mpo_siberian_permafrost_modifier').GetNameWithTooltip]» и «[GetModifier('mpo_siberian_permafrost_modifier_bad').GetNameWithTooltip]»"
 
- unify_italian_empire_decision_tooltip: "Сицилия и Хорватия вновь [de_jure|El] под властью Италии."
- unify_italian_empire_decision_effect_tooltip: "Сицилия и Хорватия вновь [de_jure|El] под властью Италии"
+ unify_italian_empire_decision_tooltip: "Все [Concept('kingdoms', 'королевства')|E] в регионах [GetGeographicalRegion('world_europe_south_italy').GetNameNoTooltip] и [GetGeographicalRegion('custom_roman_illyricum').GetNameNoTooltip] [Concept('de_jure', 'де-юре')|E] входят в состав державы [GetTitleByKey('e_italy').GetName]."
+ unify_italian_empire_decision_effect_tooltip: "Все [Concept('kingdoms', 'королевства')|E] в регионах [GetGeographicalRegion('world_europe_south_italy').GetNameNoTooltip] и [GetGeographicalRegion('custom_roman_illyricum').GetNameNoTooltip] [Concept('de_jure', 'де-юре')|E] войдут в состав державы [GetTitleByKey('e_italy').GetName]."
 
  create_outremer_empire_decision: "Создать Утремерскую империю"
  create_outremer_empire_decision_confirm: "Наконец-то! Се поистине Святая земля!"
@@ -1105,7 +1105,7 @@
  convert_to_local_culture_decision_desc: "По правде говоря, мои традиции мало отличаются от традиций жителей моей столицы. Мы отмечаем те же церковные и светские праздник, а наш язык стал практически одинаковым."
  convert_to_local_culture_decision_confirm: "Я признаю, кто я"
  convert_to_local_culture_decision_tooltip: "Ваша [culture|El] сменится на культуру вашей [Concept( 'capital', 'столицы' )|E]"
- converted_culture_msg_title: "[converting_character.GetShortUINameNoTooltip|U] [Select_CString(converting_character.IsFemale, 'сменила', 'сменил' )] [Concept('culture', 'культуру')|E]"
+ converted_culture_msg_title: "[converting_character.GetShortUINameNoTooltip|U] [Select_CString(converting_character.IsFemale, 'сменила', 'сменил' )] культуру"
  converted_from_old_culture_to_new_culture_tt: "Культура сменилась с #L [old_culture.GetCollectiveNoun|l]ой#! на #L [new_culture.GetCollectiveNoun|l]ую#!"
  every_old_culture_vassal_holding_new_culture_land: "Все [Concept( 'vassal', 'вассалы' )|E], [culture|El] которых совпадает с вашей и у которых есть [counties|El] с новой культурой"
  every_close_family_member_sharing_your_culture: "Все [Concept( 'close_family', 'близкие родственники' )|E] с вашей [Concept( 'culture', 'культурой' )|E]"
@@ -1773,7 +1773,7 @@
  mpo_pleasure_dome_not_settled: "Вы должны быть оседлым"
  mpo_pleasure_dome_slot_added.toast: "Решение принято"
  mpo_add_pleasure_dome_effect_tt: "Выбранное [Concept('holding', 'владение')|E] получает [Concept('special_district', 'особый район')|E] «[GetBuildingType('pleasure_dome').GetName]»"
- mpo_pleasure_dome_barony_decision_tt_first: "#weak Владение должно быть столицей [Concept('county', 'графства')|E], [Concept('leased', 'сданным в аренду')|E], без ячейки [Concept('special_district', 'особого района')|E] и находиться в [Concept('the_great_steppe', 'великой степи')E]#!\n@warning_icon! #weak #color_red После этого вы не сможете сменить место!#!"
+ mpo_pleasure_dome_barony_decision_tt_first: "#weak Владение должно быть столицей [Concept('county', 'графства')|E], [Concept('leased', 'сданным в аренду')|E], без ячейки [Concept('special_district', 'особого района')|E] и находиться в [Concept('region', 'регионе')|E] [GetGeographicalRegion('world_steppe').GetName]#!\n@warning_icon! #weak #color_red После этого вы не сможете сменить место!#!"
  mpo_pleasure_dome_barony_decision_tooltip: "Выберите баронство для [Concept('special_district', 'особого района')|E]!"
  mpo_pleasure_dome_decision_steppe_admin: "У вас есть [Concept('law', 'закон')|E] «[GetLaw('meritocratic_bureaucracy_2').GetName]» или «[GetLaw('meritocratic_bureaucracy_3').GetName]»"
 

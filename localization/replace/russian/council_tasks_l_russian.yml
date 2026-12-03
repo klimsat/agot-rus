@@ -374,12 +374,21 @@
  #Court Chaplain
  task_fabricate_claim: "Подделать претензию на графство"
  task_fabricate_claim_effect_desc: "#S При #V 100%#!#!:\n$TAB$Возможность получить [Concept('unpressed_claim', 'слабую претензию' )|E]"
+ task_fabricate_claim_republic_warning: "\n@warning_icon! #X Вы правите [Concept('republic', 'республикой')|E] и можете объявлять [Concept('wars', 'войны')|E] «[GetCasusBelliType('claim_cb').GetName|V]», только если действует $republican_despot_succession_law$#!"
  task_fabricate_claim_duchy_claim: "\n$EFFECT_LIST_BULLET$ #P Претензия на герцогство#!"
  task_fabricate_claim_vassal_opinion_loss: "\n$EFFECT_LIST_BULLET$ #N Ухудшение мнения вассала#!"
  task_fabricate_claim_piety_loss: "\n$EFFECT_LIST_BULLET$ #N Снижение благочестия#!"
  task_fabricate_claim_upset_target: "\n$EFFECT_LIST_BULLET$ #N Цель расстроена#!"
  task_fabricate_claim_notification_tooltip: "От [Concept('vassal', 'вассалов' )|E]"
  task_fabricate_claim_desc_not_adjacent: "\n$TAB$Претензия на несмежное графство — умножение на: #N $BREAKDOWN_MULTIPLICATION_PREFIX$#![SCOPE.ScriptValue('court_chaplain_fabricate_claim_not_adjacent_penalty')|-1]"
+
+ task_grow_settlements: "Расширять поселения в графстве"
+ task_grow_settlements_VALUE_NAME: "[settlement_size_baseline|E]"
+ task_grow_settlements_minister_of_works_VALUE_NAME: "$task_grow_settlements_VALUE_NAME$"
+ task_grow_settlements_current_status: "Достигнут [Concept('settlement_size_baseline', 'базовый размер поселения')|E]: #V [SCOPE.ScriptValue('court_chaplain_grow_settlements_current_progress')|1]%#!\n\n"
+ task_grow_settlements_effect_desc: "[councillor.GetModifierDescForTask('task_grow_settlements')]"
+ task_grow_settlements_holding_below_baseline_tt: "[Concept('holding', 'Владение')|E] в [Concept('county', 'графстве')|E] меньше установленного [Concept('settlement_size_baseline', 'базового размера поселения')|E]"
+ court_chaplain_grow_settlements_modifier: "Расширение поселений"
   
  task_conversion: "Смена конфессии в графстве"
  task_conversion_effect_desc: "#S При #V 100%#!#!:\n$TAB$#indent_newline:4 [Concept('county', 'Графство')|E] изменит [Concept('faith', 'конфессию')|E] на [councillor.GetFaith.GetTextIcon][councillor.GetFaith.GetAdjective|l], а [Concept('rite', 'течение')|E] — на [councillor.GetRite.GetAdjective|l]#!"
@@ -715,7 +724,7 @@
  REPUBLIC_PROCEDURAL_ADVANTAGE_APPROVAL_DESC: "$republic_procedural_advantage_modifier$"
  REPUBLIC_CAUCUS_ROOM_APPROVAL_DESC: "$merchant_company_caucus_room_01_domicile_building$"
 
- # Kurultai Task Tooltips
+ #Kurultai Task Tooltips
  kurultai_task.1001.notification: "Тучные стада"
  kurultai_task.1001.desc: "Благодаря [Select_CString(councillor.IsLocalPlayer, 'вам', Concatenate('персонажу ',councillor.GetShortUIName))] наши стада благоденствуют."
   
@@ -790,11 +799,6 @@
  kurultai_task.1556.desc: "Все, что [Select_CString(councillor.IsLocalPlayer, 'делаете', 'делает')] [councillor.GetShortUIName], словно не работает: чужеземцам неуютно при дворе."
   
  #Kurultai Modifiers
- kurultai_task_increase_popular_opinion_modifier: "Популярность власти"
- kurultai_task_increase_popular_opinion_modifier_desc: "Народ доволен своим сюзереном и живет счастливо — по крайней мере, пока."
-
- kurultai_task_decrease_popular_opinion_modifier: "Угнетенные люди"
- kurultai_task_decrease_popular_opinion_modifier_desc: "Люди в этой области чувствуют себя притесненными и потеряли веру в сюзерена."
 
  kurultai_task_increase_culture_opinion_modifier: "Культурные узы"
  kurultai_task_increase_culture_opinion_modifier_desc: "При дворе этого персонажа чужеземцам оказывают теплый прием."

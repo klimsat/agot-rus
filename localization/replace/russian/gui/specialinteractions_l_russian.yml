@@ -836,6 +836,7 @@
  INFLUENCE_SEND_OPTION: "Потратить @influence_icon![Concept('influence', 'влияние')|E]"
  HISTORICAL_ADMIN_REASON: "Исторические #L [recipient.GetCulture.GetCollectiveNoun|l]ие#! связи с [Concept('government_bureaucratic_type', 'бюрократической')|E] [Concept('government', 'формой правления')|E]: $VALUE|=+0$"
  WILL_BE_VASSALIZED_REASON: "Станет [Select_CString(puppet_or_actor.IsLocalPlayer, 'вашим ', '')][Concept('vassal', 'вассалом')|E][Select_CString(puppet_or_actor.IsLocalPlayer, '', Concatenate(' персонажа ', puppet_or_actor.GetShortUIName))]"
+ WILL_BECOME_PUPPET_REASON: "Станет [Select_CString(puppet_or_actor.IsLocalPlayer, 'вашей ', '')][Concept('puppet', 'марионеткой')|E][Select_CString(puppet_or_actor.IsLocalPlayer, '', Concatenate(' персонажа ', puppet_or_actor.GetShortUIName))]"
  RIVAL_VASSAL_REASON: "[Concept('vassal', 'Вассал')|E]-соперник в пределах [Concept('realm', 'державы')|E]: $VALUE|=+0$"
  negotiate_settlement_title_cant_receive_reason_higher_tier_without_county: "Персонаж [recipient.GetShortUINameNotMe] должен иметь хотя бы одно графство — или получить его вместе с титулом [target.GetName]"
 
@@ -895,7 +896,7 @@
  AI_OPINION_SIZE_ESTABLISHMENT: "[Concept('company_size', 'Размер')|E] [Select_CString(actor.IsLocalPlayer, 'вашей ', '')]компании[Select_CString(actor.IsLocalPlayer, '', Concatenate(' персонажа ', actor.GetShortUIName))] — [GetLaw('company_size_medium').GetName|l]: $VALUE|=+0$"
  AI_OPINION_SIZE_PROMINENT: "[Concept('company_size', 'Размер')|E] [Select_CString(actor.IsLocalPlayer, 'вашей ', '')]компании[Select_CString(actor.IsLocalPlayer, '', Concatenate(' персонажа ', actor.GetShortUIName))] — [GetLaw('company_size_large').GetName|l]: $VALUE|=+0$"
  AI_OPINION_SIZE_EMPIRE: "[Concept('company_size', 'Размер')|E] [Select_CString(actor.IsLocalPlayer, 'вашей ', '')]компании[Select_CString(actor.IsLocalPlayer, '', Concatenate(' персонажа ', actor.GetShortUIName))] — [GetLaw('company_size_huge').GetName|l]: $VALUE|=+0$"
- request_monopoly_trade_expertise_acceptance: "[Concept('trade_expertise', 'Познания в торговле')|E] товаром [trade_good_category_type.GetNameWithIcon] #weak ([trade_good_category_type.GetTradeGoodCategoryLevel( actor.Self )]/[trade_good_category_type.GetTradeGoodCategoryMaxLevel])#!: $VALUE|=+0$"
+ request_monopoly_trade_expertise_acceptance: "[Concept('trade_expertise', 'Познания в торговле')|E] [trade_good_category_type.GetTextIcon]$trade_good_category_type_lower_RU_Inst$ #weak ([trade_good_category_type.GetTradeGoodCategoryLevel( actor.Self )]/[trade_good_category_type.GetTradeGoodCategoryMaxLevel])#!: $VALUE|=+0$"
  MONOPOLY_EXPLOITATIVE_REASON: "[exploitative_monopoly_i] [exploitative_monopoly|E]: $VALUE|=+0$"
  MONOPOLY_COMPLETE_REASON: "[complete_monopoly_i] [complete_monopoly|E]: $VALUE|=+0$"
  AI_OPINION_REASON_LIEGE: "[Select_CString(CHARACTER.IsLocalPlayer, 'Ваше ', '')][Concept('opinion', Select_CString(CHARACTER.IsLocalPlayer, 'мнение', 'Мнение'))|E][Select_CString(CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ', CHARACTER.GetShortUIName))] о [Select_CString(puppet_or_actor.IsLocalPlayer, 'вашем ', '')][Concept('liege', 'сюзерене')|E][Select_CString(puppet_or_actor.IsLocalPlayer, '', Concatenate(' персонажа ', puppet_or_actor.GetShortUIName))]: $VALUE|=+0$"
@@ -961,3 +962,4 @@
  AI_RECIPIENT_INHERITED_LOAN_REASON: "[recipient.GetShortUIName|U] хочет избавиться от унаследованного [Concept('loan', 'займа')|E]: $VALUE|=+0$"
  AI_RECIPIENT_LOAN_DURATION_REASON: "[loan|E] [Select_CString(recipient.IsLocalPlayer, 'вашего персонажа', Concatenate('персонажа ', recipient.GetShortUINamePossessive))|l] уже давно подлежит оплате: $VALUE|=+0$"
  AI_RECIPIENT_LOAN_REMINDERS_REASON: "Напоминания о [Concept('loan', 'займе')|E] [Select_CString(actor.IsLocalPlayer, 'вашего персонажа', Concatenate('персонажа ', actor.GetShortUINamePossessive))|l]: $VALUE|=+0$"
+ AI_RECIPIENT_LOAN_CUT_LOSSES_REASON: "[actor.GetShortUIName|U] [Select_CString(actor.IsLocalPlayer, 'простите', 'простит' )] часть [Concept('loan', 'займа')|E]: $VALUE|=+0$"

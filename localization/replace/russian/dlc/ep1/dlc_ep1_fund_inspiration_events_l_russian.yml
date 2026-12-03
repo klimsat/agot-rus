@@ -449,12 +449,8 @@
  fund_inspiration.2060.b.prestige: "«Нет, я против! Оставь их, друг!»"
  fund_inspiration.2060.c: "«И это всё?»"
 
- ep1_fund_inspiration_2070_accept_modifier: "Принятый подарок"
- ep1_fund_inspiration_2070_accept_modifier_desc: "Жители этого графства рады быть причастными к роскошным артефактам правителя."
  ep1_fund_inspiration_2070_refuse_modifier: "Отвергнутый подарок"
  ep1_fund_inspiration_2070_refuse_modifier_desc: "Жители этого графства опечалены тем, что их подарки отвергнуты, зато не испытывают недостатка в средствах."
- ep1_fund_inspiration_2070_mock_modifier: "Осмеянный подарок"
- ep1_fund_inspiration_2070_mock_modifier_desc: "Жители этого графства расстроены, что правитель посмеялся над их дарами."
 
  fund_inspiration.2070.t: "$fund_inspiration.title$ Самоцвет с изъяном"
  fund_inspiration.2070.desc: "Я так глубоко погружаюсь в придворные дела, сообщения, которые присылает [Select_CString(inspiration_owner.IsFemale, 'моя', 'мой' )] [inspiration_owner.Custom('GetInspirationOwnerType')], [inspiration_owner.GetTitledFirstName], все дольше остаются без внимания."
@@ -688,7 +684,7 @@
  fund_inspiration.5011.e: "Я хочу обладать чем-то поистине уникальным!"
 
  fund_inspiration.5021.t: "$fund_inspiration.title$ Смена направления"
- fund_inspiration.5021.desc: "Ко мне привели путника, уверяющего, что [inspiration_owner.Custom2('MyCharacterIntroduction', ROOT.Char)] [Select_CString(inspiration_owner.IsFemale, 'наняла', 'нанял' )] его для совместного путешествия и [Select_CString(inspiration_owner.IsFemale, 'велела', 'велел' )] доставить мне послание.\n\n«Не тревожьтесь, [Select_CString(ROOT.Char.IsFemale, 'миледи', 'милорд' )], [inspiration_owner.GetTitledFirstNameNoTooltip] в добром здравии. Я здесь, чтобы сообщить вам о возможности поддержать еще более грандиозное приключение! Понимаете, [inspiration_owner.GetTitledFirstNameNoTooltip] где-то не там [Select_CString(inspiration_owner.IsFemale, 'свернула', 'свернул' )] и теперь находится около владения [adventuring_location.GetNameNoTier]».\n\nПутник достает грязную карту и показывает, где они очутились. «У н[inspiration_owner.GetHerHis] достаточно средств, чтобы возобновить запланированное путешествие, но [inspiration_owner.GetSheHe] считает, что с дополнительными деньгами сможет изучить местные слухи и вернуться домой с великим артефактом!»"
+ fund_inspiration.5021.desc: "Ко мне привели путника, уверяющего, что [inspiration_owner.Custom2('MyCharacterIntroduction', ROOT.Char)] [Select_CString(inspiration_owner.IsFemale, 'наняла', 'нанял' )] его для совместного путешествия и [Select_CString(inspiration_owner.IsFemale, 'велела', 'велел' )] доставить мне послание.\n\n«Не тревожьтесь, [ROOT.Char.GetLadyLord], [inspiration_owner.GetTitledFirstNameNoTooltip] в добром здравии. Я здесь, чтобы сообщить вам о возможности поддержать еще более грандиозное приключение! Понимаете, [inspiration_owner.GetTitledFirstNameNoTooltip] где-то не там [Select_CString(inspiration_owner.IsFemale, 'свернула', 'свернул' )] и теперь находится около владения [adventuring_location.GetNameNoTier]».\n\nПутник достает грязную карту и показывает, где они очутились. «У н[inspiration_owner.GetHerHis] достаточно средств, чтобы возобновить запланированное путешествие, но [inspiration_owner.GetSheHe] считает, что с дополнительными деньгами сможет изучить местные слухи и вернуться домой с великим артефактом!»"
  fund_inspiration.5021.a: "Что за нелепость! Я не собираюсь оплачивать этот #EMP эгоистичный поход#!!"
  fund_inspiration.5021.a.tt: "[inspiration_owner.GetTitledFirstNameNoTooltip] возвращается на прежний маршрут."
  fund_inspiration.5021.b: "Жизнь — это приключение, отыщите артефакты в тех землях!"
@@ -895,7 +891,7 @@
 # Adventurer unhappy about being in the swamp
  fund_inspiration.6506.t: "$fund_inspiration.title$ Вполне оправданная грязь"
  fund_inspiration.6506.introduction: "От моего искателя приключений приходит депеша. Она настолько заляпана грязью, что приходится выковыривать ее ножом.\n\n"
- fund_inspiration.6506.desc: "[Select_CString(ROOT.Char.IsFemale, 'Миледи', 'Милорд' )], я нахожусь посреди болот, и к такому меня жизнь не готовила. Денно и нощно я пробираюсь через вязкую трясину. Прошлой ночью мне снились любящие объятия, а под утро оказалось, что это тритон бегал по моим губам».\n\n«Мне хотелось бы знать, есть ли хоть малейший шанс, что вы отправите меня в более #EMP цивилизованные#! места? В доказательство того, насколько отвратительно это место, я посылаю вам сосуд с лягушачьим отпрыском, которого мне пришлось вылавливать из своего промокшего сапога»."
+ fund_inspiration.6506.desc: "[Select_CString(ROOT.Char.IsFemale, 'Моя', 'Мой' )] [ROOT.Char.GetLadyLord], я нахожусь посреди болот, и к такому меня жизнь не готовила. Денно и нощно я пробираюсь через вязкую трясину. Прошлой ночью мне снились любящие объятия, а под утро оказалось, что это тритон бегал по моим губам».\n\n«Мне хотелось бы знать, есть ли хоть малейший шанс, что вы отправите меня в более #EMP цивилизованные#! места? В доказательство того, насколько отвратительно это место, я посылаю вам сосуд с лягушачьим отпрыском, которого мне пришлось вылавливать из своего промокшего сапога»."
  fund_inspiration.6506.a: "Зато как закаляет характер!"
  fund_inspiration.6506.b: "Вы можете отправиться в более обустроенные земли."
 
@@ -921,7 +917,7 @@
 #Adventurer massively exaggerating what an alligator looks like-floodplains 
  fund_inspiration.6509.t: "$fund_inspiration.title$ Шепотом о чудовище"
  fund_inspiration.6509.intro_desc: "Я получаю депешу от искателя приключений, что путешествует по поймам реки на плоту."
- fund_inspiration.6509.desc: "\n\n«[Select_CString(ROOT.Char.IsFemale, 'Миледи', 'Милорд' )], в наших странствиях за нами охотится создание столь свирепое, что мне страшно даже писать о нем».\n\n«Крокодил может достигать в длину пятидесяти шагов, и это чудовище целиком проглотило одного из наших мулов. Это стройный зверь, формой тела напоминающий стрелу. На конце морды у него клюв, а сзади гремучий хвост. Шипы и наросты на его шкуре ядовиты и убивают любого, кто коснется их»."
+ fund_inspiration.6509.desc: "\n\n«[ROOT.Char.GetLadyLord|U], в наших странствиях за нами охотится создание столь свирепое, что мне страшно даже писать о нем».\n\n«Крокодил может достигать в длину пятидесяти шагов, и это чудовище целиком проглотило одного из наших мулов. Это стройный зверь, формой тела напоминающий стрелу. На конце морды у него клюв, а сзади гремучий хвост. Шипы и наросты на его шкуре ядовиты и убивают любого, кто коснется их»."
  fund_inspiration.6509.a: "Мы удивим гостей двора гобеленом с этим чудовищем!"
  fund_inspiration.6509.b: "Это слишком страшно, чтобы быть правдой!"
  fund_inspiration.6509.c: "Дурачина, я знаю, как выглядит крокодил!"
@@ -966,6 +962,7 @@
  fund_inspiration.7001.t: "$fund_inspiration.title$ Имя на века"
  fund_inspiration.7001.desc: "[inspiration_owner.Custom2('MyCharacterIntroduction', ROOT.Char)|U] подходит ко мне с задумчивым выражением на лице. «Вы испытываете к кому-то особые чувства, [ROOT.Char.Custom('FormOfAddressForLiege')]?»\n\n[inspiration_owner.GetSheHe|U], должно быть, замечает промелькнувшее на моем лице раздражение, поскольку тут же продолжает: «В смысле, есть ли кто-то, кому вы хотели бы посвятить заказанный вами артефакт? Работа успешно подходит к завершению, но надпись на артефакте позволит сделать его более личным!»"
  fund_inspiration.7001.a: "[dedication_a.GetFirstNameNoTooltip], любовь моя!"
+ fund_inspiration.7001.a.same: "Тебе, любовь моя!"
  fund_inspiration.7001.b: "[dedication_b.GetFirstNameNoTooltip], я помню о тебе..."
  fund_inspiration.7001.c: "Только [ROOT.Char.GetFaith.HighGodNameAlternate] ведет меня!"
  fund_inspiration.7001.d: "Не нужно никакого посвящения."
@@ -1098,7 +1095,7 @@
  fund_inspiration.8016.b: "Вы посмели насмехаться над моей скорбью? Стража! Взять [inspiration_owner.GetHerHis]!"
 
  fund_inspiration.8017.t: "$fund_inspiration.title$ Объединение умов"
- fund_inspiration.8017.desc: "Я замечаю, что [inspiration_owner.Custom2('MyCharacterIntroduction', ROOT.Char)] и [court_tutor.Custom2('MyCharacterIntroduction', ROOT.Char)] склонились над столом, сравнивая между собой что-то, внешне напоминающее просто кучу камней.\n\n«Видите, — говорит [inspiration_owner.GetFirstNameNoTooltip], — когда вы нагреваете этот порошок, он сначала чернеет, но #EMP потом#!... Добрый день, [Select_CString(ROOT.Char.IsFemale, 'миледи', 'милорд' )]».\n\n[court_tutor.GetFirstNameNoTooltip] смотрит на меня и [Select_CString(court_tutor.IsFemale, 'ей', 'ему' )] хватает совести изобразить смущение. Вообще-то [court_tutor.GetSheHe] [Select_CString(court_tutor.IsFemale, 'должна', 'должен' )] готовиться к завтрашним лекциям."
+ fund_inspiration.8017.desc: "Я замечаю, что [inspiration_owner.Custom2('MyCharacterIntroduction', ROOT.Char)] и [court_tutor.Custom2('MyCharacterIntroduction', ROOT.Char)] склонились над столом, сравнивая между собой что-то, внешне напоминающее просто кучу камней.\n\n«Видите, — говорит [inspiration_owner.GetFirstNameNoTooltip], — когда вы нагреваете этот порошок, он сначала чернеет, но #EMP потом#!... Добрый день, [ROOT.Char.GetLadyLord]».\n\n[court_tutor.GetFirstNameNoTooltip] смотрит на меня и [Select_CString(court_tutor.IsFemale, 'ей', 'ему' )] хватает совести изобразить смущение. Вообще-то [court_tutor.GetSheHe] [Select_CString(court_tutor.IsFemale, 'должна', 'должен' )] готовиться к завтрашним лекциям."
  fund_inspiration.8017.a: "Хорошо, что вы делитесь знаниями."
  fund_inspiration.8017.b: "Как вам не стыдно, возвращайтесь к работе!"
 
@@ -1225,14 +1222,14 @@
  inspiration_type_material_fallback: "материал"
  #Banner
  fund_inspiration.1042.desc: "«Сюда, сюда, [ROOT.Char.Custom('FormOfAddressForLiege')]!» — [inspiration_owner.Custom2('MyCharacterIntroduction', ROOT.Char)|U] дает знак двум слугам, которые появляются из [inspiration_owner.GetHerHis] ткацкой мастерской со свертком ткани. \n\n[inspiration_owner.GetSheHe|U] кивает, и знамя разворачивается на вершине древка. При виде превосходной отделки и безупречных швов я не в силах сдержать восхищения.\n\n"
- fund_inspiration.0043.desc: "«Да, [Select_CString(ROOT.Char.IsFemale, 'миледи', 'милорд' )], я сотку для вас величественное знамя!» [inspiration_owner.GetTitledFirstName] искренне [Select_CString(inspiration_owner.IsFemale, 'рада', 'рад' )] работать на меня. «[ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip] знает мои творения не понаслышке, местная знать почитает мой труд, но это будет нечто еще более восхитительное!\n\nПоверьте, вас ждет не простой тканый штандарт, я возьму лучшее сукно! Осталось лишь узнать — какой герб мне надлежит на нем вышить?»"
+ fund_inspiration.0043.desc: "«Да, [Select_CString(ROOT.Char.IsFemale, 'моя', 'мой' )] [ROOT.Char.GetLadyLord], я сотку для вас величественное знамя!» [inspiration_owner.GetTitledFirstName] искренне [Select_CString(inspiration_owner.IsFemale, 'рада', 'рад' )] работать на меня. «[ROOT.Char.GetPrimaryTitle.GetTierAsNameNoTooltip] знает мои творения не понаслышке, местная знать почитает мой труд, но это будет нечто еще более восхитительное!\n\nПоверьте, вас ждет не простой тканый штандарт, я возьму лучшее сукно! Осталось лишь узнать — какой герб мне надлежит на нем вышить?»"
  fund_inspiration.0043.option_title: "Герб рода [ROOT.Char.GetPrimaryTitle.GetDefinitiveNameNoTooltip|U]."
  fund_inspiration.0043.option_house: "Девиз дома [ROOT.Char.GetHouse.GetNameNoTooltip]."
  fund_inspiration.0043.option_dynasty: "Эмблема династии [ROOT.Char.GetDynasty.GetNameNoTooltip]."
  fund_inspiration.0043.option_dynasty_tt: "Качество знамени династии связано с [Concept( 'dynasty_prestige_level', 'уровнем престижа династии' )|E]"
  #Wall Hanging
  fund_inspiration.0044.t: "$commission_artifact_decision$: Драпировка"
- fund_inspiration.0044.desc: "Антиквар [antiquarian.GetTitledFirstName] приходит в установленное время получать плату за мой заказ. «Не пора ли сменить украшения на стенах?» [antiquarian.GetSheHe|U] пугливо смотрит на меня. \n\n«Кхм, [Select_CString(ROOT.Char.IsFemale, 'миледи', 'милорд' )], я поищу достойного ткача... но чего бы вам хотелось?» [antiquarian.GetSheHe|U] рассеянно мнет в руках кошель, ожидая моего решения."
+ fund_inspiration.0044.desc: "Антиквар [antiquarian.GetTitledFirstName] приходит в установленное время получать плату за мой заказ. «Не пора ли сменить украшения на стенах?» [antiquarian.GetSheHe|U] пугливо смотрит на меня. \n\n«Кхм, [Select_CString(ROOT.Char.IsFemale, 'моя', 'мой' )] [ROOT.Char.GetLadyLord], я поищу достойного ткача... но чего бы вам хотелось?» [antiquarian.GetSheHe|U] рассеянно мнет в руках кошель, ожидая моего решения."
  fund_inspiration.0044.option_tapestry: "Красивый гобелен в зал."
  fund_inspiration.0044.option_banner: "Мне нужно новое знамя."
  fund_inspiration.you_decide_tapestry_option_tt: "[antiquarian.GetTitledFirstName] найдет ткача для изготовления артефакта"

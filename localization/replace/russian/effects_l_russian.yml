@@ -719,7 +719,7 @@
 
  ADD_SECRET_PARTICIPANT: "Добавится в качестве участника в секрет «[SECRET.GetName|V]»"
  MY_ADD_SECRET_PARTICIPANT: "Вы будете добавлены в качестве соучастника в секрет «[SECRET.GetName|V]»"
- THEIR_ADD_SECRET_PARTICIPANT: "[CHARACTER.GetUIName] добавится в качестве участника в секрет «[SECRET.GetName|V]»"
+ THEIR_ADD_SECRET_PARTICIPANT: "[CHARACTER.GetUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'добавитесь', 'добавится' )] в качестве участника в секрет «[SECRET.GetName|V]»"
 
  ADD_TRAIT: "Получает [Concept( 'trait', 'свойство' )|E] «[TRAIT.GetName( CHARACTER.Self )|LV]»"
  ADD_MY_TRAIT: "Вы получите [Concept( 'trait', 'свойство' )|E] «[TRAIT.GetName( CHARACTER.Self )|LV]»"
@@ -736,14 +736,16 @@
  REMOVED_THEIR_TRAIT: "[CHARACTER.GetShortUIName|U] потеряет [Concept( 'trait', 'свойство' )|E] «[TRAIT.GetName( CHARACTER.Self )|LV]»"
 
  #AGOT Modified
- # ADD_COURTIER_TO_COURT: "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'прибудете', Select_CString(TARGET_CHARACTER.IsFemale, 'прибыла', 'прибыл' ))] в [CHARACTER.Custom('GetCourt_RU_Acc')] [Select_CString(CHARACTER.IsLocalPlayer, 'вашего персонажа', Concatenate('персонажа ',CHARACTER.GetShortUIName))]"
+ #ADD_COURTIER_TO_COURT: "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'прибудете', Select_CString(TARGET_CHARACTER.IsFemale, 'прибыла', 'прибыл' ))] в [CHARACTER.Custom('GetCourt_RU_Acc')] [Select_CString(CHARACTER.IsLocalPlayer, 'вашего персонажа', Concatenate('персонажа ',CHARACTER.GetShortUIName))]"
  ADD_COURTIER_TO_COURT: "[AGOTGetUINameNoTooltip(TARGET_CHARACTER)|V] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'прибудете', Select_CString(TARGET_CHARACTER.IsFemale, 'прибыла', 'прибыл' ))] в [CHARACTER.Custom('GetCourt_RU_Acc')] [Select_CString(CHARACTER.IsLocalPlayer, 'вашего персонажа', Concatenate('персонажа ',CHARACTER.GetShortUIName))]"
  #AGOT Modified
- # ADD_COURTIER_TO_MY_COURT: "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'прибудете', 'прибудет')] [CHARACTER.Custom('GetCourt_RU_WhereTo')] вашего персонажа"
+ #ADD_COURTIER_TO_MY_COURT: "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'прибудете', 'прибудет')] [CHARACTER.Custom('GetCourt_RU_WhereTo')] вашего персонажа"
  ADD_COURTIER_TO_MY_COURT: "[AGOTGetUINameNoTooltip(TARGET_CHARACTER)|V] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'прибудете', 'прибудет')] [CHARACTER.Custom('GetCourt_RU_WhereTo')] вашего персонажа"
  #AGOT Modified
  #ADD_COURTIER_TO_THEIR_COURT: "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'прибудете', Select_CString(TARGET_CHARACTER.IsFemale, 'прибыла', 'прибыл' ))] в [CHARACTER.Custom('GetCourt_RU_Acc')] [Select_CString(CHARACTER.IsLocalPlayer, 'вашего персонажа', Concatenate('персонажа ',CHARACTER.GetShortUIName))]"
  ADD_COURTIER_TO_THEIR_COURT: "[AGOTGetUINameNoTooltip(TARGET_CHARACTER)|V] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'прибудете', Select_CString(TARGET_CHARACTER.IsFemale, 'прибыла', 'прибыл' ))] в [CHARACTER.Custom('GetCourt_RU_Acc')] [Select_CString(CHARACTER.IsLocalPlayer, 'вашего персонажа', Concatenate('персонажа ',CHARACTER.GetShortUIName))]"
+ #AGOT Modified
+ #ADDED_COURTIER_TO_COURT: "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'прибыли', Select_CString(TARGET_CHARACTER.IsFemale, 'прибыла', 'прибыл' ))] в [CHARACTER.Custom('GetCourt_RU_Acc')] [Select_CString(CHARACTER.IsLocalPlayer, 'вашего персонажа', Concatenate('персонажа ',CHARACTER.GetShortUIName))]"
  ADDED_COURTIER_TO_COURT: "[AGOTGetUINameNoTooltip(TARGET_CHARACTER)|V] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'прибыли', Select_CString(TARGET_CHARACTER.IsFemale, 'прибыла', 'прибыл' ))] в [CHARACTER.Custom('GetCourt_RU_Acc')] [Select_CString(CHARACTER.IsLocalPlayer, 'вашего персонажа', Concatenate('персонажа ',CHARACTER.GetShortUIName))]"
  ADDED_COURTIER_TO_MY_COURT: "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'прибыли', Select_CString(TARGET_CHARACTER.IsFemale, 'прибыла', 'прибыл' ))] в [CHARACTER.Custom('GetCourt_RU_Acc')] вашего персонажа"
  ADDED_COURTIER_TO_THEIR_COURT: "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'прибыли', Select_CString(TARGET_CHARACTER.IsFemale, 'прибыла', 'прибыл' ))] в [CHARACTER.Custom('GetCourt_RU_Acc')] [Select_CString(CHARACTER.IsLocalPlayer, 'вашего персонажа', Concatenate('персонажа ',CHARACTER.GetShortUIName))]"
@@ -833,7 +835,7 @@
  #GLOBAL_BECOME_WARD: "Станет [Concept( 'ward', 'подопечным' )|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetNamePossessiveOrMy][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )]"
  GLOBAL_BECOME_WARD: "Станет [Concept( 'ward', 'подопечным' )|E] #high [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )]#!" #[TARGET_CHARACTER.Custom('AGOTCustomGetTitledFirstNamePossessive')]
  #AGOT Modified
- #GLOBAL_BECAME_WARD: "Теперь [Concept( 'ward', 'под опекой' )|E] [Select_CString(TARGET_CHARACTER.IsPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetNamePossessiveOrMy][Select_CString(TARGET_CHARACTER.IsPlayer, 'его персонажа', '' )]"
+ #GLOBAL_BECAME_WARD: "Теперь [Concept( 'ward', 'под опекой' )|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetNamePossessiveOrMy][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )]"
  GLOBAL_BECAME_WARD: "Теперь [Concept( 'ward', 'под опекой' )|E] #high [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )]#!" # [TARGET_CHARACTER.Custom('AGOTCustomGetTitledFirstNamePossessive')]
  #AGOT Modified
  #THEY_GET_A_WARD: "[TARGET_CHARACTER.GetShortUIName|U] теперь [ward|El] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персонажа ' )][CHARACTER.GetNamePossessiveOrMy][Select_CString(CHARACTER.IsLocalPlayer, 'его персонажа', '' )]"
@@ -1024,6 +1026,8 @@
  I_LOSE_RIVAL: "Вы и [TARGET_CHARACTER.GetShortUIName] перестаете быть [Concept( 'rivals', 'соперниками' )|E]"
  I_LOST_RIVAL: "Вы и [TARGET_CHARACTER.GetShortUIName] больше не [Concept( 'rivals', 'соперники' )|E]"
  THEY_LOSE_RIVAL: "[TARGET_CHARACTER.GetShortUIName|U] и [CHARACTER.GetShortUIName] перестали быть [Concept( 'rivals', 'соперниками' )|E]"
+ LOST_RIVAL: "Больше не [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'ваш ', '')][Concept('rival', 'соперник')|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ', TARGET_CHARACTER.GetShortUIName))]"
+ THEY_LOST_RIVAL: "[TARGET_CHARACTER.GetShortUIName|U] и [CHARACTER.GetShortUIName] больше не [Concept('rivals', 'соперники')|E]"
 
  GET_LOVER: "Начинает [Concept( 'lover', 'любовные отношения' )|E] с [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажем ' )][TARGET_CHARACTER.GetNamePossessiveOrMy][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'им персонажем', '' )]"
  GOT_LOVER: "Теперь [Concept( 'lover', 'в любовных отношениях' )|E] с [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажем ' )][TARGET_CHARACTER.GetNamePossessiveOrMy][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'им персонажем', '' )]"
@@ -1282,8 +1286,8 @@
  REMOVED_DIPLOMACY_SKILL: "Навык [Concept('diplomacy', 'дипломатии')|E] уменьшен на [diplomacy_i]$VALUE|-0$"
  I_ADDED_DIPLOMACY_SKILL_EFFECT: "Ваш навык [Concept('diplomacy', 'дипломатии')|E] увеличивается на [diplomacy_i]$VALUE|+0$"
  I_REMOVED_DIPLOMACY_SKILL_EFFECT: "Ваш навык [Concept('diplomacy', 'дипломатии')|E] уменьшается на [diplomacy_i]$VALUE|-0$"
- THEY_ADDED_DIPLOMACY_SKILL_EFFECT: "Навык [Concept('diplomacy', 'дипломатии')|E] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персонажа ' )][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'его персонажа', '' )] увеличен на [prowess_i]$VALUE|+0$"
- THEY_REMOVED_DIPLOMACY_SKILL_EFFECT: "Навык [Concept('diplomacy', 'дипломатии')|E] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персонажа ' )][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'его персонажа', '' )] уменьшен на [prowess_i]$VALUE|-0$"
+ THEY_ADDED_DIPLOMACY_SKILL_EFFECT: "Навык [Concept('diplomacy', 'дипломатии')|E] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персонажа ' )][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'его персонажа', '' )] увеличен на [diplomacy_i]$VALUE|+0$"
+ THEY_REMOVED_DIPLOMACY_SKILL_EFFECT: "Навык [Concept('diplomacy', 'дипломатии')|E] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персонажа ' )][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'его персонажа', '' )] уменьшен на [diplomacy_i]$VALUE|-0$"
 
  ADD_STEWARDSHIP_SKILL_EFFECT: "Навык [Concept('stewardship', 'управления')|E] увеличивается на [stewardship_i]$VALUE|+0$"
  REMOVE_STEWARDSHIP_SKILL_EFFECT: "Навык [Concept('stewardship', 'управления')|E] уменьшается на [stewardship_i]$VALUE|-0$"
@@ -1659,10 +1663,10 @@
  set_toll_level_global: "Уровень пошлин на рынке [TRADE_MARKET.GetName] устанавливается на [TOLL_LEVEL.GetName|l]"
  set_toll_level_first: "$set_toll_level_global$"
  set_toll_level_third: "$set_toll_level_global$"
- lower_toll_level_global: "Уровень пошлин на рынке [TRADE_MARKET.GetName] устанавливается снижается"
+ lower_toll_level_global: "Уровень пошлин на рынке [TRADE_MARKET.GetName] снижается"
  lower_toll_level_first: "$lower_toll_level_global$"
  lower_toll_level_third: "$lower_toll_level_global$"
- increase_toll_level_global: "Уровень пошлин на рынке [TRADE_MARKET.GetName] устанавливается повышается"
+ increase_toll_level_global: "Уровень пошлин на рынке [TRADE_MARKET.GetName] повышается"
  increase_toll_level_first: "$increase_toll_level_global$"
  increase_toll_level_third: "$increase_toll_level_global$"
 
@@ -1696,6 +1700,7 @@
  JOIN_FACTION_FORCED_EFFECT: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'были вынуждены', Select_CString(CHARACTER.IsFemale, 'была вынуждена', 'был вынужден'))] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажем ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'им персонажем', '' )] вступить во [Concept('faction', 'фракцию')|E] «[FACTION.GetName|V]» до $DURATION|V$"
 
  LEAVE_FACTION_EFFECT: "Покидает [Concept('faction', 'фракцию')|E] «[FACTION.GetName|V]»"
+ LEFT_FACTION_EFFECT: "Покидает [Concept('faction', 'фракцию')|E] «[FACTION.GetName|V]»"
  I_LEAVE_FACTION_EFFECT: "Вы покидаете [Concept('faction', 'фракцию')|E] «[FACTION.GetName|V]»"
  CHARACTER_LEAVES_FACTION_EFECT: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'покидаете', 'покидает')] [Concept('faction', 'фракцию')|E] «[FACTION.GetName|V]»"
 
@@ -1769,10 +1774,10 @@
  ADD_REALM_LAW_FIRST_PAST: "Вы приняли [Concept( 'law', 'закон державы' )|E] [LAW.GetName|V]"
  ADD_REALM_LAW_THIRD_PAST: "[CHARACTER.GetUIName] [Select_CString(CHARACTER.IsFemale, 'приняла', 'принял' )] [Concept( 'law', 'закон державы' )|E] [LAW.GetName|V]"
 
- SET_DESIGNATED_HEIR_GLOBAL: "[TARGET_CHARACTER.GetShortUIName|U] становится [Concept('designated_heir', 'предопределенным наследником')|E]"
- SET_DESIGNATED_HEIR_FIRST: "[TARGET_CHARACTER.GetShortUIName|U] станет вашим [Concept('designated_heir', 'предопределенным наследником')|E]"
- SET_DESIGNATED_HEIR_FIRST_PAST: "[TARGET_CHARACTER.GetShortUIName] — ваш [Concept('designated_heir', 'предопределенный наследник')|E]"
- SET_DESIGNATED_HEIR_THIRD: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'делаете', 'делает')] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )] своим [Concept('designated_heir', 'предопределенным наследником')|E]"
+ SET_DESIGNATED_HEIR_GLOBAL: "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'становитесь', 'становится')] [Select_CString(CHARACTER.IsLocalPlayer, 'вашим ', '')][Concept('designated_heir', 'предопределённым наследником')|E][Select_CString(CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',CHARACTER.GetShortUIName))]"
+ SET_DESIGNATED_HEIR_FIRST: "Вы объявите персонажа [TARGET_CHARACTER.GetShortUIName] своим [Concept('designated_heir', 'предопределённым наследником')|E]"
+ SET_DESIGNATED_HEIR_FIRST_PAST: "Вы объявили персонажа [TARGET_CHARACTER.GetShortUIName] своим [Concept('designated_heir', 'предопределённым наследником')|E]"
+ SET_DESIGNATED_HEIR_THIRD: "[CHARACTER.GetShortUIName|U] объявит [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'вас', Concatenate('персонажа ',TARGET_CHARACTER.GetShortUIName))] своим [Concept('designated_heir', 'предопределённым наследником')|E]"
  CLEAR_DESIGNATED_HEIR_GLOBAL: "Больше не будет [Concept('designated_heir', 'предопределенного наследника')|E]"
  CLEAR_DESIGNATED_HEIR_FIRST: "У вас больше не будет [Concept('designated_heir', 'предопределенного наследника')|E]"
  CLEAR_DESIGNATED_HEIR_THIRD: "[CHARACTER.GetShortUIName|U] больше не [Select_CString(CHARACTER.IsLocalPlayer, 'будете', 'будет')] иметь [Concept('designated_heir', 'предопределенного наследника')|E]"
@@ -2186,18 +2191,18 @@
 
  add_special_district_slot_global: "Владение [PROVINCE.GetBaronyNameExplicitly] получает ячейку [Concept('special_district', 'особого района')|E] «[DISTRICT_TYPE.GetName]»"
  add_special_district_slot_global_past: "Владение [PROVINCE.GetBaronyNameExplicitly] получило ячейку [Concept('special_district', 'особого района')|E] «[DISTRICT_TYPE.GetName]»"
- add_special_district_slot_third: "Владение [PROVINCE.GetBaronyNameExplicitly] получает ячейку [Concept('special_district', 'особого района')|E] «[DISTRICT_TYPE.GetName]»"
- add_special_district_slot_third_past: "Владение [PROVINCE.GetBaronyNameExplicitly] получило ячейку [Concept('special_district', 'особого района')|E] «[DISTRICT_TYPE.GetName]»"
+ add_special_district_slot_third: "$add_special_district_slot_global$"
+ add_special_district_slot_third_past: "$add_special_district_slot_global_past$"
 
  add_special_district_global: "Владение [PROVINCE.GetBaronyNameExplicitly] получает [Concept('special_district', 'особый район')|E] «[DISTRICT_TYPE.GetName]»"
  add_special_district_global_past: "Владение [PROVINCE.GetBaronyNameExplicitly] получило [Concept('special_district', 'особый район')|E] «[DISTRICT_TYPE.GetName]»"
- add_special_district_third: "Владение [PROVINCE.GetBaronyNameExplicitly] получает [Concept('special_district', 'особый район')|E] «[DISTRICT_TYPE.GetName]»"
- add_special_district_third_past: "Владение [PROVINCE.GetBaronyNameExplicitly] получило [Concept('special_district', 'особый район')|E] «[DISTRICT_TYPE.GetName]»"
+ add_special_district_third: "$add_special_district_global$"
+ add_special_district_third_past: "$add_special_district_global_past$"
 
  add_great_district_slot_global: "Владение [PROVINCE.GetBaronyNameExplicitly] получает ячейку [Concept('great_district', 'грандиозного района')|E] «[DISTRICT_TYPE.GetName]»"
  add_great_district_slot_global_past: "Владение [PROVINCE.GetBaronyNameExplicitly] получило ячейку [Concept('great_district', 'грандиозного района')|E] «[DISTRICT_TYPE.GetName]»"
- add_great_district_slot_third: "Владение [PROVINCE.GetBaronyNameExplicitly] получает ячейку [Concept('great_district', 'грандиозного района')|E] «[DISTRICT_TYPE.GetName]»"
- add_great_district_slot_third_past: "Владение [PROVINCE.GetBaronyNameExplicitly] получило ячейку [Concept('great_district', 'грандиозного района')|E] «[DISTRICT_TYPE.GetName]»"
+ add_great_district_slot_third: "$add_great_district_slot_global$"
+ add_great_district_slot_third_past: "$add_great_district_slot_global_past$"
 
  set_great_district_slot_global: "$add_great_district_slot_global$"
  set_great_district_slot_global_past: "$add_great_district_slot_global_past$"
@@ -2206,13 +2211,22 @@
 
  add_great_district_global: "Владение [PROVINCE.GetBaronyNameExplicitly] получает [Concept('great_district', 'грандиозный район')|E] «[DISTRICT_TYPE.GetName]»"
  add_great_district_global_past: "Владение [PROVINCE.GetBaronyNameExplicitly] получило [Concept('great_district', 'грандиозный район')|E] «[DISTRICT_TYPE.GetName]»"
- add_great_district_third: "Владение [PROVINCE.GetBaronyNameExplicitly] получает [Concept('great_district', 'грандиозный район')|E] «[DISTRICT_TYPE.GetName]»"
- add_great_district_third_past: "Владение [PROVINCE.GetBaronyNameExplicitly] получило [Concept('great_district', 'грандиозный район')|E] «[DISTRICT_TYPE.GetName]»"
+ add_great_district_third: "$add_great_district_global$"
+ add_great_district_third_past: "$add_great_district_global_past$"
 
  set_great_district_global: "$add_great_district_global$"
  set_great_district_global_past: "$add_great_district_global_past$"
  set_great_district_third: "$add_great_district_third$"
  set_great_district_third_past: "$add_great_district_third_past$"
+
+ add_duchy_capital_district_global: "Владение [PROVINCE.GetBaronyNameExplicitly] получает [Concept('duchy_district', 'герцогский округ')|E] «[DISTRICT_TYPE.GetName]»"
+ add_duchy_capital_district_global_past: "Владение [PROVINCE.GetBaronyNameExplicitly] получило [Concept('duchy_district', 'герцогский округ')|E] «[DISTRICT_TYPE.GetName]»"
+ add_duchy_capital_district_third: "$add_duchy_capital_district_global$"
+ add_duchy_capital_district_third_past: "$add_duchy_capital_district_global_past$"
+ set_duchy_capital_district_global: "$add_duchy_capital_district_global$"
+ set_duchy_capital_district_global_past: "$add_duchy_capital_district_global_past$"
+ set_duchy_capital_district_third: "$add_duchy_capital_district_third$"
+ set_duchy_capital_district_third_past: "$add_duchy_capital_district_third_past$"
 
  CHANGE_DE_JURE_DRIFT_PROGRESS_EFFECT: "[TITLE.GetName] получает $VALUE|V0$ к прогрессу [Concept( 'de_jure_drift', 'изменения де-юре статуса' )|E] в сторону титула [TARGET_TITLE.GetName]"
 
@@ -2452,8 +2466,8 @@
  mandala_peacemaker_perk_serenity_effect_first: "$mandala_peacemaker_perk_serenity_effect_global$"
  mandala_peacemaker_perk_serenity_effect_third: "$mandala_peacemaker_perk_serenity_effect_global$"
 
- SEND_GIFT_OPINION_GAIN_DOUBLED: "Прирост [Concept('opinion', 'мнения')|E] от #V отправки подарка#!: [opinion_i]#P +25%#!\nСтоимость #V отправки подарка#!: [gold_i]#P -25%#!"
- SEND_HERD_OPINION_GAIN_DOUBLED: "Прирост [Concept('opinion', 'мнения')|E] от #V отправки стада в дар#!: [opinion_i]#P +25%#!\nСтоимость #V отправки стада в дар#!: [gold_i]#P -50%#!"
+ SEND_GIFT_OPINION_GAIN_DOUBLED: "Прирост [Concept('opinion', 'мнения')|E] от #V отправки подарка#!: [opinion_i]#P +25%#!\nСтоимость #V отправки подарка#!: [gold_i]#P -25%#!"
+ SEND_HERD_OPINION_GAIN_DOUBLED: "Прирост [Concept('opinion', 'мнения')|E] от #V отправки стада в дар#!: [opinion_i]#P +25%#!\nСтоимость #V отправки стада в дар#!: [gold_i]#P -50%#!"
 
  UNLOCK_DUCAL_CONQUEST_CB: "Разблокировать [ducal_conquest_casus_belli|El]"
  I_AM_ABLE_TO_USE_DUCAL_CONQUEST_CB: "Вы можете использовать [ducal_conquest_casus_belli|El]"
@@ -2595,7 +2609,7 @@
 
  CHILDREN_HAVE_CHANCE_OF_IMPROVEMENT: "[wards|E] могут получить дополнительные [skills|El] и стать [Concept( 'friends', 'друзьями' )|E] [Concept( 'guardian', 'опекуна' )|E]"
  CHILDREN_I_EDUCATE_HAVE_CHANCE_OF_IMPROVEMENT: "Ваши [Concept( 'wards', 'подопечные' )|E] могут получить дополнительные [Concept( 'skills', 'навыки' )|E] и стать вашими [Concept( 'friends', 'друзьями' )|E]\n[Concept( 'success_chance', 'Шанс успешно' )|E] [GetScheme('learn_language').GetTypeName|l]: #P +25%#!"
- CHILDREN_THEY_EDUCATE_HAVE_CHANCE_OF_IMPROVEMENT: "[wards|E] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персонажа ' )][CHARACTER.GetShortUINamePossessive][Select_CString(CHARACTER.IsLocalPlayer, 'его персонажа', '' )] могут получить дополнительные [skills|El] и стать [CHARACTER.GetHerHis] [Concept( 'friends', 'друзьями' )|E]"
+ CHILDREN_THEY_EDUCATE_HAVE_CHANCE_OF_IMPROVEMENT: "[wards|E] [Select_CString(CHARACTER.IsLocalPlayer, '', 'персонажа ' )][CHARACTER.GetNamePossessiveOrMy][Select_CString(CHARACTER.IsLocalPlayer, 'его персонажа', '' )] могут получить дополнительные [skills|El] и стать [CHARACTER.GetHerHis] [Concept( 'friends', 'друзьями' )|E]"
 
  open_minded_perk_effect: "Можно изучить #V 2#! дополнительных [Concept( 'languages', 'языка' )|E] без штрафов"
  my_open_minded_perk_effect: "Вы можете изучить #V 2#! дополнительных [Concept( 'languages', 'языка' )|E] без штрафов"
@@ -2752,6 +2766,10 @@
  THEY_REMOVE_SCHEME_COOLDOWN_AGAINST_EFFECT: "[Select_CString(CHARACTER.IsLocalPlayer, '', 'Персонаж ')|U][CHARACTER.GetShortUINamePossessiveNoTooltipNoFormat|U][Select_CString(CHARACTER.IsLocalPlayer, ' персонаж', '')] может повторно использовать происки «$SCHEME_NAME|V$» против [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )|l][TARGET_CHARACTER.GetShortUINamePossessive|l][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )] #weak (обычный срок: [DATE.GetStringLong])#!"
 
  I_LOSE_MEMORY_EFFECT: "[CHARACTER.GetShortUIName|U] забывает воспоминание"
+
+ add_decision_cooldown_first: "Делает решение «[DECISION_TYPE.GetTitleForCharacter( CHARACTER.Self )|V]» временно недоступным для меня #weak (до $EXPIRATION_DATE$)#!"
+ add_decision_cooldown_third: "Делает решение «[DECISION_TYPE.GetTitleForCharacter( CHARACTER.Self )|V]» временно недоступным для персонажа [CHARACTER.GetShortUIName] #weak (до $EXPIRATION_DATE$)#!"
+ add_decision_cooldown_global: "$add_decision_cooldown_third$"
 
  #consume_imprisonment_reasons
  CONCEDES_THEIR_RIGHT_TO_IMPRISON_CHARACTER: "Теряет [Concept( 'imprisonment_reason', 'повод для заключения в тюрьму' )|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetNamePossessiveOrMy][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )]"
@@ -2938,8 +2956,8 @@
  I_ADOPTED_EFFECT: "[TARGET_CHARACTER.GetShortUIName|U] [Select_CString(TARGET_CHARACTER.IsFemale, 'стала', 'стал' )] моим ребенком"
  THEY_ADOPT_EFFECT: "[Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'Персонаж ' )][TARGET_CHARACTER.GetNamePossessiveOrMy|U][Select_CString(TARGET_CHARACTER.IsLocalPlayer, ' персонаж', '' )] становится ребенком [Select_CString(CHARACTER.IsLocalPlayer, '', 'персонажа ' )][CHARACTER.GetNamePossessiveOrMy][Select_CString(CHARACTER.IsLocalPlayer, 'его персонажа', '' )]"
  THEY_ADOPTED_EFFECT: "[Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'Персонаж ' )][TARGET_CHARACTER.GetNamePossessiveOrMy|U][Select_CString(TARGET_CHARACTER.IsLocalPlayer, ' персонаж', '' )] [Select_CString(TARGET_CHARACTER.IsFemale, 'стала', 'стал' )] ребенком [Select_CString(CHARACTER.IsLocalPlayer, '', 'персонажа ' )][CHARACTER.GetNamePossessiveOrMy][Select_CString(CHARACTER.IsLocalPlayer, 'его персонажа', '' )]"
- ADOPT_EFFECT: "[TARGET_CHARACTER.GetShortUIName|U] [Concept('adopted', Select_CString(TARGET_CHARACTER.IsLocalPlayer, Select_CString(TARGET_CHARACTER.IsFemale, 'удочерены', 'усыновлены'), Select_CString(TARGET_CHARACTER.IsFemale, 'удочерена', 'усыновлен')))|E]"
- ADOPTED_EFFECT: "[TARGET_CHARACTER.GetShortUIName|U] [Concept('adopted', Select_CString(TARGET_CHARACTER.IsLocalPlayer, Select_CString(TARGET_CHARACTER.IsFemale, 'были удочерены', 'были усыновлены'), Select_CString(TARGET_CHARACTER.IsFemale, 'была удочерена', 'был усыновлен')))|E]"
+ ADOPT_EFFECT: "[CHARACTER.GetShortUIName|U] [Concept('adopt', Select_CString(TARGET_CHARACTER.IsFemale, Select_CString(CHARACTER.IsLocalPlayer, 'удочерите', 'удочерит'), Select_CString(CHARACTER.IsLocalPlayer, 'усыновите', 'усыновит')))|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'вас', Concatenate('персонажа ',TARGET_CHARACTER.GetShortUIName))]"
+ ADOPTED_EFFECT: "[CHARACTER.GetShortUIName|U] [Concept('adopted', Select_CString(TARGET_CHARACTER.IsFemale, Select_CString(CHARACTER.IsLocalPlayer, 'удочерили', Select_CString(CHARACTER.IsFemale, 'удочерила', 'удочерил')), Select_CString(CHARACTER.IsLocalPlayer, 'усыновили', Select_CString(CHARACTER.IsFemale, 'усыновила', 'усыновил'))))|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'вас', Concatenate('персонажа ',TARGET_CHARACTER.GetShortUIName))]"
  SET_IMMORTAL_AGE_EFFECT: "Возраст бессмертия выставляется на #V $VALUE$#!"
  SET_IMMORTAL_AGE_PAST_EFFECT: "Возраст бессмертия выставлен на #V $VALUE$#!"
  ADD_DYNASTY_PERK_EFFECT: "Будет получено достоинство династии [DYNASTY_PERK.GetName]"
@@ -3554,18 +3572,18 @@
  investment_cap_warning_tooltip: "Вклад будет меньше, поскольку достигнут [Concept('investment_cap', 'предел инвестиций')|E]"
  investment_cap_warning: "#TOOLTIP:investment_cap_warning_tooltip @alert_icon! #!"
 
- change_appointment_investment_global_no_investor: "[Concept('candidate_score', 'Приоритет претензий')|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )] на титул [TITLE.GetName] увеличивается на $VALUE|P0$"
- change_appointment_investment_global_investor: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'поддерживаете', 'поддерживает' )] [Concept('candidate_score', 'приоритет претензий')|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )] на титул [TITLE.GetName], расходуя $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$"
- change_appointment_investment_global_no_investor_neg: "[Concept('candidate_score', 'Приоритет претензий')|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )] на титул [TITLE.GetName] уменьшается на $VALUE|N0$"
- change_appointment_investment_global_investor_neg: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'противодействуете', 'противодействует' )] [Concept('candidate_score', 'приоритету претензий')|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )] на титул [TITLE.GetName], расходуя $VALUE|N0$"
- change_appointment_investment_third_no_investor: "[Concept('candidate_score', 'Приоритет претензий')|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )] на титул [TITLE.GetName] увеличивается на $VALUE|P0$"
- change_appointment_investment_third_investor: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'поддерживаете', 'поддерживает' )] [Concept('candidate_score', 'приоритет претензий')|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )] на титул [TITLE.GetName], расходуя $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$"
- change_appointment_investment_third_no_investor_neg: "[Concept('candidate_score', 'Приоритет претензий')|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )] на титул [TITLE.GetName] уменьшается на $VALUE|N0$"
- change_appointment_investment_third_investor_neg: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'противодействуете', 'противодействует' )] [Concept('candidate_score', 'приоритету претензий')|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )] на титул [TITLE.GetName], расходуя $VALUE|N0$"
- change_appointment_investment_third_past_no_investor: "[Concept('candidate_score', 'Приоритет претензий')|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )] на титул [TITLE.GetName] увеличился на $VALUE|P0$"
- change_appointment_investment_third_past_investor: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'поддержали', Select_CString(CHARACTER.IsFemale, 'поддержала', 'поддержал' ))] [Concept('candidate_score', 'приоритет претензий')|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )] на титул [TITLE.GetName], расходуя $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$"
- change_appointment_investment_third_past_no_investor_neg: "[Concept('candidate_score', 'Приоритет претензий')|E] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', 'персонажа ' )][TARGET_CHARACTER.GetShortUINamePossessive][Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'его персонажа', '' )] на титул [TITLE.GetName] уменьшился на $VALUE|N0$"
- change_appointment_investment_third_past_investor_neg: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'воспротивились', Select_CString(CHARACTER.IsFemale, 'воспротивилась','воспротивился' ))] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'вашему ', '')][Concept('candidate_score', 'приоритету претензий')|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',TARGET_CHARACTER.GetShortUIName))] на титул [TITLE.GetName], расходуя $VALUE|N0$"
+ change_appointment_investment_global_no_investor: "[Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'Ваш ', '')][candidate_score_i][Concept('candidate_score', Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'приоритет претензий', 'Приоритет претензий'))|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',TARGET_CHARACTER.GetShortUIName))] на титул [TITLE.GetDefinitiveName|l] увеличивается на $VALUE|P0$"
+ change_appointment_investment_global_investor: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'увеличиваете', 'увеличивает' )] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'ваш ', '')][candidate_score_i][Concept('candidate_score', 'приоритет претензий')|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',TARGET_CHARACTER.GetShortUIName))] на титул [TITLE.GetDefinitiveName|l] на $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$"
+ change_appointment_investment_global_no_investor_neg: "[Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'Ваш ', '')][candidate_score_i][Concept('candidate_score', Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'приоритет претензий', 'Приоритет претензий'))|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',TARGET_CHARACTER.GetShortUIName))] на титул [TITLE.GetDefinitiveName|l] уменьшается на $VALUE|N0$"
+ change_appointment_investment_global_investor_neg: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'уменьшаете', 'уменьшает' )] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'ваш ', '')][candidate_score_i][Concept('candidate_score', 'приоритет претензий')|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',TARGET_CHARACTER.GetShortUIName))] на титул [TITLE.GetDefinitiveName|l] на $VALUE|N0$"
+ change_appointment_investment_third_no_investor: "[Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'Ваш ', '')][candidate_score_i][Concept('candidate_score', Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'приоритет претензий', 'Приоритет претензий'))|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',TARGET_CHARACTER.GetShortUIName))] на титул [TITLE.GetDefinitiveName|l] увеличивается на $VALUE|P0$"
+ change_appointment_investment_third_investor: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'увеличиваете', 'увеличивает' )] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'ваш ', '')][candidate_score_i][Concept('candidate_score', 'приоритет претензий')|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',TARGET_CHARACTER.GetShortUIName))] на титул [TITLE.GetDefinitiveName|l] на $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$"
+ change_appointment_investment_third_no_investor_neg: "[Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'Ваш ', '')][candidate_score_i][Concept('candidate_score', Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'приоритет претензий', 'Приоритет претензий'))|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',TARGET_CHARACTER.GetShortUIName))] на титул [TITLE.GetDefinitiveName|l] уменьшается на $VALUE|N0$"
+ change_appointment_investment_third_investor_neg: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'уменьшаете', 'уменьшает' )] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'ваш ', '')][candidate_score_i][Concept('candidate_score', 'приоритет претензий')|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',TARGET_CHARACTER.GetShortUIName))] на титул [TITLE.GetDefinitiveName|l] на $VALUE|N0$"
+ change_appointment_investment_third_past_no_investor: "[Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'Ваш ', '')][candidate_score_i][Concept('candidate_score', Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'приоритет претензий', 'Приоритет претензий'))|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',TARGET_CHARACTER.GetShortUIName))] на титул [TITLE.GetDefinitiveName|l] увеличился на $VALUE|P0$"
+ change_appointment_investment_third_past_investor: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'увеличили', Select_CString(CHARACTER.IsLocalPlayer, 'увеличила', 'увеличил' ))] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'ваш ', '')][candidate_score_i][Concept('candidate_score', 'приоритет претензий')|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',TARGET_CHARACTER.GetShortUIName))] на титул [TITLE.GetDefinitiveName|l] на $EFFECTIVE_CHANGE|P0$$INVESTMENT_CAP_WARNING$"
+ change_appointment_investment_third_past_no_investor_neg: "[Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'Ваш ', '')][candidate_score_i][Concept('candidate_score', Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'приоритет претензий', 'Приоритет претензий'))|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',TARGET_CHARACTER.GetShortUIName))] на титул [TITLE.GetDefinitiveName|l] уменьшился на $VALUE|N0$"
+ change_appointment_investment_third_past_investor_neg: "[CHARACTER.GetShortUIName|U] [Select_CString(CHARACTER.IsLocalPlayer, 'уменьшили', Select_CString(CHARACTER.IsLocalPlayer, 'уменьшила', 'уменьшил' ))] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'ваш ', '')][candidate_score_i][Concept('candidate_score', 'приоритет претензий')|E][Select_CString(TARGET_CHARACTER.IsLocalPlayer, '', Concatenate(' персонажа ',TARGET_CHARACTER.GetShortUIName))] на титул [TITLE.GetDefinitiveName|l] на $VALUE|N0$"
 
  I_GAINED_INFLUENCE_EFFECT: "Вы получили [influence_i]$VALUE|+0$"
  I_LOST_INFLUENCE_EFFECT: "Вы потратили [influence_i]$VALUE|-0$"
@@ -4103,10 +4121,10 @@
  GOVERNMENT_OVERTHROW_LAW_EFFECT_FIRST: "Законы республики меняются на соответствующие вашей амбиции дома."
  GOVERNMENT_OVERTHROW_LAW_EFFECT_FIRST_PAST: "Законы республики изменились на соответствующие вашей амбиции дома."
  #add_trade_good_price_modifier building blocks
- add_trade_good_price_modifier_body_buy_add: "#P $VALUE|-=2$#! к [buy_price_i|E][Concept('buy_price', 'цене покупки')|E] товара $TRADE_GOOD$"
- add_trade_good_price_modifier_body_buy_mult: "#P $VALUE|-=2%$#! к [buy_price_i|E][Concept('buy_price', 'цене покупки')|E] товара $TRADE_GOOD$"
- add_trade_good_price_modifier_body_sell_add: "#P $VALUE|+=2$#! к [sell_price_i|E][Concept('sell_price', 'цене продажи')|E] товара $TRADE_GOOD$"
- add_trade_good_price_modifier_body_sell_mult: "#P $VALUE|+=2%$#! к [sell_price_i|E][Concept('sell_price', 'цене продажи')|E] товара $TRADE_GOOD$"
+ add_trade_good_price_modifier_body_buy_add: "#P $VALUE|-=2$#! к [buy_price_i|E][Concept('buy_price', 'цене покупки')|E] $TRADEGOOD_lower_RU_Gen$"
+ add_trade_good_price_modifier_body_buy_mult: "#P $VALUE|-=2%$#! к [buy_price_i|E][Concept('buy_price', 'цене покупки')|E] $TRADEGOOD_lower_RU_Gen$"
+ add_trade_good_price_modifier_body_sell_add: "#P $VALUE|+=2$#! к [sell_price_i|E][Concept('sell_price', 'цене продажи')|E] $TRADEGOOD_lower_RU_Gen$"
+ add_trade_good_price_modifier_body_sell_mult: "#P $VALUE|+=2%$#! к [sell_price_i|E][Concept('sell_price', 'цене продажи')|E] $TRADEGOOD_lower_RU_Gen$"
  add_trade_good_price_modifier_recipient_route: "Торговый путь «[TRADE_ROUTE.GetName]» получает"
  add_trade_good_price_modifier_recipient_market: "Торговый рынок «[TRADE_MARKET.GetName]» получает"
  add_trade_good_price_modifier_recipient_market_past: "Торговый рынок «[TRADE_MARKET.GetName]» получил"
