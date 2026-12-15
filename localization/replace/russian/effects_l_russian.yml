@@ -1646,7 +1646,7 @@
  ASSIGN_TRADER_EFFECT: "Назначает [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'вас', Concatenate('персонажа ',TARGET_CHARACTER.GetUIName))] [Concept('trader', 'приказчиком')|E] на торговый путь [TRADE_ROUTE.GetName] с поручением «$TASK$»"
  ASSIGN_TRADER_EFFECT_FIRST: "Вы становитесь [Concept('trader', 'приказчиком')|E] на торговом пути [TRADE_ROUTE.GetName] с поручением «$TASK$»"
  ASSIGN_TRADER_EFFECT_THIRD: "[TARGET_CHARACTER.GetUIName] становится [Concept('trader','приказчиком')|E] на торговом пути [TRADE_ROUTE.GetName] с поручением «$TASK$»"
- ADD_TOLL_EXCEPTION_EFFECT: "[TARGET_CHARACTER.GetUIName|U] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'получите', 'получит')] [TOLL_LEVEL.GetName|l] #weak ([TOLL_LEVEL.GetRouteOwnerTollRate|N%0])#! [Concept('tolls', 'пошлины')|E] на рынке [TRADE_MARKET.GetName] до #V $END_DATE$#!"
+ ADD_TOLL_EXCEPTION_EFFECT: "[TARGET_CHARACTER.GetUIName|U] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'получите', 'получит')] [TOLL_LEVEL.GetName|l] #weak ([TOLL_LEVEL.GetRouteOwnerTollRate|N%0])#! [Concept('tolls', 'пошлины')|E] на рынке [TRADE_MARKET.GetName] на #V $DURATION$#!"
  ADD_TOLL_EXCEPTION_EFFECT_FIRST: "Вы получите [TOLL_LEVEL.GetName|l] #weak ([TOLL_LEVEL.GetRouteOwnerTollRate|N%0])#! [Concept('tolls', 'пошлины')|E] на рынке [TRADE_MARKET.GetName]"
  ADD_TOLL_EXCEPTION_EFFECT_THIRD: "$ADD_TOLL_EXCEPTION_EFFECT$"
  REMOVE_TOLL_EXCEPTION_EFFECT: "[TARGET_CHARACTER.GetUIName] [Select_CString(TARGET_CHARACTER.IsLocalPlayer, 'лишаетесь', 'лишается')] освобождения от [Concept('toll', 'пошлин')|E] на рынке [TRADE_MARKET.GetName]"
@@ -2916,8 +2916,8 @@
  SET_GENERATED_HOMOSEXUALITY_CHANCE_PAST_EFFECT: "Вероятность того, что созданные персонажи будут [Concept( 'homosexual', 'гомосексуалами' )|E], теперь равна #V $VALUE$%#!"
  CONSUME_DIVORCE_REASONS_EFFECT: "Использовать все причины для развода с персонажем [TARGET_CHARACTER.GetShortUIName]"
  CONSUME_DIVORCE_REASONS_PAST_EFFECT: "Использованы все причины для развода с персонажем [TARGET_CHARACTER.GetShortUIName]"
- COPY_TITLE_HISTORY_EFFECT: "Копировать историю титула [TARGET_TITLE.GetName]"
- COPY_TITLE_HISTORY_PAST_EFFECT: "История титула [TARGET_TITLE.GetName] скопирована"
+ COPY_TITLE_HISTORY_EFFECT: "Титул [TITLE.GetName] копирует историю титула [TARGET_TITLE.GetName]"
+ COPY_TITLE_HISTORY_PAST_EFFECT: "Титул [TITLE.GetName] скопировал историю титула [TARGET_TITLE.GetName]"
  REMOVE_ALL_DYNASTY_MODIFIER_INSTANCES_EFFECT: "Теряет все модификаторы $MODIFIER$"
  REMOVE_ALL_DYNASTY_MODIFIER_INSTANCES_PAST_EFFECT: "Потеряны все модификаторы $MODIFIER$"
  ASSIGN_COMMANDER_EFFECT_FIRST: "Назначить персонажа [TARGET_CHARACTER.GetShortUIName] командиром армии «[ARMY.GetName]»"
@@ -4110,7 +4110,7 @@
  clear_fallback_succession_global: "Больше не будет [Concept('fallback_heir', 'резервного наследника')|E] или [Concept('fallback_heir_title', 'титула резервного наследника')|E]"
  clear_fallback_succession_first: "У вас больше не будет [Concept('fallback_heir', 'резервного наследника')|E] или [Concept('fallback_heir_title', 'титула резервного наследника')|E]"
  clear_fallback_succession_third: "У персонажа [CHARACTER.GetShortUIName] больше не будет [Concept('fallback_heir', 'резервного наследника')|E] или [Concept('fallback_heir_title', 'титула резервного наследника')|E]"
- #Every organization is a faith's clergy body, so joining one reads as joining the Clergy.
+ #Every organization is a faith's clergy, so joining one is shown as joining the Clergy
  join_organization_global: "Вступает в ряды [Concept('clergy', 'духовенства')|E]"
  join_organization_global_past: "Вступление в ряды [Concept('clergy', 'духовенства')|E]"
  join_organization_first: "Вы вступаете в ряды [Concept('clergy', 'духовенства')|E]"

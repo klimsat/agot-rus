@@ -134,7 +134,7 @@
 
  #Wedding
  petition_liege_decision_option_wedding: "Монарший брак\n#low Вступить в брак с [Concept('ceremonial_house', 'церемониальной династией')|E]"
- petition_liege_wedding_desc: "Попросить, чтобы [ROOT.Char.GetLiege.GetTitledFirstName] [Select_CString(ROOT.Char.GetLiege.IsLocaFemale, 'согласилась', 'согласился' )] на [Concept('marriage', 'брак')|E] с представителем имперской династии"
+ petition_liege_wedding_desc: "Попросить, чтобы [ROOT.Char.GetLiege.GetTitledFirstName] [Select_CString(ROOT.Char.GetLiege.IsFemale, 'согласилась', 'согласился' )] на [Concept('marriage', 'брак')|E] с представителем имперской династии"
  petition_liege_wedding_tooltip: "$petition_liege_decision_second_tooltip$"
  petition_liege_wedding_tt: "В вашем [Concept('house', 'доме')|E] нет подходящих кандидатов"
  petition_liege_decision_effects_wedding: "[Select_CString(THIS.Char.GetLiege.IsFemale, 'Она', 'Он')] может одобрить [Concept('marriage', 'брак')|E] с [Concept('ceremonial_house', 'церемониальной династией')|E]"
@@ -157,7 +157,7 @@
  petition_ceremonial_liege_decision: "Обращение к церемониальному сюзерену"
  petition_ceremonial_liege_decision_desc: "Я могу попросить [Concept('ceremonial_liege', 'церемониального сюзерена')|E] помочь мне преодолеть трудности; искренние просьбы, от результата которых выигрывает вся держава, часто выполняются."
  petition_ceremonial_liege_decision_effects: "Вы отправляетесь ко двору сюзерена. [ceremonial_liege.GetShortUIName] получит ваше [Concept('petition_liege', 'обращение')|E]"
- tgp_is_ceremonial_petition_shown_tt: "[THIS.Char.GetCeremonialLiege.GetShortUIName] [Select_CString(THIS.Char.GetCeremonialLiege.IsFemale, 'должна быть доступна', 'должен быть доступен' )]"
+ tgp_is_ceremonial_petition_shown_tt: "[THIS.Char.GetCeremonialLiege.GetShortUIName] [Select_CString(THIS.Char.GetCeremonialLiege.IsFemale, 'должна быть доступна', 'должен быть доступен')]"
  petition_ceremonial_liege_decision_confirm: "$petition_ceremonial_liege_decision_title$"
  #Kampaku
  petition_ceremonial_liege_regent_desc: "Попросить, чтобы [ROOT.Char.GetCeremonialLiege.GetShortUIName] [Select_CString(ROOT.Char.GetCeremonialLiege.IsFemale, 'поддержала', 'поддержал' )] ваше [Concept('appointment', 'назначение')|E] на роль [Concept('ceremonial_regent', 'церемониального регента')|E]"
